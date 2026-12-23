@@ -16,6 +16,8 @@ const AUDIO = [['tutto', true, true], ['senza musica', false, true], ['senza voc
 async function avvia() {
   PF.tasti.avvia(); schermoTattile(); await new Promise(r => setTimeout(r, 30)); await Promise.all(['passante1', 'passante2', 'passante3', 'passante4'].map(PF.apriModello));
   const S = G.scena = new PF.Scena($('#tela')); S.arena.pubblico(); G.modelli = {};
+  /* la scheda grafica persa e ritrovata: Three.js rimette a posto il suo, i luoghi e le faccine nelle barre tocca a noi */
+  $('#tela').addEventListener('webglcontextrestored', () => { S.arena.rifai(); if (G.inc) barre(); });
   const misura = () => { const r = $('#schermo').getBoundingClientRect(); S.misura(r.width, r.height, Math.min(1.5, devicePixelRatio || 1) * S.qualita); }; addEventListener('resize', misura); G.misura = misura; misura();
   await Promise.all(['porzione', 'tramontoscuro'].map(carica)); titolo(); A.prepara(); addEventListener('keydown', tasto); for (const t of ['pointerdown', 'pointerup', 'click']) addEventListener(t, () => { A.avvia(); volumi(); musica(); });
   $('#carica').classList.add('via'); requestAnimationFrame(giro);
@@ -34,7 +36,7 @@ function prepara(a, b, opz = {}) {
 }
 /* Il cartello col nome del posto: copre anche il momento in cui il luogo si costruisce */
 function sipario(poi) {
-  const d = $('#sipario'), att = G.attesa = {}; d.querySelector('b').textContent = PF.luoghi[G.dove].dati.nome; d.classList.add('giu'); setTimeout(() => { if (G.attesa !== att) { d.classList.remove('giu'); return; } G.attesa = null; poi(); requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => d.classList.remove('giu'), 420))); }, 260);
+  const d = $('#sipario'), att = G.attesa = {}; d.querySelector('b').textContent = PF.luoghi[G.dove].dati.nome; d.classList.add('giu'); setTimeout(() => { if (G.attesa !== att) { d.classList.remove('giu'); return; } G.attesa = null; try { poi(); } catch (e) { console.error(e); setTimeout(() => { titolo(); nota('Qualcosa è andato storto: riprova'); }); } requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => d.classList.remove('giu'), 420))); }, 260);
 }
 /* Dove si combatte: contro la CPU in casa dell'avversario, altrimenti in casa di uno dei due. La rivincita resta dov'era */
 function luogo(a, b, cpu, resta) { const case_ = [a, b].map(id => PF.CASA[id]), umani = cpu.filter(c => !c).length; if (!(resta && case_.includes(G.dove))) G.dove = umani === 1 ? case_[cpu.indexOf(1)] : aCaso(case_); }
@@ -111,10 +113,13 @@ function musica() { const c = G.stato === 'titolo' || G.stato === 'sfida' ? 'tit
 /* ---------------- sfida a parole ---------------- */
 /* Contro la CPU è lei a sfottere e il giocatore risponde; in due tocca una volta a testa; CPU contro CPU a caso */
 const GESTI = { insulto: ['sfotto', 'fermo'], scelta: ['fermo', 'fermo'], risposta: ['fermo', 'sfotto'] };
-/* si aspetta che modelli e voci siano pronti; se nel frattempo si torna al menu, l'attesa cade */
+/* si aspetta che modelli e voci siano pronti; se nel frattempo si torna al menu, l'attesa cade. Le voci dopo un po' non si aspettano più:
+   si comincia senza e arrivano quando arrivano. Se manca il modello compare un modo per tornare indietro, che col dito non c'era */
+const PAZIENZA = 8000;
 async function pronti(a, b, poi) {
   const att = G.attesa = {}; G.scelta = null; $('#menu').hidden = true; const t = setTimeout(() => { if (G.attesa === att) nota('Si scalda il forno…'); }, 250);
-  try { await Promise.all([carica(a), carica(b), A.apriVoce(a), A.apriVoce(b)]); } catch (e) { clearTimeout(t); if (G.attesa === att) { titolo(); nota(e.message); } return; } clearTimeout(t); if (G.attesa !== att) return; G.attesa = null; $('#nota').textContent = ''; poi();
+  const t2 = setTimeout(() => { if (G.attesa === att) menu('<h2>Si scalda il forno…</h2><p>Ci sta mettendo più del solito: forse la connessione è lenta.</p>', [['Torna al menu', () => titolo()]], true); }, PAZIENZA + 1500), basta = () => { clearTimeout(t); clearTimeout(t2); };
+  try { await Promise.all([carica(a), carica(b), Promise.race([Promise.all([A.apriVoce(a), A.apriVoce(b)]), new Promise(r => setTimeout(r, PAZIENZA))])]); } catch (e) { basta(); if (G.attesa === att) { titolo(); nota(e.message); } return; } basta(); if (G.attesa !== att) return; G.attesa = null; $('#menu').hidden = true; $('#nota').textContent = ''; poi();
 }
 function sfida(a, b, cpu) { pronti(a, b, () => { luogo(a, b, cpu); sipario(() => iniziaSfida(a, b, cpu)); }); }
 /* passi che servono a leggere una frase con calma; se la voce dura di più comanda lei */

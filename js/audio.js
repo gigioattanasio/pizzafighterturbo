@@ -8,7 +8,9 @@ const pronti = { effetti: {}, voci: {} };
 
 /* ---------------- lettura ---------------- */
 const byte = t => { const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer; };
-const lettore = () => new (globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext)(2, 1, 44100);
+/* pochi lettori per tutti: Safari apre un filo di lavoro per ognuno, e uno per suono voleva dire un centinaio di fili insieme */
+const lettori = []; let turno = 0;
+const lettore = () => lettori[turno = (turno + 1) % 4] || (lettori[turno] = new (globalThis.OfflineAudioContext || globalThis.webkitOfflineAudioContext)(2, 1, 44100));
 const decodifica = t => new Promise((si, no) => { const p = lettore().decodeAudioData(byte(t), si, no); if (p && p.catch) p.catch(no); });
 /* alcuni browser lasciano qualche centesimo di silenzio in testa agli mp3: il colpo deve partire subito */
 function attacco(b) { const x = b.getChannelData(0); let m = 0; for (const v of x) { const a = Math.abs(v); if (a > m) m = a; } let i = 0; while (i < x.length && Math.abs(x[i]) < m * 0.03) i++; return Math.max(0, i / b.sampleRate - 0.003); }
@@ -29,14 +31,16 @@ function apriVoce(id) {
 
 /* ---------------- uscita ---------------- */
 /* i browser fanno partire l'audio solo dopo un tasto o un clic: si chiama a ogni comando, costa niente */
+/* su iPhone, dopo una telefonata o Siri, l'audio non è "suspended" ma "interrupted": va ripreso anche da lì */
+const riprendi = () => ctx.resume().catch(() => {});
 function avvia() {
   if (!ctx) { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C) return; ctx = new C();
     /* la musica non passa dal limitatore di colpi e voci: altrimenti ogni grido la schiaccia e sembra sparire */
     uscita = ctx.createGain(); uscita.gain.value = muto ? 0 : 1; const tetto = ctx.createDynamicsCompressor(); tetto.threshold.value = -1.5; tetto.knee.value = 0; tetto.ratio.value = 20; tetto.attack.value = 0.001; tetto.release.value = 0.06; uscita.connect(tetto); tetto.connect(ctx.destination);
     const limite = ctx.createDynamicsCompressor(); limite.threshold.value = -9; limite.knee.value = 6; limite.ratio.value = 8; limite.attack.value = 0.002; limite.release.value = 0.12; const misura = ctx.createGain(); misura.gain.value = 0.72; limite.connect(misura); misura.connect(uscita); abbassa = ctx.createGain(); abbassa.connect(uscita);
     for (const k of Object.keys(livelli)) { bus[k] = ctx.createGain(); bus[k].gain.value = livelli[k]; bus[k].connect(k === 'musica' ? abbassa : limite); }
-    document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend() : ctx.resume(); }); }
-  if (ctx.state === 'suspended' && !document.hidden) ctx.resume();
+    document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend().catch(() => {}) : riprendi(); }); }
+  if (ctx.state !== 'running' && !document.hidden) riprendi();
 }
 function volumi(v) { for (const k of Object.keys(livelli)) if (k in v) { livelli[k] = v[k]; if (bus[k]) bus[k].gain.setTargetAtTime(v[k], ctx.currentTime, 0.03); } }
 function silenzia() { muto = !muto; if (uscita) uscita.gain.setTargetAtTime(muto ? 0 : 1, ctx.currentTime, 0.02); return muto; }

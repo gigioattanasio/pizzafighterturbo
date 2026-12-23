@@ -42,6 +42,7 @@ Per parare tieni la direzione opposta all'avversario. Esc mette in pausa, 0 togl
 ## Per chi ci mette le mani
 
 - `docs/PIANO.md`: stato, decisioni, mappa del codice.
+- `?diagnosi` in fondo all'indirizzo: mostra in alto velocità, stato, memoria usata dalla grafica ed errori. Se la pagina si chiude di colpo, alla riapertura racconta l'ultima cosa che faceva. Resta tutto sul dispositivo.
 - `node --test`: le prove.
 - `node strumenti/scolpisci.mjs porzione`: riscolpisce un lottatore.
 - `node strumenti/suoni.mjs impacchetta`: rifà i file dei suoni (le istruzioni sono in testa al file).

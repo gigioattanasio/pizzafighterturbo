@@ -29,6 +29,8 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 - Porzione è magro, con i capelli a spazzola e la punta al centro; Tramontoscuro è tondo. Per questo i colpi di pancia sono di Tramontoscuro e Porzione usa manrovescio, calcio volante e tirata di grembiule.
 - **Suoni:** quattro musiche create dall'utente con Suno; effetti generati con ElevenLabs, voci generate sul proprio computer con VoxCPM2 da una descrizione: mai voci clonate, mai imitazioni di persone vere. La chiave non entra mai nei file.
 - Nessun altro materiale di terzi oltre a Three.js (MIT).
+- **Memoria su iPhone.** Le tele dipinte dei luoghi passano alla scheda grafica e si svuotano subito (`Luogo.consegna`): Safari ne teneva più copie e in un torneo la pagina passava da 550 a 1.500 MB. Ora resta sotto i 750. Chi aggiunge una texture ridisegnata durante il gioco deve tenerla fuori dai materiali del luogo. Se la scheda grafica si perde, `Arena.rifai` ricostruisce tutto. Sui telefoni si tengono pronti due luoghi invece di tre.
+- **Niente attese senza fine.** Le voci si aspettano al massimo 8 secondi, poi si comincia lo stesso; il cartello del luogo si rialza anche se qualcosa va storto. Prove in `test/safari.test.js`.
 
 ## Mappa del codice
 | Dove | Cosa |
@@ -39,6 +41,7 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 | `strumenti/personaggi.html` | tavola con tutti i personaggi, figura intera e volto |
 | `js/grafica/` | armi, modelli, pose e animazioni, stoffa, effetti, inquadratura; `arena.js` ha la base di tutti i luoghi e Mergellina, `luoghi.js` gli altri otto |
 | `js/gioco.js` | menu, incontro a schermo, suoni |
+| `js/diagnosi.js` | riga di stato per capire un guasto dal telefono: si accende con `?diagnosi`, non spedisce niente |
 | `js/audio.js`, `suoni/` | musiche con ripetizione continua, effetti e voci (generati, non modificare a mano) |
 | `ritratti/` | facce per barre, scelta e tabellone (fotografate dal gioco) |
 | `modelli/` | lottatori già scolpiti (generati, non modificare a mano) |

@@ -57,6 +57,11 @@ class Luogo {
     const e = new T.Scene(), g = new T.PMREMGenerator(R), a = this.dati.terra || [0.16, 0.1, 0.08], k = this.dati.riquadro || [3, 2.4, 1.9]; const o = new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.ShaderMaterial({ side: T.BackSide, uniforms: { ...this.uCielo, terra: { value: V3(a) }, riq: { value: V3(k) } }, vertexShader: PASSA, fragmentShader: CIELO + 'uniform vec3 terra, riq; varying vec3 d; void main(){ vec3 q = normalize(d); vec3 c = q.y > 0. ? cielo(q) * vec3(.8, .85, 1.1) : terra; c += riq * smoothstep(.93, .99, dot(q, normalize(vec3(-.5, .55, .7)))); gl_FragColor = vec4(c, 1.); }' })); e.add(o); const r = g.fromScene(e, 0.02); g.dispose(); o.geometry.dispose(); o.material.dispose(); return r;
   }
   passo(dt, eccitato) { this.t += dt; this.uTempo.value = this.t; this.guizzo = 0.8 + 0.2 * Math.sin(this.t * 11) * Math.sin(this.t * 7.3) + 0.1 * Math.sin(this.t * 23); for (const v of this.fiamme) v.scale.y = 0.9 + 0.25 * this.guizzo; for (const f of this.vivi) f(this.t, dt, eccitato); }
+  /* Le tele dipinte passano subito alla scheda grafica e poi si svuotano. Ogni luogo ne ha per 40-70 MB, che Safari tiene in più copie
+     e libera tardi: dopo qualche incontro si superava il miliardo di byte e l'iPhone chiudeva la pagina */
+  consegna(R) {
+    const tele = new Set(); this.gruppo.traverse(o => { for (const m of [].concat(o.material || [])) for (const k in m) { const t = m[k]; if (t && t.isTexture && t.image && t.image.getContext) { R.initTexture(t); tele.add(t.image); } } }); for (const c of tele) c.width = c.height = 0;
+  }
   libera() { this.gruppo.traverse(o => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); } }); if (this.ambiente) this.ambiente.dispose(); }
   suolo({ w = 22, h = 9.6, z = 1.6, tinta = '#ffffff', lucido = 0.62 } = {}) {
     const S = 2048, disegna = bump => (q) => { const r = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(7); q.fillStyle = bump ? '#1a1a1a' : '#17120f'; q.fillRect(0, 0, S, S);
@@ -148,10 +153,12 @@ class Arena {
   pronto(id) { return this.fatti.has(id); }
   vai(id) {
     if (!PF.luoghi[id]) id = 'mergellina'; if (this.id === id) return this.luogo; if (this.luogo) this.s.remove(this.luogo.gruppo);
-    let l = this.fatti.get(id); this.fatti.delete(id); if (!l) { l = new PF.luoghi[id](); l.ambiente = l.riflessi(this.R); } this.fatti.set(id, l); while (this.fatti.size > 3) { const [k, v] = this.fatti.entries().next().value; this.fatti.delete(k); v.libera(); }
+    let l = this.fatti.get(id); this.fatti.delete(id); if (!l) { l = new PF.luoghi[id](); l.ambiente = l.riflessi(this.R); l.consegna(this.R); } this.fatti.set(id, l); /* sul telefono la memoria è poca: un luogo in meno da tenere pronto */ while (this.fatti.size > (PF.tocco && PF.tocco.attivo ? 2 : 3)) { const [k, v] = this.fatti.entries().next().value; this.fatti.delete(k); v.libera(); }
     this.id = id; this.luogo = l; this.s.add(l.gruppo); const d = l.dati, metti = (o, [col, forza, x, y, z]) => { o.color.set(col); o.intensity = forza; o.position.set(x, y, z); };
     metti(this.chiave, d.chiave); metti(this.dietro, d.dietro); metti(this.freddo, d.freddo); this.punti.forEach((p, i) => { const q = d.punti[i]; if (!q) { p.intensity = 0; return; } p.color.set(q[0]); p.intensity = q[1]; p.distance = q[2]; p.position.set(q[3], q[4], q[5]); }); this.s.environment = l.ambiente.texture; this.s.environmentIntensity = d.ambiente || 0.62; this.s.fog.color.set(d.nebbia[0]); this.s.fog.near = d.nebbia[1]; this.s.fog.far = d.nebbia[2]; this.disponi(); return l;
   }
+  /* Il telefono si è ripreso la scheda grafica (app in secondo piano, memoria finita): disegni e riflessi dei luoghi sono persi, si rifanno */
+  rifai() { const id = this.id; if (this.luogo) this.s.remove(this.luogo.gruppo); for (const l of this.fatti.values()) l.libera(); this.fatti.clear(); this.id = this.luogo = null; this.vai(id); }
   /* Il pubblico: quattro corpi scolpiti come i lottatori, ripetuti e vestiti in modo diverso */
   pubblico() {
     const N = ['passante3', 'passante2', 'passante1', 'passante4', 'passante3', 'passante2', 'passante1', 'passante4', 'passante3', 'passante2', 'passante4', 'passante1'], r = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(23);
