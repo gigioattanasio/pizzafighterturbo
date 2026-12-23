@@ -1,7 +1,9 @@
 # Pizza Fighter Turbo, seconda versione: piano
 
 ## Stato
-Fasi 1 e 2 fatte: otto lottatori più il boss, ognuno con guardia, arma e speciale sue; scelta del lottatore e dell'avversario; torneo con finale contro il Cosmico. Un'arena sola (il lungomare al tramonto). Prossimo: uno sfondo di Napoli per ogni personaggio.
+Fasi 1 e 2 fatte: otto lottatori più il boss, ognuno con guardia, arma e speciale sue; scelta del lottatore e dell'avversario; torneo con finale contro il Cosmico. Nove luoghi di Napoli, uno a testa. Prossimo: rendere unici pugni e calci dei sei nuovi, riscrivere le frasi con l'utente, editor.
+
+Luoghi (`js/grafica/luoghi.js`, abbinamenti in `PF.CASA`): contro la CPU e nel torneo si combatte in casa dell'avversario, negli altri casi in casa di uno dei due. Tutto è costruito e dipinto dal codice, senza foto né materiali di terzi. Un'immagine in Full HD costa 9–12 millisecondi, come l'arena unica di prima. In Piazza del Plebiscito si dà le spalle al Palazzo Reale e si guarda il colonnato.
 
 Pugni e calci di base dei sei nuovi vengono da Porzione e Tramontoscuro (`stile` in `js/motore/dati.js`): da rendere unici uno per uno.
 
@@ -29,18 +31,18 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 |---|---|
 | `js/motore/` | regole di lotta senza grafica: dati delle mosse, comandi, lottatore, incontro, CPU, sfida a parole. Il torneo sta in `js/gioco.js` |
 | `strumenti/personaggi.html` | tavola con tutti i personaggi, figura intera e volto |
-| `js/grafica/` | armi, modelli, pose e animazioni, stoffa, arena, effetti, inquadratura |
+| `js/grafica/` | armi, modelli, pose e animazioni, stoffa, effetti, inquadratura; `arena.js` ha la base di tutti i luoghi e Mergellina, `luoghi.js` gli altri otto |
 | `js/gioco.js` | menu, incontro a schermo, suoni |
 | `js/audio.js`, `suoni/` | musiche con ripetizione continua, effetti e voci (generati, non modificare a mano) |
 | `ritratti/` | facce per barre, scelta e tabellone (fotografate dal gioco) |
 | `modelli/` | lottatori già scolpiti (generati, non modificare a mano) |
 | `strumenti/` | `scolpisci.mjs` crea i modelli, `impacchetta-three.mjs` prepara Three.js, `suoni.mjs` genera e impacchetta effetti e voci (elenco e testi stanno lì), `pronuncia.mjs` traduce il napoletano scritto in come si legge, `ritratti.mjs` salva i ritratti, `provino.html` mostra le animazioni a fotogrammi |
 | `stile.css` | barre, menu e scritte |
-| `test/` | prove in Node: `node --test` (regole di lotta, colpi coerenti con le animazioni, tasti) |
+| `test/` | prove in Node: `node --test` (regole di lotta, colpi coerenti con le animazioni, tasti, luoghi) |
 
 ## Fasi
 1. Un incontro completo e giocabile. *(fatta)*
 2. Gli altri lottatori, con le mosse speciali, e il boss. *(fatta; restano da rendere unici pugni e calci)*
-3. Arene e modalità. Torneo e menu di scelta *(fatti)*; mancano gli sfondi, uno per personaggio, ispirati a luoghi veri di Napoli.
+3. Arene e modalità. Torneo, menu di scelta e nove luoghi veri di Napoli. *(fatta)*
 4. Editor dei personaggi.
 5. Per ultimo: riscrivere le frasi insieme all'utente, più ironiche, ispirate ai dissing fra pizzaioli ma con battute inventate; poi generare le voci mancanti.

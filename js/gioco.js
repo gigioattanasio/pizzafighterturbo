@@ -32,9 +32,15 @@ function prepara(a, b, opz = {}) {
   mostra(a, b);
   G.inc = new PF.Incontro({ a, b, seme: (Date.now() ^ (Math.random() * 1e9)) >>> 0, ...opz }); G.attori = G.inc.L.map(f => new PF.Animatore(f, G.modelli[f.id])); G.scena.effetti.pulisci(); G.lento = 0; G.scena.mFine.uniforms.grigio.value = 0;
 }
+/* Il cartello col nome del posto: copre anche il momento in cui il luogo si costruisce */
+function sipario(poi) {
+  const d = $('#sipario'), att = G.attesa = {}; d.querySelector('b').textContent = PF.luoghi[G.dove].dati.nome; d.classList.add('giu'); setTimeout(() => { if (G.attesa !== att) { d.classList.remove('giu'); return; } G.attesa = null; poi(); requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => d.classList.remove('giu'), 420))); }, 260);
+}
+/* Dove si combatte: contro la CPU in casa dell'avversario, altrimenti in casa di uno dei due. La rivincita resta dov'era */
+function luogo(a, b, cpu, resta) { const case_ = [a, b].map(id => PF.CASA[id]), umani = cpu.filter(c => !c).length; if (!(resta && case_.includes(G.dove))) G.dove = umani === 1 ? case_[cpu.indexOf(1)] : aCaso(case_); }
 /* Ritratto di un lottatore già caricato, rivolto a destra: serve a strumenti/ritratti.mjs, che li salva in ritratti/ */
 G.ritrai = (id, lato = 320) => {
-  const S = G.scena, c = S.cam; prepara(id, id === 'porzione' ? 'tramontoscuro' : 'porzione'); mostra(id); const f = G.inc.L[0]; f.vai('fermo'); f.x = 0; G.inc.L[1].x = 3; for (let i = 0; i < 40; i++) G.attori[0].passo(0);
+  const S = G.scena, c = S.cam; S.arena.vai('mergellina'); prepara(id, id === 'porzione' ? 'tramontoscuro' : 'porzione'); mostra(id); const f = G.inc.L[0]; f.vai('fermo'); f.x = 0; G.inc.L[1].x = 3; for (let i = 0; i < 40; i++) G.attori[0].passo(0);
   c.fov = 30; c.position.set(0.74, 1.66, 0.7); c.lookAt(0.05, 1.63, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); S.disegna(0); const k = document.createElement('canvas'); k.width = k.height = lato; const l = S.H * 0.98; k.getContext('2d').drawImage(S.R.domElement, (S.W - l) / 2, (S.H - l) / 2, l, l, 0, 0, lato, lato); return k;
 };
 
@@ -46,7 +52,7 @@ function menu(html, elenco, centro, inizio = 0) { const m = $('#menu'); m.hidden
 const segna = () => document.querySelectorAll('.voci button').forEach((b, i) => b.classList.toggle('su', i === scelta));
 const LOGO = '<div class="logo">PIZZA<br>FIGHTER<br><em>TURBO</em></div>';
 function titolo(n = 0) {
-  G.stato = 'titolo'; G.sfida = null; G.scelta = null; G.attesa = null; G.torneo = null; G.livello = null; $('#sfida').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; prepara('porzione', 'tramontoscuro'); for (const f of G.inc.L) { f.vai('fermo'); f.x = f.indice ? 1.35 : 0.1; } musica();
+  G.stato = 'titolo'; G.sfida = null; G.scelta = null; G.attesa = null; G.torneo = null; G.livello = null; $('#sfida').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; G.scena.arena.vai('mergellina'); prepara('porzione', 'tramontoscuro'); for (const f of G.inc.L) { f.vai('fermo'); f.x = f.indice ? 1.35 : 0.1; } musica();
   menu(LOGO, [[G.salvato ? `Torneo: <i>riprendi con ${TITOLI[G.salvato.io].name}</i>` : 'Torneo', () => G.salvato ? riprendiTorneo() : scegli([0, 1], true)], ['Un giocatore', () => scegli([0, 1])], ['Due giocatori', () => scegli([0, 0])], ['Guarda CPU contro CPU', () => { const l = mischia(IDS); sfida(l[0], l[1], [1, 1]); }], [`Difficoltà: <i>${CASI[G.opzioni.difficolta]}</i>`, () => { const k = Object.keys(CASI); G.opzioni.difficolta = k[(k.indexOf(G.opzioni.difficolta) + 1) % 3]; salva(); titolo(4); }], [`Audio: <i>${AUDIO[qualeAudio()][0]}</i>`, () => { const a = AUDIO[(qualeAudio() + 1) % 4]; G.opzioni.musica = a[1]; G.opzioni.voci = a[2]; salva(); volumi(); titolo(5); }], ['Comandi', () => comandi(() => titolo(6))]], false, n);
 }
 const mischia = l => { const v = [...l]; for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } return v; };
@@ -98,9 +104,9 @@ async function pronti(a, b, poi) {
   const att = G.attesa = {}; G.scelta = null; $('#menu').hidden = true; const t = setTimeout(() => { if (G.attesa === att) nota('Si scalda il forno…'); }, 250);
   try { await Promise.all([carica(a), carica(b), A.apriVoce(a), A.apriVoce(b)]); } catch (e) { clearTimeout(t); if (G.attesa === att) { titolo(); nota(e.message); } return; } clearTimeout(t); if (G.attesa !== att) return; G.attesa = null; $('#nota').textContent = ''; poi();
 }
-function sfida(a, b, cpu) { pronti(a, b, () => iniziaSfida(a, b, cpu)); }
+function sfida(a, b, cpu) { pronti(a, b, () => { luogo(a, b, cpu); sipario(() => iniziaSfida(a, b, cpu)); }); }
 function iniziaSfida(a, b, cpu) {
-  G.stato = 'sfida'; PF.tasti.dimentica(); G.invio = 0; G.ultimo = [a, b, cpu]; $('#menu').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; A.zittisci(); prepara(a, b); musica();
+  G.stato = 'sfida'; PF.tasti.dimentica(); G.invio = 0; G.ultimo = [a, b, cpu]; $('#menu').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; A.zittisci(); G.scena.arena.vai(G.dove); prepara(a, b); musica();
   const umani = cpu.filter(c => !c).length, chi = umani === 1 ? cpu.indexOf(1) : umani ? (G.turno = 1 - (G.turno === undefined ? 1 : G.turno)) : Math.random() < 0.5 ? 0 : 1, ids = [a, b];
   G.sfida = new PF.Sfida({ chi, frasi: PF.roster.getInsult(ids[chi], ids[1 - chi]), cpu: cpu[1 - chi] ? G.livello || G.opzioni.difficolta : null, durata: (i, t) => Math.round(A.durata(ids[i], t) * 60) });
 }
@@ -160,7 +166,7 @@ function fineTorneo(v) {
 
 /* ---------------- incontro ---------------- */
 /* carico = chi ha vinto la sfida a parole: dopo la sfida si va dritti al primo round */
-function combatti(a, b, cpu, carico) { G.stato = 'lotta'; G.sfida = null; $('#sfida').hidden = true; PF.tasti.dimentica(); G.ultimo = [a, b, cpu]; $('#menu').hidden = true; A.zittisci(); G.frasi = [a, b].map(id => aCaso(TITOLI[id].quotes.intro)); prepara(a, b, { introduzione: [a, b].map((id, i) => Math.max(105, Math.round(A.durata(id, G.frasi[i]) * 60) + 18)) }); G.cpu = G.inc.L.map((f, i) => cpu[i] ? new PF.Cpu(f, G.livello || G.opzioni.difficolta, (Math.random() * 1e9) | 0) : null); G.canzone = null; musica(); A.fretta(false); barre(); $('#hud').hidden = false; $('#annuncio').innerHTML = ''; if (carico === undefined) evento({ tipo: 'intro' }); else { battute = []; G.inc.tf = 9999; G.inc.L[carico].carica = true; } }
+function combatti(a, b, cpu, carico) { G.stato = 'lotta'; G.sfida = null; $('#sfida').hidden = true; PF.tasti.dimentica(); G.ultimo = [a, b, cpu]; $('#menu').hidden = true; A.zittisci(); G.frasi = [a, b].map(id => aCaso(TITOLI[id].quotes.intro)); luogo(a, b, cpu, true); G.scena.arena.vai(G.dove); prepara(a, b, { introduzione: [a, b].map((id, i) => Math.max(105, Math.round(A.durata(id, G.frasi[i]) * 60) + 18)) }); G.cpu = G.inc.L.map((f, i) => cpu[i] ? new PF.Cpu(f, G.livello || G.opzioni.difficolta, (Math.random() * 1e9) | 0) : null); G.canzone = null; musica(); A.fretta(false); barre(); $('#hud').hidden = false; $('#annuncio').innerHTML = ''; if (carico === undefined) evento({ tipo: 'intro' }); else { battute = []; G.inc.tf = 9999; G.inc.L[carico].carica = true; } }
 function pausa() { G.stato = 'pausa'; $('#sfida').hidden = true; A.zittisci(); menu('<h2>Pausa</h2>', [['Riprendi', riprendi], ['Ricomincia', () => (G.sfida ? sfida : combatti)(...G.ultimo)], ['Comandi', () => comandi(pausa)], ['Torna al menu', () => titolo()]], true); }
 function riprendi() { G.stato = G.sfida ? 'sfida' : 'lotta'; $('#sfida').hidden = !G.sfida; PF.tasti.dimentica(); $('#menu').hidden = true; }
 function fine() {
@@ -186,7 +192,7 @@ function evento(e) {
   const I = G.inc, S = G.scena, L = I.L; S.effetti.evento(e, L);
   switch (e.tipo) {
     case 'intro': battute = []; L.forEach((f, i) => { parla(f, G.frasi[i]); battute[i].n = I.introduzione[i]; }); break;
-    case 'annuncio': battute = []; A.zittisci(); annuncia(I.spareggi ? 'SPAREGGIO' : 'ROUND ' + e.round, '', 1150); suono('gong'); if (e.round > 1) { G.canzone = null; musica(); } A.fretta(false); for (const a of G.attori) a.azzera(); S.mFine.uniforms.grigio.value = 0; break;
+    case 'annuncio': battute = []; A.zittisci(); annuncia(I.spareggi ? 'SPAREGGIO' : 'ROUND ' + e.round, e.round === 1 ? S.arena.luogo.dati.nome : '', 1150); suono('gong'); if (e.round > 1) { G.canzone = null; musica(); } A.fretta(false); for (const a of G.attori) a.azzera(); S.mFine.uniforms.grigio.value = 0; break;
     case 'lotta': annuncia('JAMME!', '', 650); suono('campana'); break;
     case 'fendente': { const k = /H$/.test(e.mossa) ? 3 : /M$/.test(e.mossa) ? 2 : e.mossa === 'speciale' ? 0 : 1; if (k) { da(L[e.chi].x, 'aria' + k); grida(L[e.chi], k > 2 ? 'forte' : 'leggero', [0, 0.12, 0.25, 0.5][k]); } break; }
     case 'colpo': { da(e.x, ['leggero', 'medio', 'forte'][Math.min(3, e.forza) - 1]); if (e.forza > 1) da(e.x, 'schiaffo'); if (!e.ko) grida(L[e.su], 'ahi', [0, 0.08, 0.25, 0.6][Math.min(3, e.forza)]); S.colpo(e.forza * (e.ko ? 1.8 : 1)); const m = G.attori[e.su].m.uniformi; m.uLampo.value = 0.03 + 0.022 * e.forza; G.eccitati = Math.max(G.eccitati || 0, 30 + e.forza * 25); if (e.forza > 2) suono('ooh');
@@ -221,9 +227,13 @@ function giro(ora) {
   if (G.stato !== 'pausa' && !G.fermo) { resto += dt; while (resto >= P60 * 0.999 && n++ < 5) { passo(); resto -= P60; } if (n >= 5) resto = 0; } const S = G.scena; if (G.stato !== 'pausa') S.arena.passo(dt, G.eccitati > 0, S.C.x); S.inquadra(G.inc.L, modo(), ora / 1000, G.stato === 'pausa' ? 0 : dt); if (!G.fermo) S.disegna(ora / 1000);
   G.misure.push([dt * 1000, performance.now() - t0]); if (G.misure.length > 600) G.misure.shift(); adatta(dt);
 }
-/* Se il computer non ce la fa per due secondi di fila, il disegno scende di definizione (mai sotto la metà) */
-let lente = 0, contate = 0;
-function adatta(dt) { if (document.hidden || G.stato === 'pausa' || dt >= 0.1) { lente = contate = 0; return; } contate++; if (dt > 0.0215) lente++; if (contate < 120) return; if (lente > 70 && G.scena.qualita > 0.5) { G.scena.qualita = Math.max(0.5, G.scena.qualita - 0.15); G.misura(); } lente = contate = 0; }
+/* Se il computer non ce la fa per due secondi di fila, il disegno scende di definizione (mai sotto la metà).
+   Se scendere non serve, il freno non è il disegno (schermo a 30, finestra rallentata): si torna nitidi e non si riprova */
+let lente = 0, contate = 0, somma = 0, prova = null, basta = false;
+function adatta(dt) {
+  if (basta) return; if (document.hidden || G.stato === 'pausa' || dt >= 0.1) { lente = contate = somma = 0; return; } contate++; somma += dt; if (dt > 0.0215) lente++; if (contate < 120) return; const S = G.scena, media = somma / contate, pigro = lente > 70; lente = contate = somma = 0;
+  if (prova && media > prova.media * 0.92) { S.qualita = prova.qualita; prova = null; basta = true; G.misura(); return; } prova = null; if (pigro && S.qualita > 0.5) { prova = { media, qualita: S.qualita }; S.qualita = Math.max(0.5, S.qualita - 0.15); G.misura(); }
+}
 G.carica = carica; G.passo = passo; G.modo = modo; G.combatti = combatti; G.sfidaParole = sfida; G.titolo = titolo; G.scatto = () => { const S = G.scena; for (let i = 0; i < 90; i++) S.inquadra(G.inc.L, modo(), 0, P60); S.disegna(1); };
 avvia().catch(e => { console.error(e); $('#carica').innerHTML = '<b>Il forno non si accende</b><span>' + (/WebGL/i.test(e.message) ? 'Questo browser non riesce a usare la grafica 3D (WebGL).' : 'Errore: ' + e.message) + '</span>'; });
 })();

@@ -10,16 +10,18 @@ Otto pizzaioli, ognuno con la sua arma e la sua mossa speciale. Si gioca contro 
 
 **Torneo:** batti gli altri sette, sempre più bravi, e in fondo trovi 'O Pizzaiuolo Cosmico. Si salva a ogni vittoria.
 
-| Lottatore | Speciale |
-|---|---|
-| Porzione | Cornicione atomico: onda d'urto che butta a terra |
-| Tramontoscuro | Portafoglio volante: pizza lanciata dritta e veloce |
-| Capuozzo | Taglio in diretta: tre forbiciate in corsa |
-| Martucciello | Impasto appiccicoso 90%: chi lo prende si muove a metà velocità |
-| Sustanco | Provola vulcanica: vola in arco e dove cade brucia |
-| Pepè | Pala rotante: più colpi da vicino, spezza i proiettili |
-| Forgillo | Pizza con dedica: va e torna, può colpire due volte |
-| Tigriello | Mattone a volo: lento, pesante, manda a terra |
+Si combatte in giro per Napoli, a casa dell'avversario. Dove abita il Cosmico lo scopri alla fine.
+
+| Lottatore | Speciale | Casa sua |
+|---|---|---|
+| Porzione | Cornicione atomico: onda d'urto che butta a terra | Lungomare, Mergellina |
+| Tramontoscuro | Portafoglio volante: pizza lanciata dritta e veloce | Castel dell'Ovo |
+| Capuozzo | Taglio in diretta: tre forbiciate in corsa | Galleria Umberto |
+| Martucciello | Impasto appiccicoso 90%: chi lo prende si muove a metà velocità | Metro Toledo |
+| Sustanco | Provola vulcanica: vola in arco e dove cade brucia | Quartieri Spagnoli |
+| Pepè | Pala rotante: più colpi da vicino, spezza i proiettili | Chiostro di Santa Chiara |
+| Forgillo | Pizza con dedica: va e torna, può colpire due volte | Piazza del Plebiscito |
+| Tigriello | Mattone a volo: lento, pesante, manda a terra | Spaccanapoli |
 
 ## Comandi
 
