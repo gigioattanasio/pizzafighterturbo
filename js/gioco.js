@@ -14,10 +14,10 @@ const AUDIO = [['tutto', true, true], ['senza musica', false, true], ['senza voc
 
 /* ---------------- avvio ---------------- */
 async function avvia() {
-  PF.tasti.avvia(); await new Promise(r => setTimeout(r, 30)); await Promise.all(['passante1', 'passante2', 'passante3', 'passante4'].map(PF.apriModello));
+  PF.tasti.avvia(); schermoTattile(); await new Promise(r => setTimeout(r, 30)); await Promise.all(['passante1', 'passante2', 'passante3', 'passante4'].map(PF.apriModello));
   const S = G.scena = new PF.Scena($('#tela')); S.arena.pubblico(); G.modelli = {};
   const misura = () => { const r = $('#schermo').getBoundingClientRect(); S.misura(r.width, r.height, Math.min(1.5, devicePixelRatio || 1) * S.qualita); }; addEventListener('resize', misura); G.misura = misura; misura();
-  await Promise.all(['porzione', 'tramontoscuro'].map(carica)); titolo(); A.prepara(); addEventListener('keydown', tasto); addEventListener('pointerdown', () => { A.avvia(); volumi(); musica(); });
+  await Promise.all(['porzione', 'tramontoscuro'].map(carica)); titolo(); A.prepara(); addEventListener('keydown', tasto); for (const t of ['pointerdown', 'pointerup', 'click']) addEventListener(t, () => { A.avvia(); volumi(); musica(); });
   $('#carica').classList.add('via'); requestAnimationFrame(giro);
 }
 /* Un lottatore si carica la prima volta che serve: modello, arma e ritratto. Poi resta pronto */
@@ -46,21 +46,32 @@ G.ritrai = (id, lato = 320) => {
 
 G.salvaRitratti = async () => { G.fermo = true; for (const id of [...IDS, PF.roster.boss().id]) { await carica(id); const b = await new Promise(r => G.ritrai(id).toBlob(r, 'image/webp', 0.86)); await fetch('http://127.0.0.1:8139/' + id, { method: 'POST', body: b }); } await fetch('http://127.0.0.1:8139/fine', { method: 'POST' }).catch(() => {}); G.fermo = false; titolo(); return 'fatto'; };
 
+/* ---------------- telefono ---------------- */
+function schermoTattile() {
+  PF.tocco.avvia({ cambia: () => { if (G.stato === 'titolo' && G.scena && !G.scelta && !G.torneo && document.querySelector('#menu .logo')) titolo(); }, pausa: () => pausa() });
+  /* un tocco sul gioco manda avanti presentazioni e battute, come Invio */
+  $('#schermo').addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || G.attesa) return; if (G.stato === 'sfida' && G.sfida && G.sfida.fase !== 'scelta') G.invio = 1; }); $('#tocco').addEventListener('pointerdown', () => { if (G.stato === 'lotta' && G.inc.fase === 'intro') G.inc.tf = 999; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && PF.tocco.attivo && (G.stato === 'lotta' || G.stato === 'sfida') && !G.attesa) pausa(); });
+}
+const inVerticale = () => PF.tocco.attivo && innerHeight > innerWidth;
+/* a schermo intero si chiede anche l'orizzontale; dove non si può (iPhone) la voce non compare */
+function schermoIntero() { if (document.fullscreenElement) { document.exitFullscreen(); return; } document.body.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && PF.tocco.attivo && screen.orientation.lock('landscape')).catch(() => {}); }
+
 /* ---------------- menu ---------------- */
 let voci = [], scelta = 0;
 function menu(html, elenco, centro, inizio = 0) { const m = $('#menu'); m.hidden = false; m.className = centro ? 'centro' : ''; m.innerHTML = html + '<div class="voci"></div>'; voci = elenco; scelta = inizio; const d = m.querySelector('.voci'); elenco.forEach(([t, f], i) => { const b = document.createElement('button'); b.innerHTML = t; b.onclick = () => { scelta = i; suono('conferma'); f(); }; b.onpointerenter = () => { scelta = i; segna(); }; d.append(b); }); segna(); }
 const segna = () => document.querySelectorAll('.voci button').forEach((b, i) => b.classList.toggle('su', i === scelta));
 const LOGO = '<div class="logo">PIZZA<br>FIGHTER<br><em>TURBO</em></div>';
-function titolo(n = 0) {
+function titolo(dove) {
   G.stato = 'titolo'; G.sfida = null; G.scelta = null; G.attesa = null; G.torneo = null; G.livello = null; $('#sfida').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; G.scena.arena.vai('mergellina'); prepara('porzione', 'tramontoscuro'); for (const f of G.inc.L) { f.vai('fermo'); f.x = f.indice ? 1.35 : 0.1; } musica();
-  menu(LOGO, [[G.salvato ? `Torneo: <i>riprendi con ${TITOLI[G.salvato.io].name}</i>` : 'Torneo', () => G.salvato ? riprendiTorneo() : scegli([0, 1], true)], ['Un giocatore', () => scegli([0, 1])], ['Due giocatori', () => scegli([0, 0])], ['Guarda CPU contro CPU', () => { const l = mischia(IDS); sfida(l[0], l[1], [1, 1]); }], [`Difficoltà: <i>${CASI[G.opzioni.difficolta]}</i>`, () => { const k = Object.keys(CASI); G.opzioni.difficolta = k[(k.indexOf(G.opzioni.difficolta) + 1) % 3]; salva(); titolo(4); }], [`Audio: <i>${AUDIO[qualeAudio()][0]}</i>`, () => { const a = AUDIO[(qualeAudio() + 1) % 4]; G.opzioni.musica = a[1]; G.opzioni.voci = a[2]; salva(); volumi(); titolo(5); }], ['Comandi', () => comandi(() => titolo(6))]], false, n);
+  menu(LOGO, [[G.salvato ? `Torneo: <i>riprendi con ${TITOLI[G.salvato.io].name}</i>` : 'Torneo', () => G.salvato ? riprendiTorneo() : scegli([0, 1], true)], ['Un giocatore', () => scegli([0, 1])], ...(PF.tocco.attivo ? [] : [['Due giocatori', () => scegli([0, 0])]]), ['Guarda CPU contro CPU', () => { const l = mischia(IDS); sfida(l[0], l[1], [1, 1]); }], [`Difficoltà: <i>${CASI[G.opzioni.difficolta]}</i>`, () => { const k = Object.keys(CASI); G.opzioni.difficolta = k[(k.indexOf(G.opzioni.difficolta) + 1) % 3]; salva(); titolo('Difficoltà'); }], [`Audio: <i>${AUDIO[qualeAudio()][0]}</i>`, () => { const a = AUDIO[(qualeAudio() + 1) % 4]; G.opzioni.musica = a[1]; G.opzioni.voci = a[2]; salva(); volumi(); titolo('Audio'); }], ['Comandi', () => comandi(() => titolo('Comandi'))], ...(PF.tocco.attivo && document.fullscreenEnabled ? [['Schermo intero', schermoIntero]] : [])], false); if (dove) { scelta = Math.max(0, voci.findIndex(v => v[0].startsWith(dove))); segna(); }
 }
 const mischia = l => { const v = [...l]; for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; } return v; };
 /* Scelta dei lottatori: prima il proprio, poi l'avversario. Il modello vero si vede dietro la griglia */
 const CELLE = [...IDS, 'caso'];
 function scegli(cpu, torneo = false) {
-  const m = $('#menu'), due = !cpu[1]; G.scelta = { cpu, torneo, presi: [], su: 0, vede: [null, null] }; m.hidden = false; m.className = 'scelta'; m.innerHTML = '<h2></h2><div class="scheda sin"></div><div class="scheda des"></div><div class="griglia"></div><p class="aiuto"><kbd>←</kbd> <kbd>→</kbd> scegli &nbsp; <kbd>Invio</kbd> conferma &nbsp; <kbd>Esc</kbd> indietro</p>';
-  CELLE.forEach((id, i) => { const b = document.createElement('button'); if (id === 'caso') b.innerHTML = '<b>?</b><span>A caso</span>'; else { const k = new Image(); k.src = RITRATTI[id].src; k.alt = ''; const n = document.createElement('span'); n.textContent = TITOLI[id].name; b.append(k, n); } b.onpointerenter = () => cella(i); b.onclick = () => { cella(i); prendi(); }; m.querySelector('.griglia').append(b); }); G.scelta.due = due; cella(0);
+  const m = $('#menu'), due = !cpu[1]; G.scelta = { cpu, torneo, presi: [], su: 0, vede: [null, null] }; m.hidden = false; m.className = 'scelta'; m.innerHTML = '<h2></h2><div class="scheda sin"></div><div class="scheda des"></div><div class="griglia"></div><button class="torna">‹ Indietro</button><p class="aiuto dito">Tocca una faccia per vederla, toccala ancora per sceglierla</p><p class="aiuto tasti"><kbd>←</kbd> <kbd>→</kbd> scegli &nbsp; <kbd>Invio</kbd> conferma &nbsp; <kbd>Esc</kbd> indietro</p>';
+  CELLE.forEach((id, i) => { const b = document.createElement('button'); if (id === 'caso') b.innerHTML = '<b>?</b><span>A caso</span>'; else { const k = new Image(); k.src = RITRATTI[id].src; k.alt = ''; const n = document.createElement('span'); n.textContent = TITOLI[id].name; b.append(k, n); } b.onpointerenter = e => { if (e.pointerType !== 'touch') cella(i); }; b.onclick = () => { const prima = PF.tocco.attivo && G.scelta.su !== i; cella(i); if (!prima) prendi(); }; m.querySelector('.griglia').append(b); }); G.scelta.due = due; m.querySelector('.torna').onclick = indietro; cella(0);
 }
 function cella(i) {
   const s = G.scelta; if (!s) return; if (s.presi.includes(CELLE[i])) return; s.su = i; const id = CELLE[i], p = s.presi.length; $('#menu h2').textContent = p ? (s.due ? 'Giocatore 2, scegli il tuo' : 'Contro chi?') : s.due ? 'Giocatore 1, scegli il tuo' : s.torneo ? 'Torneo: con chi lo vinci?' : 'Con chi combatti?';
@@ -80,12 +91,13 @@ function prendi() {
 }
 function indietro() { const s = G.scelta; if (s.presi.length) { const id = s.presi.pop(); cella(CELLE.indexOf(id)); } else titolo(); }
 function comandi(poi) {
+  if (PF.tocco.attivo) { menu('<h2>Comandi</h2><p><b>Leva a sinistra:</b> muovi, salta, abbassati. Per parare tienila lontano dall’avversario, in basso contro i calci bassi. Due colpetti nello stesso verso fanno lo scatto.<br><b>Pulsanti a destra:</b> leggero, medio e forte si legano fra loro se vanno a segno. La presa funziona da vicino.<br><b>Speciale:</b> la barra sotto la vita si riempie col tempo. Quando è piena si illumina e hai fino a tre speciali; finite quelle, aspetta che si riempia di nuovo.</p>', [['Indietro', poi]], true); return; }
   const k = t => `<kbd>${t}</kbd>`; menu(`<h2>Comandi</h2><table class="tab"><tr><th></th><th>Giocatore 1</th><th>Giocatore 2</th></tr><tr><td>Muovi, salta, abbassati</td><td>${k('A')} ${k('D')} ${k('W')} ${k('S')}</td><td>${k('←')} ${k('→')} ${k('↑')} ${k('↓')}</td></tr><tr><td>Leggero, medio, forte</td><td>${k('J')} ${k('K')} ${k('L')}</td><td>${k(',')} ${k('.')} ${k('-')} <small>(a destra del punto)</small></td></tr><tr><td>Speciale</td><td>${k('U')} oppure ↓ ↘ → e un colpo</td><td>${k('M')} oppure ↓ ↙ ← e un colpo</td></tr><tr><td>Presa</td><td>${k('J')} + ${k('K')} da vicino</td><td>${k(',')} + ${k('.')} da vicino</td></tr><tr><td>Sfottò</td><td>${k('I')}</td><td>${k('N')}</td></tr></table>
-  <p><b>Parata:</b> tieni indietro. Accovacciato per i colpi bassi, in piedi per quelli dall'alto.<br><b>Catena:</b> leggero, medio, forte, speciale, premendo appena il colpo va a segno.<br><b>Scatto:</b> due tocchi nella stessa direzione.<br>${k('Esc')} pausa &nbsp; ${k('0')} muto &nbsp; ${k('F')} schermo intero</p>`, [['Indietro', poi]], true);
+  <p><b>Parata:</b> tieni indietro. Accovacciato per i colpi bassi, in piedi per quelli dall'alto.<br><b>Catena:</b> leggero, medio, forte, speciale, premendo appena il colpo va a segno.<br><b>Scatto:</b> due tocchi nella stessa direzione.<br><b>Speciali:</b> la barra sotto la vita si riempie col tempo. Piena, si illumina e ne hai fino a tre; finite quelle, deve riempirsi di nuovo.<br>${k('Esc')} pausa &nbsp; ${k('0')} muto &nbsp; ${k('F')} schermo intero</p>`, [['Indietro', poi]], true);
 }
 function tasto(e) {
   A.avvia(); volumi(); const K = PF.tasti.GLOBALI; if (e.repeat) return;
-  if (e.code === K.muto) { nota(A.silenzia() ? 'Muto' : 'Audio acceso'); return; } if (e.code === K.schermo) { document.fullscreenElement ? document.exitFullscreen() : $('#schermo').parentElement.requestFullscreen().catch(() => {}); return; } if (e.code === K.colpi) { G.vedi = !G.vedi; return; }
+  if (e.code === K.muto) { nota(A.silenzia() ? 'Muto' : 'Audio acceso'); return; } if (e.code === K.schermo) { schermoIntero(); return; } if (e.code === K.colpi) { G.vedi = !G.vedi; return; }
   if (e.code === K.pausa) { if (G.stato === 'lotta' || G.stato === 'sfida') pausa(); else if (G.stato === 'pausa') riprendi(); else if (G.scelta) indietro(); else if (G.stato === 'titolo') titolo(); return; }
   if (G.scelta) { musica(); const s = G.scelta, d = { ArrowRight: 1, KeyD: 1, ArrowLeft: -1, KeyA: -1, ArrowDown: 1, KeyS: 1, ArrowUp: -1, KeyW: -1 }[e.code]; if (d) { let i = s.su; do i = (i + d + CELLE.length) % CELLE.length; while (s.presi.includes(CELLE[i])); suono('menu'); cella(i); } else if (e.code === K.conferma || e.code === 'Space') { e.preventDefault(); prendi(); } return; }
   if (G.attesa) return;
@@ -181,7 +193,7 @@ function barre() { lati.forEach((l, i) => { const f = G.inc.L[i], c = l.querySel
 const scrivi = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; k === 't' ? e.textContent = v : k === 'x' ? e.style.transform = `scaleX(${v})` : e.classList.toggle(k, v); } };
 function aggiornaHud() {
   const I = G.inc, s = Math.max(0, Math.ceil(I.tempo / 60)); scrivi($('#tempo'), 't', String(s)); scrivi($('#tempo'), 'fretta', s <= 10 && I.siLotta);
-  I.L.forEach((f, i) => { const l = lati[i], v = f.vita / PF.regole.vita, q = l.querySelector('.vita'); scrivi(q, 'x', v.toFixed(3)); scrivi(q, 'poca', v < 0.25); scrivi(l.querySelector('.scia'), 'x', (f.vitaRossa / PF.regole.vita).toFixed(3)); l.querySelectorAll('.round i').forEach((d, k) => scrivi(d, 'vinto', k < f.roundVinti)); });
+  I.L.forEach((f, i) => { const l = lati[i], v = f.vita / PF.regole.vita, q = l.querySelector('.vita'); scrivi(q, 'x', v.toFixed(3)); scrivi(q, 'poca', v < 0.25); scrivi(l.querySelector('.scia'), 'x', (f.vitaRossa / PF.regole.vita).toFixed(3)); l.querySelectorAll('.round i').forEach((d, k) => scrivi(d, 'vinto', k < f.roundVinti)); const C = PF.regole.tempoCarica; l.querySelectorAll('.speciali i').forEach((d, k) => { const q = Math.max(0, Math.min(1, f.energia / C - k)); if (d._e !== (d._e = q.toFixed(2))) d.style.setProperty('--e', d._e); scrivi(d, 'piena', q >= 1); }); scrivi(l.querySelector('.speciali'), 'pronta', f.puoSpeciale); }); const io = I.L[0]; if (PF.tocco.attivo) PF.tocco.energia(io.energia / (PF.regole.cariche * PF.regole.tempoCarica), io.puoSpeciale);
 }
 function annuncia(t, sotto, ms) { const a = $('#annuncio'); a.innerHTML = `<b>${t}</b>` + (sotto ? `<small>${sotto}</small>` : ''); clearTimeout(annuncia.t); annuncia.t = setTimeout(() => { a.innerHTML = ''; }, ms); }
 let battute = []; function parla(f, testo, n = 110) { battute.push({ testo, f, chi: TITOLI[f.id].name, n: Math.max(n, Math.round(A.durata(f.id, testo) * 60) + 12) }); }
@@ -198,6 +210,8 @@ function evento(e) {
     case 'colpo': { da(e.x, ['leggero', 'medio', 'forte'][Math.min(3, e.forza) - 1]); if (e.forza > 1) da(e.x, 'schiaffo'); if (!e.ko) grida(L[e.su], 'ahi', [0, 0.08, 0.25, 0.6][Math.min(3, e.forza)]); S.colpo(e.forza * (e.ko ? 1.8 : 1)); const m = G.attori[e.su].m.uniformi; m.uLampo.value = 0.03 + 0.022 * e.forza; G.eccitati = Math.max(G.eccitati || 0, 30 + e.forza * 25); if (e.forza > 2) suono('ooh');
       if (e.combo > 1) { const c = comboEl[e.chi]; c.innerHTML = `<b>${e.combo} COLPI</b><small>${L[e.chi].dannoCombo} danni</small>`; c.classList.add('si'); spegni(c, 1100); } else if (e.contro) { const c = comboEl[e.chi]; c.innerHTML = '<b>CONTRO!</b>'; c.classList.add('si'); spegni(c, 800); } if (e.forza > 2 && !e.ko && !battute.length && Math.random() < 0.3) parla(L[e.su], aCaso(TITOLI[L[e.su].id].quotes.hit), 75); if (L.some(f => f.vita > 0 && f.vita < 250)) A.fretta(true); break; }
     case 'parata': da(e.x, 'parata'); S.colpo(e.forza * 0.35); break; case 'presa': da(e.x, 'presa'); grida(L[e.chi], 'presa'); break; case 'sciolta': da(e.x, 'sciolta'); annunciaMossa(0, ''); break;
+    case 'barraPiena': { anima(lati[e.chi].querySelector('.speciali'), 'lampo'); if (e.riaperta && !G.cpu[e.chi]) suono('carica'); break; }
+    case 'barraVuota': if (!G.cpu[e.chi]) { anima(lati[e.chi].querySelector('.speciali'), 'nega'); suono('menu'); } break;
     case 'speciale': annunciaMossa(e.chi, e.nome); da(e.x, 'forno'); grida(L[e.chi], 'speciale'); break; case 'onda': da(e.x, 'esplosione'); S.colpo(3); break; case 'sparo': da(e.x, 'lancio'); break; case 'proiettileFine': da(e.x, { mattone: 'mattone', impasto: 'colla', provola: 'fuoco', pianeta: 'fuoco' }[e.aspetto] || 'spiaccica'); if (e.deviato) da(e.x, 'sciolta'); break;
     case 'giro': da(e.x, L[e.chi].mossa.devia ? 'pala' : 'forbici'); break; case 'incendio': da(e.x, 'fuoco'); break; case 'impastato': da(e.x, 'colla'); break; case 'ripresa': da(e.x, 'presa'); break;
     case 'tonfo': da(e.x, 'tonfo'); S.colpo(1.6); break; case 'salto': da(L[e.chi].x, 'salto'); break; case 'atterra': da(e.x, 'atterra'); break; case 'scatto': da(L[e.chi].x, 'scatto'); break; case 'conto': suono('sconti'); break;
@@ -209,6 +223,8 @@ function evento(e) {
     case 'finito': fine(); break;
   }
 }
+/* fa ripartire da capo un'animazione breve */
+function anima(e, classe) { e.classList.remove('lampo', 'nega'); void e.offsetWidth; e.classList.add(classe); }
 function annunciaMossa(i, t) { const m = mossaEl[i]; if (!t) return; m.textContent = t; m.classList.add('si'); spegni(m, 1100); }
 
 /* ---------------- un fotogramma ---------------- */
@@ -224,6 +240,7 @@ function modo() { const I = G.inc; if (G.scelta) return { tipo: 'primoPiano', x:
 let prima = 0, resto = 0; const P60 = 1 / 60;
 function giro(ora) {
   requestAnimationFrame(giro); let dt = Math.min(0.1, (ora - prima) / 1000); prima = ora; if (Math.abs(dt - P60) < 0.0025) dt = P60; const t0 = performance.now(); let n = 0;
+  PF.tocco.mostra(G.stato === 'lotta' && !G.attesa); if (inVerticale() && !G.attesa && (G.stato === 'lotta' || G.stato === 'sfida')) pausa();
   if (G.stato !== 'pausa' && !G.fermo) { resto += dt; while (resto >= P60 * 0.999 && n++ < 5) { passo(); resto -= P60; } if (n >= 5) resto = 0; } const S = G.scena; if (G.stato !== 'pausa') S.arena.passo(dt, G.eccitati > 0, S.C.x); S.inquadra(G.inc.L, modo(), ora / 1000, G.stato === 'pausa' ? 0 : dt); if (!G.fermo) S.disegna(ora / 1000);
   G.misure.push([dt * 1000, performance.now() - t0]); if (G.misure.length > 600) G.misure.shift(); adatta(dt);
 }

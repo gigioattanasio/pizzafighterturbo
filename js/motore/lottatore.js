@@ -8,6 +8,7 @@ const INTOCCABILI = { vola: 1, aTerra: 1, rialza: 1, presaSubisce: 1, presaEsegu
 class Lottatore {
   constructor(id, indice) {
     this.id = id; this.indice = indice; this.dati = PF.lottatori[id]; this.comandi = new PF.Comandi(); this.roundVinti = 0;
+    this.energia = 0; this.sbloccata = false;                     // la barra delle speciali vale per tutto l'incontro, non per un round
     this.perRound();
   }
   /* Tutto quello che vale per un solo round si azzera qui, senza eccezioni */
@@ -26,6 +27,14 @@ class Lottatore {
   get basso() { return this.stato === 'accovacciato' || (this.stato === 'attacco' && this.mossa.id[0] === 'c') || (this.stato === 'parata' && this.bassa) || (this.stato === 'colpito' && this.bassa); }
   get inRecupero() { return this.stato === 'attacco' && this.t >= this.mossa.avvio + this.mossa.attivi; }
 
+  /* Barra delle speciali. Si riempie col tempo e si sblocca solo da piena: da lì ogni speciale consuma una carica.
+     Finché ne resta una intera si può continuare, e intanto si ricarica; finite le cariche si richiude fino alla prossima barra piena */
+  get puoSpeciale() { return this.sbloccata && this.energia >= PF.regole.tempoCarica; }
+  ricarica(inc) {
+    const pieno = PF.regole.cariche * PF.regole.tempoCarica; if (this.energia >= pieno) return;
+    this.energia = Math.min(pieno, this.energia + (this.dati.ricarica || 1)); if (this.energia >= pieno) { const era = this.sbloccata; this.sbloccata = true; inc.evento('barraPiena', { chi: this.indice, riaperta: !era }); }
+  }
+  spendi() { this.energia -= PF.regole.tempoCarica; if (this.energia < PF.regole.tempoCarica) this.sbloccata = false; }
   /* Area che può essere colpita: [x0, x1, y0, y1] nel mondo */
   corpo() {
     const m = this.dati.mezzo, sotto = this.stato === 'aria' || (this.stato === 'attacco' && this.y > 0) ? 0.3 : 0;
@@ -50,7 +59,11 @@ class Lottatore {
     if (!aria && !soloGrado && c.presa()) { c.consuma('L', 'M'); return this.attacca('presa', inc); }
     if (!aria) {
       const pugno = ['H', 'M', 'L'].find(k => c.premuto(k));
-      if (c.premuto('S') || (pugno && c.quarto())) { c.consuma('S', 'L', 'M', 'H'); c.consumaMossa(); return this.attacca('speciale', inc); }
+      if (c.premuto('S') || (pugno && c.quarto())) {
+        if (this.puoSpeciale) { this.spendi(); c.consuma('S', 'L', 'M', 'H'); c.consumaMossa(); return this.attacca('speciale', inc); }
+        /* barra non pronta: il tasto speciale avvisa soltanto, la sequenza con un pugno dà il pugno normale */
+        if (c.premuto('S')) { c.consuma('S'); inc.evento('barraVuota', { chi: this.indice }); }
+      }
     }
     for (const [k, g] of [['H', 3], ['M', 2], ['L', 1]]) {
       if (!c.premuto(k) || g < soloGrado) continue;

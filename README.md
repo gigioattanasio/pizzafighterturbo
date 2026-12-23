@@ -33,6 +33,10 @@ Si combatte in giro per Napoli, a casa dell'avversario. Dove abita il Cosmico lo
 | Presa (da vicino) | J + K | , + . |
 | Sfottò | I | N |
 
+**Speciali:** la barra sotto la vita si riempie col tempo. Quando è piena si illumina e hai fino a tre speciali; se le finisci, aspetta che si riempia di nuovo.
+
+**Dal telefono:** giralo in orizzontale. La leva è a sinistra, i pulsanti a destra.
+
 Per parare tieni la direzione opposta all'avversario. Esc mette in pausa, 0 toglie l'audio, F mette a schermo intero. Funzionano anche i joypad.
 
 ## Per chi ci mette le mani

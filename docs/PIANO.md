@@ -7,7 +7,11 @@ Luoghi (`js/grafica/luoghi.js`, abbinamenti in `PF.CASA`): contro la CPU e nel t
 
 Pugni e calci di base dei sei nuovi vengono da Porzione e Tramontoscuro (`stile` in `js/motore/dati.js`): da rendere unici uno per uno.
 
-Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 45% e il 60% degli incontri. Il boss perde fra l'8% e il 35% contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
+Barra delle speciali (`REGOLE.cariche` e `tempoCarica` in `dati.js`): si riempie col tempo, 6 secondi a carica e 18 in tutto. Si sblocca solo da piena e dà fino a tre speciali; intanto continua a ricaricarsi. Finite le cariche si richiude fino alla prossima barra piena. Resta da un round all'altro e riparte vuota a ogni incontro. Vale anche per CPU e boss.
+
+Telefono e tavolette (`js/tocco.js`): leva a sinistra e pulsanti a destra in trasparenza, visibili solo se si tocca lo schermo. Si gioca solo in orizzontale: in verticale il gioco va in pausa e chiede di girare il telefono. Provato con uno schermo simulato, non ancora su un telefono vero.
+
+Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 42% e il 58% degli incontri (`difesa` in `dati.js` li tiene pari). Il boss perde circa un quarto delle volte contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
 
 Voci: grida e una frase di presentazione a testa, più tutte le frasi di Porzione e Tramontoscuro scritte prima. Le altre frasi si leggono soltanto: si registrano dopo la riscrittura dei testi. Il testo mostrato è in napoletano corretto, quello letto passa da `strumenti/pronuncia.mjs` («Jamme» si dice «iamm»).
 
@@ -30,6 +34,8 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 | Dove | Cosa |
 |---|---|
 | `js/motore/` | regole di lotta senza grafica: dati delle mosse, comandi, lottatore, incontro, CPU, sfida a parole. Il torneo sta in `js/gioco.js` |
+| `js/tocco.js` | comandi a sfioramento |
+| `strumenti/revisione-frasi.mjs` | sito locale per rivedere le frasi una alla volta (`node strumenti/revisione-frasi.mjs`, porta 8138); le scelte vanno in `.claude/revisione/`, solo in locale |
 | `strumenti/personaggi.html` | tavola con tutti i personaggi, figura intera e volto |
 | `js/grafica/` | armi, modelli, pose e animazioni, stoffa, effetti, inquadratura; `arena.js` ha la base di tutti i luoghi e Mergellina, `luoghi.js` gli altri otto |
 | `js/gioco.js` | menu, incontro a schermo, suoni |

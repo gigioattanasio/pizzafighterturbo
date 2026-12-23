@@ -2,7 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0706">
 <title>Pizza Fighter Turbo</title>
 <link rel="stylesheet" href="stile.css">
 </head>
@@ -10,9 +14,9 @@
 <div id="schermo">
   <canvas id="tela"></canvas>
   <div id="hud" hidden>
-    <div class="lato sin"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
+    <div class="lato sin"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="speciali"><i></i><i></i><i></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
     <div id="tempo">60</div>
-    <div class="lato des"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
+    <div class="lato des"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="speciali"><i></i><i></i><i></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
     <div class="combo sin"></div><div class="combo des"></div>
     <div class="mossa sin"></div><div class="mossa des"></div>
   </div>
@@ -24,10 +28,13 @@
   <div id="sipario"><b></b></div>
   <div id="carica"><b>PIZZA FIGHTER <em>TURBO</em></b><span>Si scalda il forno…</span></div>
 </div>
+<div id="tocco" hidden></div>
+<div id="gira"><i></i><b>Gira il telefono</b><span>Si gioca in orizzontale.</span></div>
 <script src="vendor/three/three.classico.js"></script>
 <script src="js/roster.js"></script>
 <script src="suoni/effetti.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/tocco.js"></script>
 <script src="js/tasti.js"></script>
 <script src="js/motore/dati.js"></script>
 <script src="js/motore/comandi.js"></script>

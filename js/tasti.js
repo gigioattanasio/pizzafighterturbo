@@ -1,4 +1,4 @@
-/* Tastiera e joypad → intenzioni dei due giocatori. Ogni tasto ha un solo significato. */
+/* Tastiera, joypad e schermo tattile → intenzioni dei due giocatori. Ogni tasto ha un solo significato. */
 (function () {
 'use strict';
 const PF = globalThis.PF = globalThis.PF || {};
@@ -20,6 +20,6 @@ function joypad(i) {
   const b = n => g.buttons[n] && g.buttons[n].pressed, x = g.axes[0] || 0, y = g.axes[1] || 0;
   return { sx: b(14) || x < -0.45, dx: b(15) || x > 0.45, su: b(12) || y < -0.55, giu: b(13) || y > 0.45, L: b(2), M: b(3), H: b(5) || b(1), S: b(0), T: b(7) };
 }
-function leggi(i) { const m = MAPPE[i], j = joypad(i), t = {}; for (const k in m) { t[k] = giu[m[k]] || tocchi[m[k]] || j[k] ? 1 : 0; tocchi[m[k]] = 0; } return t; }
+function leggi(i) { const m = MAPPE[i], j = joypad(i), s = i === 0 && PF.tocco ? PF.tocco.leggi() : {}, t = {}; for (const k in m) { t[k] = giu[m[k]] || tocchi[m[k]] || j[k] || s[k] ? 1 : 0; tocchi[m[k]] = 0; } return t; }
 PF.tasti = { avvia, leggi, MAPPE, GLOBALI, giu, dimentica() { for (const k in tocchi) tocchi[k] = 0; } };
 })();

@@ -34,7 +34,7 @@ class Cpu {
     /* Dopo un contatto continua la catena */
     if (f.stato === 'attacco' && f.contatto && f.mossa.annulla) {
       if (this.catenaDi !== f.mossa || this.catenaT > f.t) { this.catenaDi = f.mossa; this.continua = this.prob(k.catena * (f.aSegno ? 1 : 0.4)); } this.catenaT = f.t;
-      if (this.continua && f.t % 2) { const g = f.mossa.annulla; return this.tasti(g === 1 ? { M: 1 } : g === 2 ? (this.prob(0.5) ? { H: 1 } : { S: 1 }) : { S: f.aSegno }); }
+      if (this.continua && f.t % 2) { const g = f.mossa.annulla; const sp = f.puoSpeciale; return this.tasti(g === 1 ? { M: 1 } : g === 2 ? (!sp || this.prob(0.5) ? { H: 1 } : { S: 1 }) : { S: f.aSegno && sp }); }
       return {};
     }
     if (!f.libero && f.stato !== 'aria') return {};
@@ -55,8 +55,8 @@ class Cpu {
   }
   decidi(dist, inc) {
     const k = this.k, r = this.caso(), f = this.f, spara = f.dati.speciale.tipo === 'proiettile', perde = f.vita < f.altro.vita && inc.tempo < 900;
-    const gitt = f.dati.speciale.gittata || [1.7, 9]; if (f.dati.speciale.tipo === 'raffica' && dist > 1.15 && dist < 1.9 && r < 0.1) { this.fila([{ S: 1 }, 2]); this.piano = 'studia'; this.fine = this.ora + 50; return; }
-    if (dist > gitt[0] && dist < gitt[1] && spara && r < 0.22 && !inc.proiettili.some(p => p.di === f.indice)) { this.fila([{ S: 1 }, 2]); this.piano = 'studia'; this.fine = this.ora + 45; return; }
+    const gitt = f.dati.speciale.gittata || [1.7, 9]; if (f.puoSpeciale && f.dati.speciale.tipo === 'raffica' && dist > 1.15 && dist < 1.9 && r < 0.1) { this.fila([{ S: 1 }, 2]); this.piano = 'studia'; this.fine = this.ora + 50; return; }
+    if (f.puoSpeciale && dist > gitt[0] && dist < gitt[1] && spara && r < 0.22 && !inc.proiettili.some(p => p.di === f.indice)) { this.fila([{ S: 1 }, 2]); this.piano = 'studia'; this.fine = this.ora + 45; return; }
     if (dist > 1.5 && dist < 2.7 && this.prob(0.16 * k.aggressivo)) { this.fila([{ su: 1, avanti: 1 }, 6]); this.fine = this.ora + 50; this.piano = 'studia'; return; }
     /* chi è impastato va raggiunto subito */
     if (f.altro.impastato > 20 && this.prob(0.8)) { this.piano = 'avanza'; this.tiro = 0.75 + 0.35 * this.caso(); this.fine = this.ora + 60; return; }

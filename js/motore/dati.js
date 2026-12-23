@@ -12,7 +12,9 @@ const REGOLE = {
   memoriaTasti: 7,       // un colpo premuto poco prima resta valido
   finestraPresa: 3,      // i due tasti della presa possono arrivare sfalsati
   finestraMossa: 20,     // la sequenza basso-avanti scade
-  scioglie: 9            // tempo per liberarsi da una presa
+  scioglie: 9,           // tempo per liberarsi da una presa
+  cariche: 3,            // quante speciali contiene la barra piena
+  tempoCarica: 360       // fotogrammi per ricaricarne una: 6 secondi, 18 per tutta la barra
 };
 
 /* avvio / attivi / recupero; fermo = pausa d'impatto; stordisce / parato = fotogrammi in cui l'avversario non agisce;
@@ -98,6 +100,8 @@ Object.assign(LOTTATORI, {
 LOTTATORI.cosmico = nuovo({ nome: "'O Cosmico", corto: 'COSMICO', boss: true, difesa: 0.86, avanti: 0.0252, indietro: 0.021, saltoVx: 0.041, scatto: 1.02, mezzo: 0.27, alto: 1.86, peso: 1.25, forza: 1.04,
   stile: { L: T, M: T, cL: T, aL: T, aM: T, sfotto: T, vittoria: T, intro: T }, nomi: { L: 'Polvere di stelle', M: 'Cometa', H: 'Supernova', cH: 'Orbita bassa', presa: 'Buco nero' },
   speciale: { ...tiro, attivi: 25, aspetto: 'pianeta', nome: 'PIOGGIA PLANETARIA', avvio: 17, recupero: 27, danno: 40, fermo: 8, stordisce: 22, parato: 14, spinta: 0.05, forza: 2, velocita: 0.074, daX: 0.8, daY: 1.5, raggio: 0.19, salve: [1.5, 0.42, 1.12], ogni: 11 } });
+/* difesa: quanto danno passa. Tiene pari gli otto da quando le speciali sono contate */
+for (const [id, d] of Object.entries({ porzione: 1.07, tramontoscuro: 0.89, martucciello: 1.03, forgillo: 1.02, pepe: 1.02, tigriello: 0.92 })) LOTTATORI[id].difesa = d;
 LOTTATORI.porzione.peso = 1; LOTTATORI.tramontoscuro.peso = 1.08; LOTTATORI.tramontoscuro.speciale.aspetto = 'portafoglio';
 
 PF.regole = REGOLE; PF.lottatori = LOTTATORI;

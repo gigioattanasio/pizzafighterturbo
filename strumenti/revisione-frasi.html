@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione delle frasi</title>
+<style>
+  :root { --crema: #fff0cf; --rosso: #d1301c; --oro: #ffc44d; --scuro: #190d09; --carta: #2a1711; --tenue: #e3c9a0;
+    --titolo: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--scuro); color: var(--crema); font: 16px/1.35 "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+  button, select, textarea, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: #3d231a; border: 1px solid #fff0cf55; border-radius: 8px; padding: .5em .9em; }
+  button:hover:not(:disabled) { border-color: var(--oro); }
+  button:disabled { opacity: .4; cursor: default; }
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 10px 16px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  h1 { font: italic 400 26px/1 var(--titolo); letter-spacing: .03em; color: var(--oro); }
+  #avanzamento { font-weight: 600; }
+  #salvataggio { margin-left: auto; font-size: 14px; color: #a9d992; }
+  #salvataggio.male { color: #fff; background: var(--rosso); padding: 3px 10px; border-radius: 6px; font-weight: 600; }
+  .filo { height: 5px; background: #000; border-radius: 3px; margin: 6px 0 8px; overflow: hidden; }
+  .filo i { display: block; height: 100%; background: var(--oro); width: 0; }
+  .filtri { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin-bottom: 8px; }
+  .filtri label { display: grid; gap: 2px; font-size: 13px; color: var(--tenue); }
+  select { background: var(--carta); border: 1px solid #fff0cf55; border-radius: 8px; padding: 5px 8px; max-width: 100%; }
+  #avviso { background: var(--oro); color: var(--scuro); border-radius: 8px; padding: 6px 12px; margin-bottom: 8px; }
+
+  #finito { text-align: center; font: italic 400 28px/1.2 var(--titolo); color: var(--scuro); background: var(--oro); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+  #vuoto { padding: 40px 0; text-align: center; font-size: 19px; }
+
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .riquadro { background: var(--carta); border: 1px solid #fff0cf22; border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .chi { display: flex; gap: 12px; align-items: center; }
+  .chi img, .chi .senza { width: 88px; height: 88px; flex: none; border: 2px solid var(--crema); border-radius: 10px; background: linear-gradient(#8e2a1a, #3a120c); object-fit: cover; }
+  .chi .senza { display: grid; place-items: center; font: italic 400 40px var(--titolo); color: var(--oro); }
+  .chi h2 { font: italic 400 26px/1.1 var(--titolo); letter-spacing: .03em; }
+  .chi p { color: var(--tenue); font-size: 15px; }
+  .tipo { display: inline-block; background: var(--rosso); color: #fff; font-size: 13px; font-weight: 600; border-radius: 5px; padding: 1px 8px; margin-bottom: 3px; }
+  #quando { margin: 8px 0; color: var(--tenue); font-size: 15px; }
+  #frase { background: var(--crema); color: #2a120b; border-radius: 12px; padding: 12px 16px; font-size: 23px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .sotto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  #senzaVoce { color: var(--tenue); font-size: 14px; }
+  .box { border-radius: 10px; padding: 8px 12px; margin-top: 8px; font-size: 15px; }
+  #segnalata { border: 3px solid var(--oro); background: #4a2c08; }
+  #segnalata b { color: var(--oro); }
+  #segnalata button { margin-top: 6px; background: var(--oro); color: var(--scuro); font-weight: 700; }
+  #cambiata { background: var(--rosso); color: #fff; }
+  #contesto { background: #0006; color: var(--tenue); }
+  #contesto p + p { margin-top: 4px; color: var(--crema); }
+  #stato { margin-bottom: 8px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  #stato button { font-size: 13px; padding: 3px 10px; font-weight: 400; }
+
+  .campo { margin-bottom: 8px; }
+  .campo .riga { display: flex; justify-content: space-between; align-items: end; gap: 8px; margin-bottom: 3px; }
+  label.grande { font-weight: 700; }
+  textarea, input[type=text] { width: 100%; background: #fffaf0; color: #2a120b; border: 2px solid transparent; border-radius: 8px; padding: 7px 10px; font-size: 17px; }
+  textarea { resize: vertical; min-height: 66px; }
+  .spiega { font-size: 13px; color: var(--tenue); margin-top: 3px; }
+  #ricalcola { font-size: 13px; padding: 2px 10px; }
+  #vabene { width: 100%; background: var(--rosso); border-color: var(--oro); font: italic 400 24px/1.2 var(--titolo); letter-spacing: .04em; color: #fff; padding: .4em; }
+  .altre { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; margin-top: 8px; align-items: end; }
+  .altre label { font-size: 13px; color: var(--tenue); display: grid; gap: 2px; min-width: 0; }
+  .altre input { font-size: 15px; padding: 6px 8px; }
+  .sposta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+  .sposta span { font-size: 14px; color: var(--tenue); text-align: center; }
+  .tasti { font-size: 12px; color: var(--tenue); text-align: center; margin-top: 6px; opacity: .85; }
+
+  dialog { width: min(760px, 94vw); max-height: 86vh; margin: auto; padding: 0; background: var(--carta); color: var(--crema); border: 2px solid var(--oro); border-radius: 12px; }
+  dialog::backdrop { background: #000b; }
+  dialog .testa { position: sticky; top: 0; background: var(--carta); display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #fff0cf33; }
+  #righe { list-style: none; padding: 6px; }
+  #righe button { display: grid; grid-template-columns: 1.6em 11em 1fr; gap: 8px; width: 100%; text-align: left; border: 0; border-radius: 6px; background: transparent; padding: 5px 8px; font-size: 14px; }
+  #righe button:hover, #righe button[aria-current] { background: #6a2a18; }
+  #righe small { color: var(--tenue); }
+
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+    .pagina { padding: 8px 10px; }
+    h1 { font-size: 22px; width: 100%; }
+    #salvataggio { margin-left: 0; }
+    .filtri label { flex: 1 1 40%; }
+    #frase { font-size: 20px; }
+    .altre { grid-template-columns: 1fr 1fr; }
+    .altre label { grid-column: 1 / -1; grid-row: 1; }
+    .tasti { display: none; }
+    #righe button { grid-template-columns: 1.6em 1fr; }
+    #righe button small, #righe button span:last-child { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Revisione delle frasi</h1>
+    <span id="avanzamento">Carico le frasi…</span>
+    <span id="salvataggio" role="status"></span>
+  </header>
+  <div class="filo" aria-hidden="true"><i id="barra"></i></div>
+  <div class="filtri">
+    <label>Mostra
+      <select id="fMostra">
+        <option value="dafare">Da rivedere</option>
+        <option value="segnalate">Segnalate</option>
+        <option value="viste">Già viste</option>
+        <option value="tutte">Tutte</option>
+      </select></label>
+    <label>Personaggio <select id="fChi"><option value="">Tutti</option></select></label>
+    <label>Tipo di frase
+      <select id="fTipo">
+        <option value="">Tutti</option>
+        <option value="presentazione">Presentazione</option>
+        <option value="vince">Quando vince</option>
+        <option value="perde">Quando perde</option>
+        <option value="colpo">Colpo forte</option>
+        <option value="presa-in-giro">Presa in giro in lotta</option>
+        <option value="sfotto">Sfida: sfottò</option>
+        <option value="risposta">Sfida: risposta giusta</option>
+        <option value="sbagliata">Sfida: risposte sbagliate</option>
+        <option value="grido">Grida</option>
+        <option value="soprannome">Soprannomi</option>
+        <option value="mossa">Nomi delle mosse</option>
+        <option value="annuncio">Annunci</option>
+      </select></label>
+    <button type="button" id="apriElenco">Elenco delle frasi</button>
+  </div>
+  <p id="avviso" hidden></p>
+  <p id="finito" hidden>Finito! Dillo a Claude in chat.</p>
+  <p id="vuoto" hidden>Con questi filtri non c’è nessuna frase. Cambia «Mostra», «Personaggio» o «Tipo di frase».</p>
+
+  <main id="scheda" hidden>
+    <section class="riquadro">
+      <div class="chi">
+        <img id="ritratto" alt="">
+        <div class="senza" id="senzaRitratto" aria-hidden="true">?</div>
+        <div>
+          <span class="tipo" id="tipo"></span>
+          <h2 id="nome"></h2>
+          <p id="aChi"></p>
+        </div>
+      </div>
+      <p id="quando"></p>
+      <p id="frase"></p>
+      <div class="sotto">
+        <button type="button" id="ascolta">▶ Ascolta la voce di adesso</button>
+        <span id="senzaVoce">Voce non ancora registrata</span>
+      </div>
+      <div class="box" id="segnalata">
+        <p><b>Da controllare:</b> <span id="perche"></span></p>
+        <p id="rigaProposta">Proposta: <i id="proposta"></i></p>
+        <button type="button" id="usaProposta">Usa questa proposta</button>
+      </div>
+      <p class="box" id="cambiata"></p>
+      <div class="box" id="contesto"><p id="contestoTitolo"></p><p id="contestoNuovo"></p></div>
+    </section>
+
+    <section class="riquadro">
+      <div id="stato"><span id="statoTesto"></span><button type="button" id="annulla">Annulla la scelta</button></div>
+      <div class="campo">
+        <div class="riga"><label class="grande" for="testo">Modifica</label></div>
+        <textarea id="testo" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="campo" id="campoPronuncia">
+        <div class="riga"><label class="grande" for="pronuncia">Pronuncia</label><button type="button" id="ricalcola">Ricalcola</button></div>
+        <textarea id="pronuncia" rows="2" maxlength="1000" aria-describedby="spiega"></textarea>
+        <p class="spiega" id="spiega">È come la leggerà la voce, scritta come si dice (es. Jamme → Iamm). Gli accenti dicono dove cade la voce.</p>
+      </div>
+      <button type="button" id="vabene">Va bene</button>
+      <div class="altre">
+        <button type="button" id="togli">Toglila</button>
+        <label>Cosa non va? (facoltativo)<input type="text" id="nota" maxlength="1000"></label>
+        <button type="button" id="proponi">Proponimi altro</button>
+      </div>
+      <div class="sposta">
+        <button type="button" id="indietro">← Indietro</button>
+        <span id="posto"></span>
+        <button type="button" id="avanti">Avanti →</button>
+      </div>
+      <p class="tasti">Cmd + Invio = Va bene / Salva · Alt + ← → = indietro / avanti</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="elenco" aria-labelledby="titoloElenco">
+  <div class="testa"><b id="titoloElenco">Tocca una frase per andarci</b><button type="button" id="chiudiElenco">Chiudi</button></div>
+  <ul id="righe"></ul>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const tieni = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* pazienza */ } };
+const SEGNI = { ok: '✓', modificata: '✎', togli: '✕', proponi: '?' };
+const NOMI_STATO = { ok: '✓ Va bene così', modificata: '✎ Modificata', togli: '✕ Da togliere', proponi: '? Da sostituire: hai chiesto un’altra proposta' };
+
+let frasi = [], perId = new Map(), salvate = {}, segnalate = {};
+/* le scelte non ancora arrivate al server restano anche nel browser, così non si perdono */
+let inSospeso = leggi('frasi-in-sospeso', {});
+let lista = [], qui = null, aMano = false, richiesta = 0, calcolo = Promise.resolve(), timerSalva = 0, inInvio = false, spento = false;
+
+/* ---------------- salvataggio ---------------- */
+function segna(id, voce) {
+  if (voce) salvate[id] = voce; else delete salvate[id];
+  inSospeso[id] = voce; tieni('frasi-in-sospeso', inSospeso);
+  indicatore(); conta();
+}
+const invia = (via, dati, extra) => fetch(via, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati), ...extra });
+async function spedisci() {
+  if (inInvio) return; inInvio = true;
+  try {
+    for (const id of Object.keys(inSospeso)) {
+      const voce = inSospeso[id];
+      const r = await invia('/salva', voce ? { id, ...voce } : { id, stato: null });
+      if (!r.ok && r.status !== 400) throw Error('rifiutato');
+      if (inSospeso[id] === voce) delete inSospeso[id];   // 400 = frase che nel gioco non c'è più
+      tieni('frasi-in-sospeso', inSospeso);
+    }
+    spento = false;
+  } catch { spento = true; }
+  inInvio = false; indicatore();
+  if (!spento && Object.keys(inSospeso).length) spedisci();
+}
+function indicatore() {
+  const s = $('salvataggio'), manca = Object.keys(inSospeso).length;
+  s.classList.toggle('male', spento);
+  s.textContent = spento ? 'Non salvato: il server è spento? Riprovo da solo.' : manca ? 'Salvo…' : 'Salvato';
+}
+setInterval(async () => {
+  if (Object.keys(inSospeso).length) await spedisci();
+  if (!spento && !timerSalva) completaPronuncia();
+}, 3000);
+/* una pronuncia rimasta vuota perché il server era spento */
+async function completaPronuncia() {
+  if (!qui?.haPronuncia || aMano || $('pronuncia').value || !$('testo').value) return;
+  const f = qui; await ricalcola();
+  if (qui === f && $('pronuncia').value && salvate[f.id]) { raccogli(); spedisci(); }
+}
+
+/* ---------------- la frase sullo schermo ---------------- */
+const differisce = () => $('testo').value !== qui.testo || (qui.haPronuncia && $('pronuncia').value !== qui.pronuncia);
+/* ciò che c'è nei campi diventa la scelta per questa frase; "stato" solo quando si preme un pulsante */
+function raccogli(stato) {
+  if (!qui) return;
+  const prima = salvate[qui.id], testo = $('testo').value, pronuncia = qui.haPronuncia ? $('pronuncia').value : '', nota = $('nota').value;
+  if (!stato) {
+    stato = prima?.stato;
+    if (stato !== 'togli' && stato !== 'proponi') {
+      if (differisce()) stato = 'modificata';
+      else if (stato === 'modificata') stato = nota ? 'proponi' : null;
+      else if (!stato && nota) stato = 'proponi';
+    }
+    if (prima && stato === prima.stato && testo === prima.testo && pronuncia === prima.pronuncia && nota === prima.nota) return;
+    if (!stato && !prima) return;
+  }
+  segna(qui.id, stato ? { stato, originale: qui.testo, testo, pronuncia, nota } : null);
+  disegnaStato();
+}
+/* salva subito ciò che si sta scrivendo (prima di cambiare frase) */
+async function chiudiBozza() {
+  if (!timerSalva) return;
+  await calcolo; clearTimeout(timerSalva); timerSalva = 0; raccogli(); spedisci();
+}
+function programma() {
+  clearTimeout(timerSalva); $('salvataggio').textContent = spento ? $('salvataggio').textContent : 'Scrivi pure, salvo da solo…';
+  timerSalva = setTimeout(async () => { await calcolo; timerSalva = 0; raccogli(); spedisci(); }, 700);
+  disegnaPulsante();
+}
+async function chiediPronuncia(testo) {
+  if (qui.soloSentita) return testo;
+  const r = await invia('/pronuncia', { testo }); if (!r.ok) throw Error('no');
+  return (await r.json()).pronuncia;
+}
+function ricalcola() {
+  const mia = ++richiesta, testo = $('testo').value;
+  calcolo = chiediPronuncia(testo).then(p => { if (mia === richiesta) { $('pronuncia').value = p; disegnaPulsante(); } })
+    .catch(() => {
+      /* server spento: meglio vuota che sbagliata, si ricalcola appena torna */
+      if (mia === richiesta) $('pronuncia').value = '';
+      spento = true; indicatore();
+    });
+  return calcolo;
+}
+function disegnaPulsante() { if (qui) $('vabene').textContent = differisce() ? 'Salva la modifica' : 'Va bene'; }
+function disegnaStato() {
+  const v = salvate[qui.id];
+  $('statoTesto').textContent = v ? NOMI_STATO[v.stato] : 'Ancora da rivedere';
+  $('annulla').hidden = !v;
+  disegnaPulsante();
+}
+
+function mostra(f) {
+  qui = f; richiesta++; calcolo = Promise.resolve(); clearTimeout(timerSalva); timerSalva = 0;
+  $('scheda').hidden = !f; $('vuoto').hidden = !!f;
+  if (!f) return;
+  tieni('frasi-qui', f.id);
+  const v = salvate[f.id], s = segnalate[f.id];
+  $('tipo').textContent = f.etichetta;
+  $('nome').textContent = f.chi;
+  $('aChi').textContent = f.a ? 'rivolto a ' + f.a : '';
+  $('quando').textContent = f.quando;
+  $('frase').textContent = f.testo;
+  $('ritratto').hidden = !f.chiId; $('senzaRitratto').hidden = !!f.chiId;
+  if (f.chiId) { $('ritratto').src = '/ritratti/' + f.chiId + '.webp'; $('ritratto').alt = 'Ritratto di ' + f.chi; }
+  $('ascolta').hidden = !f.haVoce; $('senzaVoce').hidden = f.haVoce || !f.haPronuncia;
+
+  $('segnalata').hidden = !s;
+  if (s) {
+    $('perche').textContent = s.perche || 'segnalata';
+    $('rigaProposta').hidden = $('usaProposta').hidden = !s.proposta;
+    $('proposta').textContent = s.proposta || '';
+  }
+  /* il gioco è cambiato da quando è stata salvata la scelta? */
+  const vecchia = v && v.originale !== f.testo;
+  $('cambiata').hidden = !vecchia;
+  if (vecchia) $('cambiata').textContent = v.testo === f.testo ? 'La tua modifica è già nel gioco. Prima era: «' + v.originale + '»'
+    : 'Attenzione: nel gioco questa frase è cambiata dopo la tua scelta. Prima era: «' + v.originale + '»';
+
+  const altra = f.coppia && perId.get(f.coppia + (f.id.endsWith('.i') ? '.ok' : '.i'));
+  $('contesto').hidden = !altra;
+  if (altra) {
+    const va = salvate[altra.id];
+    $('contestoTitolo').textContent = (f.id.endsWith('.i') ? altra.chi + ' risponde: «' : altra.chi + ' aveva detto: «') + altra.testo + '»';
+    const nuovo = va?.stato === 'togli' ? 'Hai scelto di toglierla.' : va && va.testo !== altra.testo ? 'La tua versione: «' + va.testo + '»' : '';
+    $('contestoNuovo').textContent = nuovo; $('contestoNuovo').hidden = !nuovo;
+  }
+
+  $('testo').value = v ? v.testo : f.testo;
+  $('campoPronuncia').hidden = !f.haPronuncia;
+  $('pronuncia').value = !f.haPronuncia ? '' : v ? v.pronuncia : f.pronuncia;
+  $('nota').value = v?.nota || '';
+  /* se la pronuncia salvata è diversa da quella calcolata, l'ha scritta l'autore: non va toccata */
+  aMano = false;
+  if (f.haPronuncia && v && !v.pronuncia) aMano = false;
+  else if (f.haPronuncia && v && v.testo !== f.testo) {
+    aMano = true; const mia = richiesta;
+    chiediPronuncia(v.testo).then(p => { if (mia === richiesta && p === v.pronuncia) aMano = false; }).catch(() => {});
+  } else if (f.haPronuncia && v && v.pronuncia !== f.pronuncia) aMano = true;
+
+  const i = lista.indexOf(f.id);
+  $('posto').textContent = (i + 1) + ' di ' + lista.length + ' in elenco';
+  $('indietro').disabled = i <= 0; $('avanti').disabled = i >= lista.length - 1;
+  disegnaStato();
+  completaPronuncia();
+}
+
+/* ---------------- elenco, filtri, movimento ---------------- */
+const passa = f => {
+  const m = $('fMostra').value, chi = $('fChi').value, tipo = $('fTipo').value;
+  if (chi && f.chiId !== chi) return false;
+  if (tipo && f.tipo !== tipo) return false;
+  return m === 'tutte' || (m === 'segnalate' ? f.id in segnalate : m === 'viste' ? f.id in salvate : !(f.id in salvate));
+};
+/* le segnalate vengono per prime */
+const ordinate = () => [...frasi].sort((a, b) => (b.id in segnalate) - (a.id in segnalate));
+function filtra(preferita) {
+  lista = ordinate().filter(f => passa(f) || f.id === preferita).map(f => f.id);
+  tieni('frasi-filtri', [$('fMostra').value, $('fChi').value, $('fTipo').value]);
+  mostra(perId.get(preferita && lista.includes(preferita) ? preferita : lista[0]) || null);
+  conta();
+}
+function conta() {
+  const viste = frasi.filter(f => salvate[f.id]), n = s => viste.filter(f => salvate[f.id].stato === s).length;
+  const extra = [['modificata', 'modificate'], ['togli', 'da togliere'], ['proponi', 'da sostituire']]
+    .filter(([s]) => n(s)).map(([s, nome]) => n(s) + ' ' + nome);
+  $('avanzamento').textContent = [viste.length + ' di ' + frasi.length + ' viste', ...extra].join(' · ');
+  $('barra').style.width = 100 * viste.length / (frasi.length || 1) + '%';
+  $('finito').hidden = !frasi.length || viste.length < frasi.length;
+}
+async function vai(passo) {
+  await chiudiBozza();
+  const id = lista[lista.indexOf(qui?.id) + passo];
+  if (id) mostra(perId.get(id));
+}
+function prossima() {
+  const i = lista.indexOf(qui.id), dopo = [...lista.slice(i + 1), ...lista.slice(0, i)];
+  const soloNuove = ['dafare', 'segnalate'].includes($('fMostra').value);
+  const id = soloNuove ? dopo.find(x => !salvate[x]) : lista[i + 1];
+  if (id) return mostra(perId.get(id));
+  /* finito questo giro: si riparte da quello che resta */
+  if (frasi.some(f => !salvate[f.id])) { $('fMostra').value = 'dafare'; $('fChi').value = ''; $('fTipo').value = ''; filtra(); }
+  else mostra(qui);
+}
+async function scegli(stato) {
+  if (!qui) return;
+  const f = qui; await calcolo; if (qui !== f) return;
+  clearTimeout(timerSalva); timerSalva = 0;
+  if (stato === 'vabene') stato = differisce() ? 'modificata' : 'ok';
+  raccogli(stato); spedisci(); prossima();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- comandi ---------------- */
+$('testo').addEventListener('input', () => { if (qui.haPronuncia && !aMano) ricalcola(); programma(); });
+$('pronuncia').addEventListener('input', () => { aMano = true; richiesta++; calcolo = Promise.resolve(); programma(); });
+$('nota').addEventListener('input', programma);
+$('ricalcola').onclick = () => { aMano = false; ricalcola(); programma(); };
+$('usaProposta').onclick = () => {
+  $('testo').value = segnalate[qui.id].proposta; aMano = false;
+  if (qui.haPronuncia) ricalcola();
+  programma(); $('testo').focus();
+};
+$('vabene').onclick = () => scegli('vabene');
+$('togli').onclick = () => scegli('togli');
+$('proponi').onclick = () => scegli('proponi');
+$('annulla').onclick = () => { clearTimeout(timerSalva); timerSalva = 0; segna(qui.id, null); spedisci(); mostra(qui); };
+$('indietro').onclick = () => vai(-1);
+$('avanti').onclick = () => vai(1);
+let suono = null;
+$('ascolta').onclick = () => {
+  suono?.pause(); suono = new Audio('/voce/' + encodeURIComponent(qui.id));
+  suono.play().catch(() => { $('salvataggio').textContent = 'La voce non parte: il server è acceso?'; });
+};
+for (const id of ['fMostra', 'fChi', 'fTipo']) $(id).onchange = async () => { await chiudiBozza(); filtra(); };
+$('apriElenco').onclick = async () => {
+  await chiudiBozza();
+  $('righe').replaceChildren(...lista.map(id => {
+    const f = perId.get(id), li = document.createElement('li'), b = document.createElement('button');
+    const pezzo = (tag, testo) => { const e = document.createElement(tag); e.textContent = testo; return e; };
+    b.type = 'button'; if (f === qui) b.setAttribute('aria-current', 'true');
+    b.append(pezzo('span', SEGNI[salvate[id]?.stato] || (segnalate[id] ? '!' : '·')), pezzo('small', (f.chiId ? f.chi : 'Per tutti') + ' · ' + f.etichetta), pezzo('span', f.testo));
+    b.onclick = () => { $('elenco').close(); mostra(f); };
+    li.append(b); return li;
+  }));
+  if (!lista.length) $('righe').textContent = 'Nessuna frase con questi filtri.';
+  $('elenco').showModal();
+  $('righe').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
+};
+$('chiudiElenco').onclick = () => $('elenco').close();
+document.addEventListener('keydown', e => {
+  if ($('elenco').open) return;
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); if (!e.repeat) scegli('vabene'); }
+  else if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); vai(e.key === 'ArrowLeft' ? -1 : 1); }
+});
+/* chiudendo la pagina si manda quello che resta */
+window.addEventListener('pagehide', () => {
+  if (timerSalva) { clearTimeout(timerSalva); timerSalva = 0; raccogli(); }
+  for (const [id, voce] of Object.entries(inSospeso)) invia('/salva', voce ? { id, ...voce } : { id, stato: null }, { keepalive: true }).catch(() => {});
+});
+
+async function avvia() {
+  let d;
+  try {
+    const r = await fetch('/dati'); d = await r.json();
+    if (!r.ok) throw Error(d.errore);
+  } catch (e) {
+    $('avanzamento').textContent = 'Non riesco a leggere le frasi (' + e.message + '). Riprovo…';
+    return setTimeout(avvia, 3000);
+  }
+  frasi = d.frasi; perId = new Map(frasi.map(f => [f.id, f])); segnalate = d.segnalate; salvate = d.salvate;
+  for (const [id, voce] of Object.entries(inSospeso)) voce ? salvate[id] = voce : delete salvate[id];
+  $('avviso').hidden = !d.avviso; $('avviso').textContent = d.avviso || '';
+  for (const p of d.personaggi) $('fChi').add(new Option(p.nome, p.id));
+  const filtri = leggi('frasi-filtri', null);
+  if (filtri) ['fMostra', 'fChi', 'fTipo'].forEach((id, i) => { $(id).value = filtri[i]; if ($(id).selectedIndex < 0) $(id).selectedIndex = 0; });
+  const ultima = leggi('frasi-qui', null);
+  filtra(perId.has(ultima) ? ultima : null);
+  indicatore(); spedisci();
+}
+avvia();
+</script>
+</body>
+</html>

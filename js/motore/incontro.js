@@ -39,6 +39,7 @@ class Incontro {
     for (const f of this.L) if (f.vitaRossa > f.vita && f.stato !== 'colpito' && f.stato !== 'vola') f.vitaRossa = Math.max(f.vita, f.vitaRossa - 6);
 
     if (this.fase === 'lotta') {
+      for (const f of this.L) if (!f.ko) f.ricarica(this);
       this.tempo--; if (this.tempo > 0 && this.tempo <= 600 && this.tempo % 60 === 0) this.evento('conto', { s: this.tempo / 60 });
       /* La fine dipende solo dalla vita e dal tempo, mai dallo stato: vale anche per il KO su presa */
       if (this.L.some(f => f.vita <= 0)) this.chiudi('ko'); else if (this.tempo <= 0) this.chiudi('tempo');

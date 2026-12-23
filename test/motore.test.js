@@ -5,6 +5,7 @@ const PF = globalThis.PF, R = PF.regole;
 
 /* Un incontro già in fase di lotta, con i lottatori alla distanza voluta */
 function incontro(dist = 2, opz = {}) { const i = new PF.Incontro({ intro: false, ...opz }); while (!i.siLotta) i.passo(); i.L[0].x = -dist / 2; i.L[1].x = dist / 2; return i; }
+const riempi = f => { f.energia = R.cariche * R.tempoCarica; f.sbloccata = true; };
 const gira = (i, n, a = {}, b = {}) => { const ev = []; for (let k = 0; k < n; k++) ev.push(...i.passo(typeof a === 'function' ? a(k) : a, typeof b === 'function' ? b(k) : b)); return ev; };
 const finoA = (i, cond, max = 2000) => { let n = 0; while (!cond() && n++ < max) i.passo(); assert.ok(n < max, 'non succede entro ' + max + ' fotogrammi'); return n; };
 const cpuControCpu = (seme, livello) => { const i = new PF.Incontro({ seme, intro: false }), c = i.L.map((f, k) => new PF.Cpu(f, livello, seme * 10 + k)); let n = 0, massimoSalto = 0, salto = 0; while (i.fase !== 'finito' && n++ < 40000) { i.passo(c[0].pensa(i), c[1].pensa(i)); salto = i.L[0].stato === 'aria' ? salto + 1 : 0; massimoSalto = Math.max(massimoSalto, salto); } return { i, massimoSalto }; };
@@ -27,13 +28,29 @@ test('KO su presa: il round si chiude e comincia il successivo', () => {
   finoA(i, () => i.siLotta && i.round === 2, 600);
 });
 test('KO in volo, su spazzata e in aria: il round si chiude sempre', () => {
-  for (const tasti of [{ giu: 1, H: 1 }, { H: 1 }, { S: 1 }]) { const i = incontro(0.8); i.L[1].vita = 20; gira(i, 40, tasti); assert.equal(i.esiti.length, 1, JSON.stringify(tasti)); }
+  for (const tasti of [{ giu: 1, H: 1 }, { H: 1 }, { S: 1 }]) { const i = incontro(0.8); riempi(i.L[0]); i.L[1].vita = 20; gira(i, 40, tasti); assert.equal(i.esiti.length, 1, JSON.stringify(tasti)); }
 });
 test('tasti: nessun tasto ha due significati', () => {
   const tutti = [...PF.tasti.MAPPE.flatMap(m => Object.values(m)), ...Object.values(PF.tasti.GLOBALI)]; assert.equal(new Set(tutti).size, tutti.length);
 });
 const quarto = k => k < 4 ? { giu: 1 } : k < 8 ? { giu: 1, dx: 1 } : { dx: 1 };
-test('speciale: la sequenza fatta adesso funziona', () => { const i = incontro(3); gira(i, 10, quarto); gira(i, 2, { dx: 1, L: 1 }); assert.equal(i.L[0].mossa.id, 'speciale'); });
+test('speciale: la sequenza fatta adesso funziona', () => { const i = incontro(3); riempi(i.L[0]); gira(i, 10, quarto); gira(i, 2, { dx: 1, L: 1 }); assert.equal(i.L[0].mossa.id, 'speciale'); });
+test('barra: da vuota la speciale non parte, la sequenza dà il pugno', () => {
+  let i = incontro(3); const ev = gira(i, 20, k => k < 2 ? { S: 1 } : {}); assert.ok(ev.some(e => e.tipo === 'barraVuota')); assert.ok(!ev.some(e => e.tipo === 'speciale')); assert.equal(i.L[0].stato, 'fermo');
+  i = incontro(3); gira(i, 10, quarto); gira(i, 2, { dx: 1, L: 1 }); assert.equal(i.L[0].mossa.id, 'L');
+});
+test('barra: si apre solo da piena, poi dà tre speciali e si richiude', () => {
+  const i = incontro(4), f = i.L[0], C = R.tempoCarica, spara = () => { i.tempo = 3600; i.L[1].vita = R.vita; f.vai('fermo'); return gira(i, 4, k => k < 2 ? { S: 1 } : {}).some(e => e.tipo === 'speciale'); };
+  i.tempo = 9999; f.energia = 2 * C + 5; assert.equal(spara(), false, 'due cariche senza averla mai riempita non bastano');
+  f.energia = 3 * C - 1; assert.ok(gira(i, 1).some(e => e.tipo === 'barraPiena' && e.chi === 0)); assert.deepEqual([spara(), spara(), spara()], [true, true, true]); assert.equal(f.sbloccata, false); assert.equal(spara(), false);
+  f.energia = 2 * C; assert.equal(spara(), false, 'dopo averle finite serve di nuovo la barra piena');
+});
+test('barra: chi ne usa una sola aspetta un terzo del tempo, e le altre due restano pronte', () => {
+  const i = incontro(4), f = i.L[0]; i.tempo = 9999; riempi(f); gira(i, 2, { S: 1 }); assert.equal(f.puoSpeciale, true); assert.equal(f.energia > 2 * R.tempoCarica - 1 && f.energia < 2 * R.tempoCarica + 5, true); let n = 0; while (f.energia < 3 * R.tempoCarica && n++ < 2000) { i.tempo = 9999; i.passo(); } assert.ok(Math.abs(n - R.tempoCarica) < 40, 'fotogrammi ' + n);
+});
+test('barra: resta fra un round e l\'altro e riparte vuota a ogni incontro', () => {
+  const i = incontro(4), f = i.L[0]; riempi(f); i.L[1].vita = 0; finoA(i, () => i.round === 2 && i.siLotta, 900); assert.equal(f.puoSpeciale, true); assert.equal(incontro().L[0].energia < 5, true);
+});
 test('speciale: la sequenza scade, anche tenendo premuto avanti', () => {
   for (const poi of [{}, { dx: 1 }]) { const i = incontro(4); gira(i, 10, quarto); gira(i, 300, poi); gira(i, 2, { ...poi, L: 1 }); assert.equal(i.L[0].mossa.id, 'L'); }
 });
@@ -42,7 +59,7 @@ test('"Perfetto" si calcola round per round', () => {
   i.L[0].vita -= 100; i.L[0].x = -0.4; i.L[1].x = 0.4; i.L[1].vita = 10; gira(i, 20, { L: 1 }); assert.equal(i.esiti[1].perfetto, false);
 });
 test('sfottò: il bonus vale un colpo e non passa al round dopo', () => {
-  const i = incontro(3); gira(i, 82, { T: 1 }); assert.equal(i.L[0].carica, true); i.L[1].x = i.L[0].x + 0.8; const [c] = gira(i, 20, k => k < 2 ? { L: 1 } : {}).filter(e => e.tipo === 'colpo'); assert.equal(c.danno, Math.round(35 * 1.25)); assert.equal(i.L[0].carica, false);
+  const i = incontro(3); gira(i, 82, { T: 1 }); assert.equal(i.L[0].carica, true); i.L[1].x = i.L[0].x + 0.8; const [c] = gira(i, 20, k => k < 2 ? { L: 1 } : {}).filter(e => e.tipo === 'colpo'); assert.equal(c.danno, Math.round(35 * 1.25 * (i.L[1].dati.difesa || 1))); assert.equal(i.L[0].carica, false);
   i.L[0].carica = true; i.L[1].vita = 0; finoA(i, () => i.round === 2 && i.siLotta, 900); assert.equal(i.L[0].carica, false); assert.equal(new PF.Incontro().L[0].carica, false);
 });
 test('parata: alta, bassa e aerea', () => {
