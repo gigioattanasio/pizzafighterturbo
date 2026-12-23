@@ -11,7 +11,7 @@ Barra delle speciali (`REGOLE.cariche` e `tempoCarica` in `dati.js`): si riempie
 
 Telefono e tavolette (`js/tocco.js`): leva a sinistra e pulsanti a destra in trasparenza, visibili solo se si tocca lo schermo. Si gioca solo in orizzontale: in verticale il gioco va in pausa e chiede di girare il telefono. Provato con uno schermo simulato, non ancora su un telefono vero.
 
-Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 42% e il 58% degli incontri (`difesa` in `dati.js` li tiene pari). Il boss perde circa un quarto delle volte contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
+Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 40% e il 61% degli incontri (`difesa` in `dati.js` li tiene pari). Il boss perde circa un quarto delle volte contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
 
 Voci: grida e una frase di presentazione a testa, più tutte le frasi di Porzione e Tramontoscuro scritte prima. Le altre frasi si leggono soltanto: si registrano dopo la riscrittura dei testi. Il testo mostrato è in napoletano corretto, quello letto passa da `strumenti/pronuncia.mjs` («Jamme» si dice «iamm»).
 

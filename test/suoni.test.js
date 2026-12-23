@@ -4,8 +4,10 @@ globalThis.window = globalThis.window || globalThis; require('../js/roster.js');
 const gioco = leggi('js/gioco.js'), audio = leggi('js/audio.js');
 const mp3 = t => { const b = Buffer.from(t, 'base64'); return b.length > 500 && (b.subarray(0, 3).toString() === 'ID3' || b[0] === 0xff); };
 
+/* grida cambiate e non ancora registrate: intanto si sente quello del colpo forte */
+const DA_REGISTRARE = { sustanco: ['speciale'] };
 test('ogni lottatore ha tutte le grida e la frase di presentazione', () => {
-  assert.equal(TUTTI.length, 9); for (const id of TUTTI) { const v = PF.suoni['voce-' + id]; for (const k of ['leggero', 'forte', 'presa', 'speciale', 'ahi', 'ko', 'ride']) assert.ok(v[k] && v[k].every(mp3), `${id}: manca il grido ${k}`); const f = PF.roster.CHARS.find(c => c.id === id).quotes.intro[0]; assert.ok(v[f] && v[f].every(mp3), `${id}: manca la voce di «${f}»`); }
+  assert.equal(TUTTI.length, 9); for (const id of TUTTI) { const v = PF.suoni['voce-' + id]; for (const k of ['leggero', 'forte', 'presa', 'speciale', 'ahi', 'ko', 'ride']) if (!(DA_REGISTRARE[id] || []).includes(k)) assert.ok(v[k] && v[k].every(mp3), `${id}: manca il grido ${k}`); const f = PF.roster.CHARS.find(c => c.id === id).quotes.intro[0]; assert.ok(v[f] && v[f].every(mp3), `${id}: manca la voce di «${f}»`); }
 });
 test('ogni voce registrata corrisponde a una frase ancora nel copione', () => {
   const grida = ['leggero', 'forte', 'presa', 'speciale', 'ahi', 'ko', 'ride']; for (const id of TUTTI) { const q = PF.roster.CHARS.find(c => c.id === id).quotes, frasi = new Set([...grida, ...PF.roster.WRONG_POOL, ...Object.values(q).flat()]); for (const a of TUTTI) if (a !== id) { frasi.add(PF.roster.getInsult(id, a).i); frasi.add(PF.roster.getInsult(a, id).ok); } for (const f in PF.suoni['voce-' + id]) assert.ok(frasi.has(f), `${id}: voce di troppo «${f}»`); }

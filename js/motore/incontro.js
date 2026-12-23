@@ -119,7 +119,8 @@ class Incontro {
     this.evento('colpo', { chi: f.indice, su: v.indice, x: v.x, y: 1.1, forza: 3, danno, verso: f.dir, mossa: 'presa', combo: 1, reazione: 'corpo', ko: v.vita <= 0 });
   }
 
-  spara(f, m, y = m.daY) { this.proiettili.push({ di: f.indice, m, x: f.x + f.dir * m.daX, y, vx: f.dir * m.velocita, vy: m.sale || 0, t: 0, muto: 0, id: this.ora * 2 + f.indice }); this.evento('sparo', { chi: f.indice, x: f.x + f.dir * m.daX, y }); }
+  /* tiro = altezza, oppure { y, vx, sale } quando i lanci di una stessa mossa hanno parabole diverse */
+  spara(f, m, tiro = m.daY) { const { y, vx = m.velocita, sale = m.sale || 0 } = typeof tiro === 'object' ? tiro : { y: tiro }; this.proiettili.push({ di: f.indice, m, x: f.x + f.dir * m.daX, y, vx: f.dir * vx, vy: sale, t: 0, muto: 0, id: this.ora * 2 + f.indice }); this.evento('sparo', { chi: f.indice, x: f.x + f.dir * m.daX, y }); }
   voli() {
     for (const v of this.L) this.liberaSe(v);
     for (const p of this.proiettili) {

@@ -79,10 +79,11 @@ Object.assign(LOTTATORI, {
   martucciello: nuovo({ nome: 'Martucciello', avanti: 0.0252, indietro: 0.021, saltoVx: 0.04, scatto: 1, mezzo: 0.25, alto: 1.76, peso: 1.03, forza: 1.07,
     stile: { M: T, cL: T, aM: T, sfotto: T, vittoria: T, intro: T }, nomi: { L: 'Ipotesi', M: 'Verifica', H: 'Dimostrazione', presa: 'Prelievo del campione' },
     speciale: { ...tiro, aspetto: 'impasto', nome: 'IMPASTO APPICCICOSO 90%', avvio: 15, recupero: 22, danno: 64, fermo: 8, stordisce: 24, parato: 15, spinta: 0.03, reazione: 'corpo', velocita: 0.066, daX: 0.75, daY: 1.05, raggio: 0.22, rallenta: 150 } }),
-  /* Provola in parabola: dove cade, brucia */
+  /* Tre fiocchi a ventaglio, dal più lungo al più corto: da vicino possono prendere tutti e tre */
   sustanco: nuovo({ nome: 'Sustanco', avanti: 0.0256, indietro: 0.021, saltoVx: 0.041, scatto: 1, mezzo: 0.24, alto: 1.72, peso: 0.97, forza: 1.03,
     stile: { M: T, cL: T, cH: T, aL: T, sfotto: P, vittoria: P, intro: T }, nomi: { L: 'Antipasto', M: 'Passo due', H: 'Montaggio finale', presa: 'Collaborazione' },
-    speciale: { ...tiro, aspetto: 'provola', nome: 'PROVOLA VULCANICA', avvio: 15, recupero: 25, danno: 72, fermo: 10, stordisce: 24, parato: 16, spinta: 0.06, velocita: 0.056, sale: 0.075, gravita: 0.0045, daX: 0.6, daY: 1.5, raggio: 0.18, gittata: [1.5, 3.6], fuoco: { danno: 32, vita: 80, largo: 0.36, alto: 0.6 } } }),
+    speciale: { ...tiro, attivi: 13, aspetto: 'fiocco', nome: 'PIZZA COI FIOCCHI', avvio: 15, recupero: 25, danno: 36, fermo: 7, stordisce: 24, parato: 14, spinta: 0.04, forza: 2, velocita: 0.056, gravita: 0.0045, daX: 0.6, daY: 1.5, raggio: 0.18, gittata: [1.1, 3.8], ogni: 6,
+      salve: [{ y: 1.55, vx: 0.078, sale: 0.066 }, { y: 1.5, vx: 0.056, sale: 0.068 }, { y: 1.45, vx: 0.035, sale: 0.066 }] } }),
   /* Calmo: la pala gira, colpisce vicino e respinge i proiettili */
   pepe: nuovo({ nome: 'Pepè', avanti: 0.0258, indietro: 0.0228, saltoVx: 0.04, scatto: 0.98, mezzo: 0.24, alto: 1.76, forza: 0.9,
     stile: { L: P, cM: T, aM: T, sfotto: T, vittoria: T, intro: T }, nomi: { L: 'Carezza', M: 'Mano leggera', H: 'Vento di grecale', presa: 'Piega a tre' },
@@ -101,7 +102,7 @@ LOTTATORI.cosmico = nuovo({ nome: "'O Cosmico", corto: 'COSMICO', boss: true, di
   stile: { L: T, M: T, cL: T, aL: T, aM: T, sfotto: T, vittoria: T, intro: T }, nomi: { L: 'Polvere di stelle', M: 'Cometa', H: 'Supernova', cH: 'Orbita bassa', presa: 'Buco nero' },
   speciale: { ...tiro, attivi: 25, aspetto: 'pianeta', nome: 'PIOGGIA PLANETARIA', avvio: 17, recupero: 27, danno: 40, fermo: 8, stordisce: 22, parato: 14, spinta: 0.05, forza: 2, velocita: 0.074, daX: 0.8, daY: 1.5, raggio: 0.19, salve: [1.5, 0.42, 1.12], ogni: 11 } });
 /* difesa: quanto danno passa. Tiene pari gli otto da quando le speciali sono contate */
-for (const [id, d] of Object.entries({ porzione: 1.07, tramontoscuro: 0.89, martucciello: 1.03, forgillo: 1.02, pepe: 1.02, tigriello: 0.92 })) LOTTATORI[id].difesa = d;
+for (const [id, d] of Object.entries({ porzione: 1.07, tramontoscuro: 0.89, martucciello: 1.03, sustanco: 1.05, forgillo: 1.02, pepe: 1.02, tigriello: 0.92 })) LOTTATORI[id].difesa = d;
 LOTTATORI.porzione.peso = 1; LOTTATORI.tramontoscuro.peso = 1.08; LOTTATORI.tramontoscuro.speciale.aspetto = 'portafoglio';
 
 PF.regole = REGOLE; PF.lottatori = LOTTATORI;

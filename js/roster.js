@@ -175,8 +175,8 @@ const CHARS = [
       moustache: 'folti', beard: 'none', hat: { type: 'coppola', color: '#8a2f2a' },
       shirt: '#c86a2a', apron: '#f0ead8', pants: '#3a3630', shoes: '#1c1a18', accessory: 'watch' },
     fd: mkFd({ sM: { st: 7, dmg: 62 }, cM: { st: 8 } }),
-    special: { arch: 'arc', name: 'PROVOLA VULCANICA', params: { dmg: 80, speed: 6, burn: 25 } },
-    ex: { dmgMul: 1.5, note: 'Provola affumicata: brucia di più' },
+    special: { arch: 'arc', name: 'PIZZA COI FIOCCHI', params: { dmg: 80, speed: 6, burn: 25 } },
+    ex: { dmgMul: 1.5, note: 'Fiocchi doppi' },
     super: { name: 'ISCRIVETEVI AL CANALE', dmg: 300, hits: 5, style: 'slam', line: "ISCRIVETEVIIIII! E ATTIVATE 'A CAMPANELLA!" },
     ai: { aggro: 0.55, spam: 0.5, defense: 0.4, taunt: 0.7 },
     quotes: {

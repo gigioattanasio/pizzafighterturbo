@@ -18,7 +18,7 @@ Si combatte in giro per Napoli, a casa dell'avversario. Dove abita il Cosmico lo
 | Tramontoscuro | Portafoglio volante: pizza lanciata dritta e veloce | Castel dell'Ovo |
 | Capuozzo | Taglio in diretta: tre forbiciate in corsa | Galleria Umberto |
 | Martucciello | Impasto appiccicoso 90%: chi lo prende si muove a metà velocità | Metro Toledo |
-| Sustanco | Provola vulcanica: vola in arco e dove cade brucia | Quartieri Spagnoli |
+| Sustanco | Pizza coi fiocchi: tre fiocchi a ventaglio, lungo, medio e corto | Quartieri Spagnoli |
 | Pepè | Pala rotante: più colpi da vicino, spezza i proiettili | Chiostro di Santa Chiara |
 | Forgillo | Pizza con dedica: va e torna, può colpire due volte | Piazza del Plebiscito |
 | Tigriello | Mattone a volo: lento, pesante, manda a terra | Spaccanapoli |

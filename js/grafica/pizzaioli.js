@@ -10,7 +10,7 @@ const PIZZAIOLI = {
   porzione: { iride: '#3a2212' }, tramontoscuro: { iride: '#3a2616' },
   capuozzo: { iride: '#3f3a22', arma: { fai: () => A().forbici(0.3), mano: 'D', posto: [0, 0, 0.1], giro: [0, -Math.PI / 2, 0], k: 1.7, si: sempre, posa: true } },
   martucciello: { iride: '#5a6a60', arma: { fai: () => A().impasto(), mano: 'D', posto: [0.05, -0.05, 0], giro: [0, 0, 0], k: 1.15, si: lancio } },
-  sustanco: { iride: '#33200f', arma: { fai: () => A().provola(), mano: 'D', posto: [-0.03, -0.2, 0], giro: [0, 0, 0], k: 1.15, si: lancio } },
+  sustanco: { iride: '#33200f', arma: { fai: () => A().fiocco(), mano: 'D', posto: [-0.03, -0.1, 0.02], giro: [0, 0, 0], k: 1.25, si: lancio } },
   pepe: { iride: '#6a5a40', arma: { fai: () => { const g = new T.Group(), p = A().pala(); p.position.x = -0.2; g.add(p); return g; }, mano: 'D', posto: [0, 0, 0], giro: [0, -Math.PI / 2, 0], k: 1, si: sempre, posa: true, ruota: 0.55 } },
   forgillo: { iride: '#33200f', arma: { fai: () => A().pizza(DEDICHE[0], 0.22), mano: 'S', posto: [-0.03, -0.1, 0.12], giro: [0, 0, 0], k: 1, si: lancio, scritta: true } },
   cosmico: { iride: '#f0c040', arma: { fai: () => A().pianeta(0.09), mano: 'D', posto: [-0.02, -0.12, 0.02], giro: [0, 0, 0], k: 1, si: lancio, posa: true, orbita: true } },

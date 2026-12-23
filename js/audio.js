@@ -56,6 +56,7 @@ function effetto(nome, { lato = 0, volume = 1 } = {}) {
 const GRADI = { leggero: 1, ahi: 2, forte: 2, presa: 3, ride: 3, frase: 4, speciale: 5, ko: 6 }, bocche = {}, respiro = {};
 const trova = (id, k) => (pronti.voci[id] || {})[k];
 function voce(posto, id, chiave, { lato = 0 } = {}) {
+  if (chiave === 'speciale' && !trova(id, chiave)) chiave = 'forte';   // grido della speciale non ancora registrato
   if (!attivo()) return false; const s = pesca(trova(id, chiave), id + chiave); if (!s) return false; const grado = GRADI[chiave] || GRADI.frase, ora = ctx.currentTime, b = bocche[posto];
   if (b && ora < b.fine && b.grado > grado) return false; if (grado < 3 && ora < (respiro[posto] || 0)) return false; zittisci(posto);
   const v = suona(s, bus.voci, { lato }); bocche[posto] = { ...v, grado, inizio: ora, fine: ora + v.s }; respiro[posto] = ora + v.s + 1.4;   // fra un grido piccolo e l'altro si riprende fiato

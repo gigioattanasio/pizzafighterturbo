@@ -60,7 +60,7 @@ export const VOCI = {
   martucciello: { voce: RAF, altezza: 0.94, tono: '[precise, smug professor]', grida: {
     leggero: ['Eh!', 'Op!', 'Prova uno!'], forte: ['Dimostràt!', 'Forza per massa!', 'Iamm!'], presa: ['Campìone preso!'], speciale: ['Impasto appiccicoso!'], ahi: ['Ahi!', 'Uh!', 'Errore!'], ko: ['Nooo, i calcoli!'], ride: ['Eh eh eh!'] } },
   sustanco: { voce: EDDY, altezza: 1.1, tono: '[very enthusiastic show host]', grida: {
-    leggero: ['E uno!', 'Uè!', 'Olè!'], forte: ['Passo due!', 'Guarda cà!', 'Iamm bell!'], presa: ['Vién in cucina!'], speciale: ['Provola vulcanica!'], ahi: ['Ahia!', 'Uh!', 'Taglia, taglia!'], ko: ['Aaaah, stop!'], ride: ['Ah ah ah ah!'] } },
+    leggero: ['E uno!', 'Uè!', 'Olè!'], forte: ['Passo due!', 'Guarda cà!', 'Iamm bell!'], presa: ['Vién in cucina!'], speciale: ['Pizza coi fiocchi!'], ahi: ['Ahia!', 'Uh!', 'Taglia, taglia!'], ko: ['Aaaah, stop!'], ride: ['Ah ah ah ah!'] } },
   pepe: { voce: PIERPAOLO, altezza: 1.08, tono: '[calm, solemn, confident]', grida: {
     leggero: ['Hm!', 'Eh!', 'Sciò!'], forte: ['Respira!', 'Silenzio!', 'Accussì!'], presa: ['Piano piano.'], speciale: ['Pala rotante!'], ahi: ['Hmf!', 'Ah!', 'Uh!'], ko: ['Aaaah...'], ride: ['Eh eh.'] } },
   forgillo: { voce: RAF, altezza: 1.0, tono: '[ceremonious, flattering, theatrical]', grida: {

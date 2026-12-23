@@ -57,10 +57,19 @@ function impasto() {
   const m = new T.MeshPhysicalMaterial({ color: '#e6d3a8', roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 }), g = [new T.Mesh(G, m)]; for (const [x, y, z, r] of [[0.05, 0.05, 0.055, 0.026], [-0.02, 0.058, 0.05, 0.019], [0.085, 0.01, 0.05, 0.021], [0.02, 0.0, 0.094, 0.024], [0.03, 0.06, -0.05, 0.024]]) g.push(metti(new T.Mesh(new T.SphereGeometry(r, 20, 14), m), x, y, z)); return gruppo(...g);
 }
 
-/* Provola affumicata col suo spago, appesa */
-function provola() {
-  const pr = [[0.001, -0.125], [0.05, -0.117], [0.083, -0.08], [0.092, -0.035], [0.08, 0.02], [0.05, 0.055], [0.028, 0.07], [0.03, 0.082], [0.044, 0.1], [0.036, 0.122], [0.001, 0.13]].map(p => new T.Vector2(...p)), G = new T.LatheGeometry(new T.SplineCurve(pr).getPoints(48), 40), p = G.attributes.position, C = [], c = new T.Color(); for (let i = 0; i < p.count; i++) { c.set('#d99a45').lerp(new T.Color('#7a3f17'), Math.min(1, Math.max(0, 0.3 + 0.35 * Math.sin(p.getX(i) * 60) * Math.sin(p.getY(i) * 45 + 1) - p.getY(i) * 1.8))); C.push(c.r, c.g, c.b); }
-  G.setAttribute('color', new T.Float32BufferAttribute(C, 3)); G.computeVertexNormals(); const spago = mat('#d8c49a', 0.9); return gruppo(new T.Mesh(G, new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.38, clearcoat: 0.4 })), metti(new T.Mesh(new T.TorusGeometry(0.031, 0.005, 8, 28), spago), 0, 0.075, 0, Math.PI / 2), metti(new T.Mesh(new T.TorusGeometry(0.05, 0.0035, 8, 28), spago), 0, 0.165, 0));
+/* Fiocco di raso: due cappi, due code tagliate a coda di rondine e il nodo. "n" sceglie il colore */
+const RASO = ['#d4182f', '#f2b01e', '#f4ece0'];
+function nastro(punti, largo, m) {                                 // striscia che segue "punti"; largo(k) = mezza larghezza, in verticale
+  const P = [], I = [], n = punti.length; punti.forEach(([x, y, z], k) => { const w = largo(k / (n - 1)); P.push(x, y + w, z, x, y - w, z); if (k) { const a = k * 2; I.push(a - 2, a - 1, a, a - 1, a + 1, a); } });
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return new T.Mesh(g, m);
+}
+function fiocco(n = 0) {
+  const m = new T.MeshPhysicalMaterial({ color: RASO[n % RASO.length], roughness: 0.34, sheen: 1, sheenRoughness: 0.3, sheenColor: new T.Color('#ffffff'), side: T.DoubleSide }), pezzi = [];
+  for (const s of [-1, 1]) {
+    pezzi.push(nastro(Array.from({ length: 33 }, (_, k) => { const a = k / 32 * Math.PI * 2; return [s * (0.012 + 0.078 * (1 - Math.cos(a))), 0.014 * (1 - Math.cos(a)), 0.05 * Math.sin(a) * (0.55 + 0.45 * Math.sin(a / 2))]; }), k => 0.017 + 0.044 * Math.sin(Math.PI * k) ** 0.8, m));
+    const S = new T.Shape(); S.moveTo(-0.014, 0); S.lineTo(0.014, 0); S.lineTo(0.036, -0.17); S.lineTo(0, -0.14); S.lineTo(-0.036, -0.17); S.closePath(); const g = new T.ShapeGeometry(S, 8), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, 0.012 * Math.sin(p.getY(k) * 40)); g.computeVertexNormals(); pezzi.push(metti(new T.Mesh(g, m), s * 0.012, -0.008, 0.012, 0.1, 0, s * 0.42));
+  }
+  const nodo = new T.Mesh(new T.SphereGeometry(0.026, 20, 14), m); nodo.scale.set(0.85, 1.15, 0.95); pezzi.push(metti(nodo, 0, 0, 0.012)); return gruppo(...pezzi);
 }
 
 /* Pizza a portafoglio: piegata in quattro */
@@ -69,5 +78,5 @@ function portafoglio() { const s = new T.Shape(); s.moveTo(0, 0); s.absarc(0, 0,
 /* Pianeta-pizza del boss: un mondo di pomodoro con l'anello di cornicione */
 function pianeta(raggio = 0.11) { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const q = c.getContext('2d'), r = caso(3); q.fillStyle = '#c23a1c'; q.fillRect(0, 0, 512, 256); for (let i = 0; i < 90; i++) { q.fillStyle = ['#f3e6c4', '#e2703a', '#8e2412', '#f3e6c4'][r() * 4 | 0] + 'cc'; q.beginPath(); q.ellipse(r() * 512, r() * 256, 6 + r() * 26, 4 + r() * 10, r() * 3, 0, 7); q.fill(); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return gruppo(new T.Mesh(new T.SphereGeometry(raggio, 40, 28), mat('#ffffff', 0.5, 0, { map: t, emissive: '#ff7a3a', emissiveIntensity: 0.25, emissiveMap: t })), metti(new T.Mesh(new T.TorusGeometry(raggio * 1.6, raggio * 0.16, 12, 64), mat('#e2ab62', 0.7, 0, { emissive: '#5a2a08' })), 0, 0, 0, 1.25, 0.3)); }
 
-PF.armi = { forbici, mattone, pizza, pala, impasto, provola, portafoglio, pianeta };
+PF.armi = { forbici, mattone, pizza, pala, impasto, fiocco, RASO, portafoglio, pianeta };
 })();
