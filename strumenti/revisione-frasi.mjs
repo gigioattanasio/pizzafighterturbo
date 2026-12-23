@@ -27,9 +27,9 @@ const BATTUTE = {
 };
 
 const ANNUNCI = [
-  ['jamme', 'JAMME!', 'Scritta grande all’inizio di ogni round.'], ['perfetto', 'PERFETTO!', 'Quando si vince un round senza prendere danni.'], ['tempo', 'TEMPO!', 'Quando scade il tempo del round.'],
+  ['jamme', 'JAMME!', 'Scritta grande all’inizio di ogni round.'], ['perfetto', 'PERFETTO!', 'Quando si vince un round senza prendere danni.'], ['perfettosotto', 'Nemmeno uno schizzo di sugo', 'Sotto la scritta PERFETTO!'], ['tempo', 'TEMPO!', 'Quando scade il tempo del round.'],
   ['spareggio', 'SPAREGGIO', 'Prima del round decisivo dopo un pareggio.'], ['contro', 'CONTRO!', 'Quando si colpisce l’avversario mentre sta attaccando.'], ['ko', 'K.O.', 'Quando uno va al tappeto.'], ['doppioko', 'Doppio K.O.!', 'Quando cadono tutti e due insieme.'],
-  ['rispostaok', 'Risposta perfetta!', 'Nella sfida a parole, se si sceglie la risposta giusta.'], ['rispostano', 'Figuraccia!', 'Nella sfida a parole, se si sceglie la risposta sbagliata.'], ['carico', 'parte carico: il primo colpo fa più male.', 'Dopo la sfida a parole, preceduta dal nome di chi l’ha vinta.'],
+  ['rispostaok', 'L’ha lasciato muto!', 'Nella sfida a parole, se si sceglie la risposta giusta.'], ['rispostano', 'Figuraccia!', 'Nella sfida a parole, se si sceglie la risposta sbagliata.'], ['carico', 'parte carico: il primo colpo fa più male.', 'Dopo la sfida a parole, preceduta dal nome di chi l’ha vinta.'],
   ['finale', 'Hai battuto tutti. Ma qualcuno ti guardava dalle stelle…', 'Nel torneo, prima della finale contro il Cosmico.'], ['campione', 'ha battuto tutti, pure le stelle.', 'Alla fine del torneo, preceduta dal nome del vincitore.'], ['pari', 'Nel torneo serve una vittoria.', 'Nel torneo, dopo un pareggio.'],
   ['caso', 'Decide il forno', 'Nella scelta dei lottatori, sotto «A caso».'], ['forno', 'Si scalda il forno…', 'Mentre si carica un lottatore.'],
 ];

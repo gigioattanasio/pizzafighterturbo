@@ -13,7 +13,7 @@ Telefono e tavolette (`js/tocco.js`): leva a sinistra e pulsanti a destra in tra
 
 Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 40% e il 61% degli incontri (`difesa` in `dati.js` li tiene pari). Il boss perde circa un quarto delle volte contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
 
-Voci: grida e una frase di presentazione a testa, più tutte le frasi di Porzione e Tramontoscuro scritte prima. Le altre frasi si leggono soltanto: si registrano dopo la riscrittura dei testi. Il testo mostrato è in napoletano corretto, quello letto passa da `strumenti/pronuncia.mjs` («Jamme» si dice «iamm»).
+Voci: tutte le grida e tutte le frasi, in italiano, perché nessuna voce sintetica provata dice bene il napoletano. Il copione originale in napoletano, con le pronunce, sta in `copioni/napoletano.json` accanto alla versione italiana, per quando si troverà una soluzione. Le frasi sono velocizzate fino al ritmo di ogni personaggio, i versi brevi no.
 
 Prima delle botte c'è la sfida a parole (`js/motore/sfida.js`): uno sfotte, l'altro ha 12 secondi per scegliere fra tre risposte; chi vince parte col primo colpo più forte. Contro la CPU risponde sempre il giocatore; in due ci si alterna. La rivincita va dritta alle botte.
 
@@ -27,7 +27,7 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 - **I volti si modellano sulle immagini di riferimento** scelte dall'utente, mai a memoria: servono fronte, profilo e tre quarti di ogni persona. Fino ad allora restano quelli provvisori della prova. Caricature con tratti presi dal vero, non ritratti; prima di pubblicare somiglianze riconoscibili serve il consenso degli interessati. Le foto non entrano nella repo, che è pubblica.
 - **Nomi:** solo cognomi, storpiati: Porzione, Tramontoscuro, Capuozzo, Martucciello, Sustanco, Pepè, Forgillo, Tigriello. Niente nomi di battesimo, nemmeno negli sfottò, e niente nomi veri da nessuna parte.
 - Porzione è magro, con i capelli a spazzola e la punta al centro; Tramontoscuro è tondo. Per questo i colpi di pancia sono di Tramontoscuro e Porzione usa manrovescio, calcio volante e tirata di grembiule.
-- **Suoni:** quattro musiche create dall'utente con Suno; effetti e voci generati con ElevenLabs. Voci di libreria con accento napoletano: mai voci clonate, mai imitazioni di persone vere. La chiave non entra mai nei file.
+- **Suoni:** quattro musiche create dall'utente con Suno; effetti generati con ElevenLabs, voci generate sul proprio computer con VoxCPM2 da una descrizione: mai voci clonate, mai imitazioni di persone vere. La chiave non entra mai nei file.
 - Nessun altro materiale di terzi oltre a Three.js (MIT).
 
 ## Mappa del codice
@@ -42,7 +42,7 @@ Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leg
 | `js/audio.js`, `suoni/` | musiche con ripetizione continua, effetti e voci (generati, non modificare a mano) |
 | `ritratti/` | facce per barre, scelta e tabellone (fotografate dal gioco) |
 | `modelli/` | lottatori già scolpiti (generati, non modificare a mano) |
-| `strumenti/` | `scolpisci.mjs` crea i modelli, `impacchetta-three.mjs` prepara Three.js, `suoni.mjs` genera e impacchetta effetti e voci (elenco e testi stanno lì), `pronuncia.mjs` traduce il napoletano scritto in come si legge, `ritratti.mjs` salva i ritratti, `provino.html` mostra le animazioni a fotogrammi |
+| `strumenti/` | `scolpisci.mjs` crea i modelli, `impacchetta-three.mjs` prepara Three.js, `suoni.mjs` genera gli effetti e impacchetta effetti e voci (elenco e testi stanno lì), `voci-locali.py` genera le voci, `controlla-voci.py` le riascolta, `pronuncia.mjs` scrive per esteso numeri e sigle (`pronuncia-napoletana.mjs` è quella del copione originale), `ritratti.mjs` salva i ritratti, `provino.html` mostra le animazioni a fotogrammi |
 | `stile.css` | barre, menu e scritte |
 | `test/` | prove in Node: `node --test` (regole di lotta, colpi coerenti con le animazioni, tasti, luoghi) |
 

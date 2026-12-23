@@ -12,6 +12,9 @@ const lettore = () => new (globalThis.OfflineAudioContext || globalThis.webkitOf
 const decodifica = t => new Promise((si, no) => { const p = lettore().decodeAudioData(byte(t), si, no); if (p && p.catch) p.catch(no); });
 /* alcuni browser lasciano qualche centesimo di silenzio in testa agli mp3: il colpo deve partire subito */
 function attacco(b) { const x = b.getChannelData(0); let m = 0; for (const v of x) { const a = Math.abs(v); if (a > m) m = a; } let i = 0; while (i < x.length && Math.abs(x[i]) < m * 0.03) i++; return Math.max(0, i / b.sampleRate - 0.003); }
+/* volume percepito di una voce: media delle sole parti in cui si parla. Serve a portarle tutte alla stessa altezza, sopra la musica */
+const VOCE = 0.2, SOTTO = 0.65;
+function pareggia(b) { const x = b.getChannelData(0), P = Math.round(b.sampleRate * 0.05), q = []; for (let i = 0; i + P <= x.length; i += P) { let s = 0; for (let k = 0; k < P; k++) s += x[i + k] ** 2; q.push(s / P); } const m = Math.max(0, ...q), v = q.filter(s => s > m * 0.01); if (!v.length) return 1; return Math.max(0.6, Math.min(2.2, VOCE / Math.sqrt(v.reduce((a, s) => a + s, 0) / v.length))); }
 async function apri(elenco) { const l = []; for (const t of elenco) try { const b = await decodifica(t); l.push({ b, da: attacco(b) }); } catch (e) { console.warn('Suono non leggibile', e); } return l; }
 /* gli effetti si leggono in sottofondo appena parte il gioco; le voci quando un lottatore viene scelto */
 async function prepara() {
@@ -20,7 +23,7 @@ async function prepara() {
 /* si tengono aperte le voci degli ultimi quattro lottatori: ognuna occupa una ventina di MB */
 const aperte = new Map();
 function apriVoce(id) {
-  let p = aperte.get(id); if (p) aperte.delete(id); else p = scarica('voce-' + id).then(async () => { const v = {}; await Promise.all(Object.entries(PF.suoni['voce-' + id]).map(async ([k, l]) => { v[k] = await apri(l); })); pronti.voci[id] = v; });
+  let p = aperte.get(id); if (p) aperte.delete(id); else p = scarica('voce-' + id).then(async () => { const v = {}; await Promise.all(Object.entries(PF.suoni['voce-' + id]).map(async ([k, l]) => { v[k] = await apri(l); for (const s of v[k]) s.g = pareggia(s.b); })); pronti.voci[id] = v; });
   aperte.set(id, p); while (aperte.size > 4) { const v = aperte.keys().next().value; aperte.delete(v); delete pronti.voci[v]; } return p.catch(e => { aperte.delete(id); console.warn(e.message); });
 }
 
@@ -59,8 +62,8 @@ function voce(posto, id, chiave, { lato = 0 } = {}) {
   if (chiave === 'speciale' && !trova(id, chiave)) chiave = 'forte';   // grido della speciale non ancora registrato
   if (!attivo()) return false; const s = pesca(trova(id, chiave), id + chiave); if (!s) return false; const grado = GRADI[chiave] || GRADI.frase, ora = ctx.currentTime, b = bocche[posto];
   if (b && ora < b.fine && b.grado > grado) return false; if (grado < 3 && ora < (respiro[posto] || 0)) return false; zittisci(posto);
-  const v = suona(s, bus.voci, { lato }); bocche[posto] = { ...v, grado, inizio: ora, fine: ora + v.s }; respiro[posto] = ora + v.s + 1.4;   // fra un grido piccolo e l'altro si riprende fiato
-  if (grado === 4 || grado === 5) { const g = abbassa.gain; g.cancelScheduledValues(ora); g.setTargetAtTime(0.82, ora, 0.08); g.setTargetAtTime(1, ora + v.s, 0.25); } return true;
+  const v = suona(s, bus.voci, { lato, volume: s.g || 1 }); bocche[posto] = { ...v, grado, inizio: ora, fine: ora + v.s }; respiro[posto] = ora + v.s + 1.4;   // fra un grido piccolo e l'altro si riprende fiato
+  if (grado === 4 || grado === 5) { const g = abbassa.gain; g.cancelScheduledValues(ora); g.setTargetAtTime(SOTTO, ora, 0.06); g.setTargetAtTime(1, ora + v.s, 0.25); } return true;
 }
 function zittisci(posto) { for (const p of posto === undefined ? Object.keys(bocche) : [posto]) { const b = bocche[p]; if (b && ctx.currentTime < b.fine) { b.g.gain.setTargetAtTime(0, ctx.currentTime, 0.015); b.n.stop(ctx.currentTime + 0.08); if (posto === undefined) { abbassa.gain.cancelScheduledValues(ctx.currentTime); abbassa.gain.setTargetAtTime(1, ctx.currentTime, 0.1); } } delete bocche[p]; } }
 /* durata in secondi di una frase, 0 se non c'è */

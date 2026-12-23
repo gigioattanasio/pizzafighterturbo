@@ -117,10 +117,12 @@ async function pronti(a, b, poi) {
   try { await Promise.all([carica(a), carica(b), A.apriVoce(a), A.apriVoce(b)]); } catch (e) { clearTimeout(t); if (G.attesa === att) { titolo(); nota(e.message); } return; } clearTimeout(t); if (G.attesa !== att) return; G.attesa = null; $('#nota').textContent = ''; poi();
 }
 function sfida(a, b, cpu) { pronti(a, b, () => { luogo(a, b, cpu); sipario(() => iniziaSfida(a, b, cpu)); }); }
+/* passi che servono a leggere una frase con calma; se la voce dura di più comanda lei */
+const lettura = t => Math.round(50 + t.length * 3), tempoFrase = (id, t) => { const v = A.durata(id, t); return v ? Math.max(60, Math.round(v * 60) + 10) : lettura(t); };
 function iniziaSfida(a, b, cpu) {
   G.stato = 'sfida'; PF.tasti.dimentica(); G.invio = 0; G.ultimo = [a, b, cpu]; $('#menu').hidden = true; $('#hud').hidden = true; $('#battuta').hidden = true; $('#annuncio').innerHTML = ''; A.zittisci(); G.scena.arena.vai(G.dove); prepara(a, b); musica();
   const umani = cpu.filter(c => !c).length, chi = umani === 1 ? cpu.indexOf(1) : umani ? (G.turno = 1 - (G.turno === undefined ? 1 : G.turno)) : Math.random() < 0.5 ? 0 : 1, ids = [a, b];
-  G.sfida = new PF.Sfida({ chi, frasi: PF.roster.getInsult(ids[chi], ids[1 - chi]), cpu: cpu[1 - chi] ? G.livello || G.opzioni.difficolta : null, durata: (i, t) => Math.round(A.durata(ids[i], t) * 60) });
+  G.sfida = new PF.Sfida({ chi, frasi: PF.roster.getInsult(ids[chi], ids[1 - chi]), cpu: cpu[1 - chi] ? G.livello || G.opzioni.difficolta : null, durata: (i, t) => tempoFrase(ids[i], t) });
 }
 function passoSfida() {
   const D = G.sfida, L = G.inc.L, t = [0, 1].map(i => PF.tasti.leggi(i)), umano = [0, 1].filter(i => !G.ultimo[2][i]), invio = G.invio, colpo = (umano.length ? umano : [0]).some(i => t[i].L || t[i].M || t[i].H); G.invio = 0;
@@ -148,7 +150,7 @@ function mostraSfida() {
     const fumetto = (i, testo, classe = '') => { const f = n('div', '', 'fumetto ' + (i ? 'des ' : 'sin ') + classe); f.append(n('b', nome(i)), n('span', '«' + testo + '»')); d.append(f); };
     if (D.fase === 'insulto' || D.fase === 'scelta') fumetto(D.chi, D.frasi.i); if (D.fase === 'risposta' || D.fase === 'esito') fumetto(D.risponde, D.risposte[D.scelta].testo, D.fase === 'esito' ? (D.vince === D.risponde ? 'giusta' : 'sbagliata') : '');
     if (D.fase === 'scelta') { const p = n('div', '', 'risposte'), umani = G.ultimo[2].filter(c => !c).length; p.append(n('p', D.cpu ? nome(D.risponde) + ' ci pensa…' : umani > 1 ? `Giocatore ${D.risponde + 1}, rispondi!` : 'Come rispondi?')); D.risposte.forEach((r, i) => { const b = n('button', ''); b.append(n('kbd', D.cpu ? String(i + 1) : TASTI_RISPOSTA[umani > 1 ? D.risponde : 0][i]), n('span', r.testo)); if (!D.cpu) { b.onclick = () => D.t > 18 && scegliRisposta(i); b.onpointerenter = () => { D.su = i; }; } p.append(b); }); if (!D.cpu) { const s = n('div', '', 'miccia'); s.append(document.createElement('i')); p.append(s); } d.append(p); }
-    if (D.fase === 'esito') { const e = n('div', '', 'verdetto'); e.append(n('b', D.vince === D.risponde ? 'Risposta perfetta!' : 'Figuraccia!'), n('span', `${nome(D.vince)} parte carico: il primo colpo fa più male.`)); d.append(e); } }
+    if (D.fase === 'esito') { const e = n('div', '', 'verdetto'); e.append(n('b', D.vince === D.risponde ? 'L’ha lasciato muto!' : 'Figuraccia!'), n('span', `${nome(D.vince)} parte carico: il primo colpo fa più male.`)); d.append(e); } }
   if (D.fase === 'scelta' && !D.cpu) { d.querySelectorAll('.risposte button').forEach((b, i) => scrivi(b, 'su', i === D.su)); const m = d.querySelector('.miccia i'); scrivi(m, 'x', (D.tempo / PF.Sfida.DURATE.scelta).toFixed(3)); scrivi(m, 'poca', D.tempo < 240); }
 }
 /* scelta col mouse: gli eventi si raccolgono come quelli da tastiera */
@@ -178,7 +180,7 @@ function fineTorneo(v) {
 
 /* ---------------- incontro ---------------- */
 /* carico = chi ha vinto la sfida a parole: dopo la sfida si va dritti al primo round */
-function combatti(a, b, cpu, carico) { G.stato = 'lotta'; G.sfida = null; $('#sfida').hidden = true; PF.tasti.dimentica(); G.ultimo = [a, b, cpu]; $('#menu').hidden = true; A.zittisci(); G.frasi = [a, b].map(id => aCaso(TITOLI[id].quotes.intro)); luogo(a, b, cpu, true); G.scena.arena.vai(G.dove); prepara(a, b, { introduzione: [a, b].map((id, i) => Math.max(105, Math.round(A.durata(id, G.frasi[i]) * 60) + 18)) }); G.cpu = G.inc.L.map((f, i) => cpu[i] ? new PF.Cpu(f, G.livello || G.opzioni.difficolta, (Math.random() * 1e9) | 0) : null); G.canzone = null; musica(); A.fretta(false); barre(); $('#hud').hidden = false; $('#annuncio').innerHTML = ''; if (carico === undefined) evento({ tipo: 'intro' }); else { battute = []; G.inc.tf = 9999; G.inc.L[carico].carica = true; } }
+function combatti(a, b, cpu, carico) { G.stato = 'lotta'; G.sfida = null; $('#sfida').hidden = true; PF.tasti.dimentica(); G.ultimo = [a, b, cpu]; $('#menu').hidden = true; A.zittisci(); G.frasi = [a, b].map(id => aCaso(TITOLI[id].quotes.intro)); luogo(a, b, cpu, true); G.scena.arena.vai(G.dove); prepara(a, b, { introduzione: [a, b].map((id, i) => Math.max(105, tempoFrase(id, G.frasi[i]) + 18)) }); G.cpu = G.inc.L.map((f, i) => cpu[i] ? new PF.Cpu(f, G.livello || G.opzioni.difficolta, (Math.random() * 1e9) | 0) : null); G.canzone = null; musica(); A.fretta(false); barre(); $('#hud').hidden = false; $('#annuncio').innerHTML = ''; if (carico === undefined) evento({ tipo: 'intro' }); else { battute = []; G.inc.tf = 9999; G.inc.L[carico].carica = true; } }
 function pausa() { G.stato = 'pausa'; $('#sfida').hidden = true; A.zittisci(); menu('<h2>Pausa</h2>', [['Riprendi', riprendi], ['Ricomincia', () => (G.sfida ? sfida : combatti)(...G.ultimo)], ['Comandi', () => comandi(pausa)], ['Torna al menu', () => titolo()]], true); }
 function riprendi() { G.stato = G.sfida ? 'sfida' : 'lotta'; $('#sfida').hidden = !G.sfida; PF.tasti.dimentica(); $('#menu').hidden = true; }
 function fine() {
@@ -196,7 +198,7 @@ function aggiornaHud() {
   I.L.forEach((f, i) => { const l = lati[i], v = f.vita / PF.regole.vita, q = l.querySelector('.vita'); scrivi(q, 'x', v.toFixed(3)); scrivi(q, 'poca', v < 0.25); scrivi(l.querySelector('.scia'), 'x', (f.vitaRossa / PF.regole.vita).toFixed(3)); l.querySelectorAll('.round i').forEach((d, k) => scrivi(d, 'vinto', k < f.roundVinti)); const C = PF.regole.tempoCarica; l.querySelectorAll('.speciali i').forEach((d, k) => { const q = Math.max(0, Math.min(1, f.energia / C - k)); if (d._e !== (d._e = q.toFixed(2))) d.style.setProperty('--e', d._e); scrivi(d, 'piena', q >= 1); }); scrivi(l.querySelector('.speciali'), 'pronta', f.puoSpeciale); }); const io = I.L[0]; if (PF.tocco.attivo) PF.tocco.energia(io.energia / (PF.regole.cariche * PF.regole.tempoCarica), io.puoSpeciale);
 }
 function annuncia(t, sotto, ms) { const a = $('#annuncio'); a.innerHTML = `<b>${t}</b>` + (sotto ? `<small>${sotto}</small>` : ''); clearTimeout(annuncia.t); annuncia.t = setTimeout(() => { a.innerHTML = ''; }, ms); }
-let battute = []; function parla(f, testo, n = 110) { battute.push({ testo, f, chi: TITOLI[f.id].name, n: Math.max(n, Math.round(A.durata(f.id, testo) * 60) + 12) }); }
+let battute = []; function parla(f, testo, n = 110) { battute.push({ testo, f, chi: TITOLI[f.id].name, n: Math.max(n, tempoFrase(f.id, testo) + 12) }); }
 function mostraBattute() { const b = battute[0], d = $('#battuta'); if (!b) { d.hidden = true; return; } if (!b.via) { b.via = 1; d.innerHTML = `<b></b><span></span>`; d.children[0].textContent = b.chi; d.children[1].textContent = b.testo; d.hidden = false; grida(b.f, b.testo); } if (--b.n <= 0) battute.shift(); }
 const comboEl = [$('.combo.sin'), $('.combo.des')], mossaEl = [$('.mossa.sin'), $('.mossa.des')], spegni = (e, ms) => { clearTimeout(e._sp); e._sp = setTimeout(() => e.classList.remove('si'), ms); };
 
@@ -219,7 +221,7 @@ function evento(e) {
     case 'ko': annuncia('K.O.', e.vince === null ? 'Doppio K.O.!' : '', 1900); suono('colpodigrazia', 'esulta'); for (const f of L) if (f.vita <= 0) grida(f, 'ko'); A.crolla(); G.lento = 80; S.mFine.uniforms.lampo.value = 0.8; G.eccitati = 280; G.canzone = null; battute = []; break;
     case 'tempoScaduto': annuncia('TEMPO!', e.vince === null ? 'Pari' : 'Vince ' + TITOLI[L[e.vince].id].short, 2000); suono('tempo'); A.crolla(); G.canzone = null; G.eccitati = 160; break;
     case 'esulta': { const v = I.L[e.chi]; if (v.roundVinti >= I.roundPerVincere) finale(e.chi); else { G.canzone = null; musica(); } }
-      if (e.perfetto) { annuncia('PERFETTO!', '', 1500); suono('perfetto'); } parla(L[e.chi], aCaso(TITOLI[L[e.chi].id].quotes.win), 150); break;
+      if (e.perfetto) { annuncia('PERFETTO!', 'Nemmeno uno schizzo di sugo', 1500); suono('perfetto'); } parla(L[e.chi], aCaso(TITOLI[L[e.chi].id].quotes.win), 150); break;
     case 'finito': fine(); break;
   }
 }

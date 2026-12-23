@@ -1,0 +1,2256 @@
+{
+ "cosa": "Il copione originale in napoletano, con la pronuncia per la voce. Il gioco ora parla italiano: questo file resta da parte per quando ci sarà una voce che dice bene il napoletano. Non lo legge nessun programma.",
+ "battute": {
+  "porzione.intro.0": {
+   "chi": "Porzione",
+   "napoletano": "'A pizza è amore. E io a te, stasera, te voglio bene assaje.",
+   "pronuncia": "A pizza è amore. E io a te, stasera, te voglio bene assài.",
+   "italiano": "La pizza è amore. E io, stasera, ti voglio un bene da morire."
+  },
+  "porzione.intro.1": {
+   "chi": "Porzione",
+   "napoletano": "Assettate, guagliò. Comme antipasto tengo 'e schiaffe.",
+   "pronuncia": "Assèttat, guagliò. Comm antipasto teng e schiàff.",
+   "italiano": "Siediti, giovane. Come antipasto ho gli schiaffi."
+  },
+  "porzione.win.0": {
+   "chi": "Porzione",
+   "napoletano": "Dicette 'o proverbio: chi tene 'o core gruosso, tene pure 'a mano pesante.",
+   "pronuncia": "Dicette o proverbio: chi tén o core ruóss, tén pure a mano pesànt.",
+   "italiano": "Lo dice il proverbio: chi ha il cuore grande ha pure la mano pesante."
+  },
+  "porzione.win.1": {
+   "chi": "Porzione",
+   "napoletano": "T'aggio cuotto lento lento, guagliò. Docile. Mai aggressivo.",
+   "pronuncia": "T'agg cuotto lento lento, guagliò. Docile. Mai aggressivo.",
+   "italiano": "Ti ho cotto piano piano. Docile. Mai aggressivo."
+  },
+  "porzione.lose.0": {
+   "chi": "Porzione",
+   "napoletano": "Aje vinciuto. Viene ccà, assettate: 'e mmazzate fanno venì famma.",
+   "pronuncia": "Aie vinciùt. Vién cà, assèttat: e mazzàt fanno venì famm.",
+   "italiano": "Hai vinto. Vieni qua, siediti: le botte mettono fame."
+  },
+  "porzione.hit.0": {
+   "chi": "Porzione",
+   "napoletano": "Docile, guagliò! Aggio ditto DOCILE!",
+   "pronuncia": "Docile, guagliò! Agg ditt DOCILE!",
+   "italiano": "Docile! Ho detto docile!"
+  },
+  "porzione.hit.1": {
+   "chi": "Porzione",
+   "napoletano": "Uà, che cottura aggressiva!",
+   "pronuncia": "Uà, che cottura aggressiva!",
+   "italiano": "Mamma mia, che cottura aggressiva!"
+  },
+  "porzione.taunt.0": {
+   "chi": "Porzione",
+   "napoletano": "Te veco sciupato, guagliò. Doppo ca t'aggio vattuto, t''a faccio 'na pizza?",
+   "pronuncia": "Te veco sciupàt, guagliò. Dopp ca t'agg vattùt, ta faccio na pizza?",
+   "italiano": "Ti vedo sciupato. Dopo che t'ho menato, te la faccio una pizza?"
+  },
+  "porzione.soprannome": {
+   "chi": "Porzione",
+   "napoletano": "'O Zio d''a Pizza Docile"
+  },
+  "porzione.mossa": {
+   "chi": "Porzione",
+   "napoletano": "CORNICIONE ATOMICO"
+  },
+  "sfida.porzione.tramontoscuro.i": {
+   "chi": "Porzione",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscù, da 'o 38 faje sempe a stessa pizza: e ancora nun l'aje venduta!",
+   "pronuncia": "Tramontoscù, do 38 fai sèmb a stessa pizza: e ancòr nun l'aie vennuta!",
+   "italiano": "Tramontoscuro, dal '38 fai sempre la stessa pizza: e ancora non l'hai venduta!"
+  },
+  "sfida.porzione.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Porzione",
+   "napoletano": "Nun è 'nvenduta, Porziò: è d'epoca. 'A toja, dimane, è sulo fridda.",
+   "pronuncia": "Nun è nvenduta, Porziò: è d'epoca. A tòia, dimàn, è sul fridda.",
+   "italiano": "Non è invenduta, Porzione: è d'epoca. La tua, domani, è solo fredda."
+  },
+  "sfida.porzione.capuozzo.i": {
+   "chi": "Porzione",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, cu' 'sti fforbice d'oro aje tagliato 'e nastre 'e tutta Napule: 'a pizza quanno 'a taglie?",
+   "pronuncia": "Capuò, cu sti fforbice d'oro aie tagliàt e nastre e tutta Napule: a pizza quann a tagl?",
+   "italiano": "Capuozzo, con quelle forbici d'oro hai tagliato tutti i nastri di Napoli: la pizza quando la tagli?"
+  },
+  "sfida.porzione.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Porzione",
+   "napoletano": "Quanno staje zitto tu, Porziò. 'E nastre, almeno, mentre 'e taglio nun me diceno 'e proverbie.",
+   "pronuncia": "Quann stai zitto tu, Porziò. E nastre, almén, mentre e tagl nun me diceno e proverbie.",
+   "italiano": "Quando stai zitto tu, Porzione. I nastri, almeno, non mi dicono i proverbi."
+  },
+  "sfida.porzione.martucciello.i": {
+   "chi": "Porzione",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, tre cotture pe' 'na pizza? 'A gente 'a vò magnà, no vedé laureata!",
+   "pronuncia": "Martucciè, tre cotture pe na pizza? A gente a vò magnà, no vedé laureata!",
+   "italiano": "Martucciello, tre cotture per una pizza? La gente la vuole mangiare, non vederla laureata!"
+  },
+  "sfida.porzione.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Porzione",
+   "napoletano": "E tu t'aje magnato pure 'e spiegazioni: pe chesto si' gnurante.",
+   "pronuncia": "E tuté magnàt pure e spiegazioni: pecchést si gnurant",
+   "italiano": "E tu ti sei mangiato pure le spiegazioni: per questo sei ignorante."
+  },
+  "sfida.porzione.pepe.i": {
+   "chi": "Porzione",
+   "a": "Pepè",
+   "napoletano": "Pepè, tutto 'stu kalòs, ma 'a pizza toja nun tene sapore!",
+   "pronuncia": "Pepè, tutto stu kalòs, ma a pizza tòia nun tén sapore!",
+   "italiano": "Pepè, tutto questo kalòs, ma la tua pizza non ha sapore!"
+  },
+  "sfida.porzione.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Porzione",
+   "napoletano": "'O sapore arriva chianu chiano, Porziò. Tu, a chell'ora, aje già fernuto 'e magnà.",
+   "pronuncia": "O sapore arriva chianu chian, Porziò. Tu, a chell'ora, aie già fernùt e magnà.",
+   "italiano": "Il sapore arriva piano, Porzione. Tu, a quell'ora, hai già finito di mangiare."
+  },
+  "sfida.porzione.sustanco.i": {
+   "chi": "Porzione",
+   "a": "Sustanco",
+   "napoletano": "Sustà, doppo 'nu video tuojo nun aggio imparato 'a pizza: aggio maturato 'a penzione!",
+   "pronuncia": "Sustà, dopp nu video tuói nun agg mbaràt a pizza: agg maturàt a penzión!",
+   "italiano": "Sustanco, dopo un tuo video non ho imparato la pizza: ho maturato la pensione!"
+  },
+  "sfida.porzione.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Porzione",
+   "napoletano": "Almeno 'a gente studia quaccosa: a te t'hanno imparato solo a magnà.",
+   "pronuncia": "Almeno a gente sturèa quaccosa: a te t'hanno mbaràt solo a magnà.",
+   "italiano": "Almeno la gente studia qualcosa: a te hanno insegnato solo a mangiare."
+  },
+  "sfida.porzione.forgillo.i": {
+   "chi": "Porzione",
+   "a": "Forgillo",
+   "napoletano": "Forgì, aje miso ll'ananas 'ncopp' 'a margherita: San Gennaro s'è squagliato fore orario!",
+   "pronuncia": "Forgì, aie miso ll'ananas ngopp a margherita: San Gennaro s'è squagliàt fore orario!",
+   "italiano": "Forgillo, hai messo l'ananas sulla margherita: San Gennaro s'è sciolto fuori orario!"
+  },
+  "sfida.porzione.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Porzione",
+   "napoletano": "È stata l'emozione, Porziò. Cu' 'a margherita toja, 'nvece, s'è addurmuto.",
+   "pronuncia": "È stata l'emozione, Porziò. Cu a margherita tòia, nvece, s'è addurmùt.",
+   "italiano": "È stata l'emozione, Porzione. Con la tua margherita, invece, s'è addormentato."
+  },
+  "sfida.porzione.tigriello.i": {
+   "chi": "Porzione",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, 'a pizza toja è accussì tosta ca a tavola nun puorte 'o cunto: puorte 'o collaudo!",
+   "pronuncia": "Tigriè, a pizza tòia è accussì tosta ca a tavola nun puort o cund: puort o collaudo!",
+   "italiano": "Tigriello, la tua pizza è così dura che a tavola non porti il conto: porti il collaudo!"
+  },
+  "sfida.porzione.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Porzione",
+   "napoletano": "E 'a toja è accussì docile ca, a 'o primmo muorzo, chiede scusa.",
+   "pronuncia": "E a tòia è accussì docile ca, a o primm muórz, chiér scusa.",
+   "italiano": "E la tua è così docile che al primo morso chiede scusa."
+  },
+  "sfida.porzione.cosmico.i": {
+   "chi": "Porzione",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, staje 'ncielo 'a millenne: e ancora nun faje l'asporto?",
+   "pronuncia": "Cosmico, stai ncielo a millenne: e ancòr nun fai l'asporto?",
+   "italiano": "Cosmico, stai in cielo da millenni e ancora non fai l'asporto?"
+  },
+  "sfida.porzione.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Porzione",
+   "napoletano": "'O faccio. 'A primma cunsegna cadette 'ncopp' 'e dinosaure.",
+   "pronuncia": "O faccio. A primm cunsegna cadette ngopp e dinosaure.",
+   "italiano": "Lo faccio. La prima consegna è caduta sui dinosauri."
+  },
+  "grido.porzione.leggero.0": {
+   "chi": "Porzione",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.porzione.leggero.1": {
+   "chi": "Porzione",
+   "napoletano": "Uè!",
+   "italiano": "Uè!"
+  },
+  "grido.porzione.leggero.2": {
+   "chi": "Porzione",
+   "napoletano": "Tiè!",
+   "italiano": "Tiè!"
+  },
+  "grido.porzione.forte.0": {
+   "chi": "Porzione",
+   "napoletano": "Pìgliat a chest!",
+   "italiano": "Prendi questa!"
+  },
+  "grido.porzione.forte.1": {
+   "chi": "Porzione",
+   "napoletano": "Tiè, magna!",
+   "italiano": "Tiè, mangia!"
+  },
+  "grido.porzione.forte.2": {
+   "chi": "Porzione",
+   "napoletano": "Dòcile!",
+   "italiano": "Docile!"
+  },
+  "grido.porzione.presa.0": {
+   "chi": "Porzione",
+   "napoletano": "Vién accà!",
+   "italiano": "Vieni qua!"
+  },
+  "grido.porzione.speciale.0": {
+   "chi": "Porzione",
+   "napoletano": "Cornicione atòmico!",
+   "italiano": "Cornicione atomico!"
+  },
+  "grido.porzione.ahi.0": {
+   "chi": "Porzione",
+   "napoletano": "Ahia!",
+   "italiano": "Ahia!"
+  },
+  "grido.porzione.ahi.1": {
+   "chi": "Porzione",
+   "napoletano": "Uh!",
+   "italiano": "Uh!"
+  },
+  "grido.porzione.ahi.2": {
+   "chi": "Porzione",
+   "napoletano": "Uà!",
+   "italiano": "Uà!"
+  },
+  "grido.porzione.ko.0": {
+   "chi": "Porzione",
+   "napoletano": "Mammààà!",
+   "italiano": "Mamma mia!"
+  },
+  "grido.porzione.ride.0": {
+   "chi": "Porzione",
+   "napoletano": "Ah ah ah!",
+   "italiano": "Ah ah ah!"
+  },
+  "tramontoscuro.intro.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Faccio 'e pizze do '38. Addò t'avvie cu chillu canotto?",
+   "pronuncia": "Faccio e pizze do '38. Addò t'avvie cu chillu canotto?",
+   "italiano": "Faccio pizze dal '38. Dove vai con quel canotto?"
+  },
+  "tramontoscuro.intro.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Faccio ambressa, guagliò: tengo 'o lievito d''o '38 ca m'aspetta scetato.",
+   "pronuncia": "Faccio ambréss, guagliò: teng o lievìt do '38 ca m'aspetta scetàt.",
+   "italiano": "Faccio in fretta, giovanotto: ho il lievito del '38 che m'aspetta sveglio."
+  },
+  "tramontoscuro.win.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Chiuso a portafoglio. Avanti n'ato.",
+   "pronuncia": "Chiuso a portafògl. Avanti n'ato.",
+   "italiano": "Chiuso a portafoglio. Avanti un altro."
+  },
+  "tramontoscuro.win.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "A 'e tiempe mieje se perdeva meglio.",
+   "pronuncia": "A e tiémp mièi se perdeva megl.",
+   "italiano": "Ai miei tempi si perdeva meglio."
+  },
+  "tramontoscuro.lose.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "'A primma vota ca perdo. 'E ll'ate vote nun m''e ricordo.",
+   "pronuncia": "A primm vota ca perdo. E ll'ati vote nun m''e ricordo.",
+   "italiano": "È la prima volta che perdo. Le altre non me le ricordo."
+  },
+  "tramontoscuro.hit.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Chesta m''a signo.",
+   "pronuncia": "Chest m''a signo.",
+   "italiano": "Questa me la segno."
+  },
+  "tramontoscuro.hit.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Chiano, guagliò: so' patrimonio!",
+   "pronuncia": "Chian, guagliò: so patrimonio!",
+   "italiano": "Piano, giovanotto: sono patrimonio!"
+  },
+  "tramontoscuro.taunt.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Tengo 'nu tavulino ca traballa d''o '38, guagliò. Sta cchiù fermo 'e te.",
+   "pronuncia": "Teng nu tavulino ca traballa do '38, guagliò. Sta chiù fermo e te.",
+   "italiano": "Ho un tavolino che traballa dal '38. Sta più fermo di te."
+  },
+  "tramontoscuro.soprannome": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Chillo d''o '38"
+  },
+  "tramontoscuro.mossa": {
+   "chi": "Tramontoscuro",
+   "napoletano": "PORTAFOGLIO VOLANTE"
+  },
+  "sfida.tramontoscuro.porzione.i": {
+   "chi": "Tramontoscuro",
+   "a": "Porzione",
+   "napoletano": "Porziò, tu parle cu' 'e proverbie pecché 'a pizza toja nun tene niente 'a dicere.",
+   "pronuncia": "Porziò, tu parl cu e proverbie pecché a pizza tòia nun tén niente a dicere.",
+   "italiano": "Porzione, tu parli coi proverbi perché la tua pizza non ha niente da dire."
+  },
+  "sfida.tramontoscuro.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Tramontoscuro",
+   "napoletano": "'A toja parla assaje, Tramontoscù: racconta sempe 'e quanno ce steva 'o rre.",
+   "pronuncia": "A tòia parl assài, Tramontoscù: racconta sèmb e quann ce stév o re.",
+   "italiano": "La tua parla troppo, Tramontoscuro: racconta sempre di quando c'era il re."
+  },
+  "sfida.tramontoscuro.capuozzo.i": {
+   "chi": "Tramontoscuro",
+   "a": "Capuozzo",
+   "napoletano": "Guagliò, a 'e tiempe mieje 'e fforbice 'e tteneva 'o barbiere. E tagliava assaje meglio.",
+   "pronuncia": "Guagliò, a e tiémp mièi e fforbice e tteneva o barbiere. E tagliava assài megl.",
+   "italiano": "Giovanotto, ai miei tempi le forbici le aveva il barbiere. E tagliava molto meglio."
+  },
+  "sfida.tramontoscuro.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Tramontoscuro",
+   "napoletano": "A 'e tiempe tuoje 'a gente mureva 'e noia, Tramontoscù: ecco pecché te si' abituato.",
+   "pronuncia": "E tiemp tuóie a gente mureva e noia, Tramontoscù: ecc pecché t si abituàt.",
+   "italiano": "Ai tuoi tempi la gente moriva di noia, Tramontoscuro: ecco perché ti ci sei abituato."
+  },
+  "sfida.tramontoscuro.martucciello.i": {
+   "chi": "Tramontoscuro",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, faje ricerca 'a vint'anne: si nun 'a truove, chiamma, ca venimmo a cercà pure nuje.",
+   "pronuncia": "Martucciè, fai ricerca a vint'anne: si nun a truóv, chiamma, ca venimmo a cercà pure nui.",
+   "italiano": "Martucciello, fai ricerca da vent'anni: se non la trovi, chiama, che veniamo a cercarla pure noi."
+  },
+  "sfida.tramontoscuro.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Tramontoscuro",
+   "napoletano": "'A ricerca toja sta 'ncopp' 'o calendario: ferma al 1938.",
+   "pronuncia": "A ricerca tòia sta ncopp o calendario: ferma al 1938.",
+   "italiano": "La tua ricerca è sul calendario: ferma al 1938."
+  },
+  "sfida.tramontoscuro.pepe.i": {
+   "chi": "Tramontoscuro",
+   "a": "Pepè",
+   "napoletano": "Pepè mio, senza bilancia si' perso: comm'a Secondigliano senza GPS",
+   "pronuncia": "Pepè mio, senza bilancia si perzo: comm'a Secondigliano senza GPS",
+   "italiano": "Pepè mio, senza bilancia sei perso: come a Secondigliano senza GPS."
+  },
+  "sfida.tramontoscuro.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Tramontoscuro",
+   "napoletano": "Io me perdo, e trovo 'a pizza. Tu nun te si' maje perso: nun te si' maje mosso.",
+   "pronuncia": "Io me perdo, e trovo a pizza. Tu nun te si mai perso: nun te si mai moss.",
+   "italiano": "Io mi perdo, e trovo la pizza. Tu non ti sei mai perso: non ti sei mai mosso."
+  },
+  "sfida.tramontoscuro.sustanco.i": {
+   "chi": "Tramontoscuro",
+   "a": "Sustanco",
+   "napoletano": "Sustà, tu pe' fà 'na pizza ce miette quaranta minute. Io, quaranta secondi e 'nu 'buonasera'.",
+   "pronuncia": "Sustà, tu pe fà na pizza ce miétt quarànd minùt. Io, quarànd secondi e nu buonasera.",
+   "italiano": "Sustanco, tu per una pizza ci metti quaranta minuti. Io, quaranta secondi e un 'buonasera'."
+  },
+  "sfida.tramontoscuro.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Tramontoscuro",
+   "napoletano": "Quaranta siconde 'e pizza e ddoje ore 'e 'quann'ero giovane': faccio primma io.",
+   "pronuncia": "Quarànd siconde e pizza e doie ore e quann'ero gióvan: faccio primm io.",
+   "italiano": "Quaranta secondi di pizza e due ore di 'quand'ero giovane': faccio prima io."
+  },
+  "sfida.tramontoscuro.forgillo.i": {
+   "chi": "Tramontoscuro",
+   "a": "Forgillo",
+   "napoletano": "Forgì, d''o '38 a ogge so' cagnate sittanta guverne. 'A pizza mia no. 'A dedica toja, settantuno vote.",
+   "pronuncia": "Forgì, do '38 a ogg so cagnàt sittanta guvèrn. A pizza mia no. A dedica tòia, sittantuno vot.",
+   "italiano": "Forgillo, dal '38 sono cambiati settanta governi. La mia pizza no. La tua dedica, settantuno volte."
+  },
+  "sfida.tramontoscuro.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Tramontoscuro",
+   "napoletano": "Settantuno pizze diverse, Tramontoscù. Tu ne tiene una: e 'a chiamme pure menù.",
+   "pronuncia": "Settantuno pizze diverse, Tramontoscù. Tu ne tién una: e a chiamme pure menù.",
+   "italiano": "Settantuno pizze diverse, Tramontoscuro. Tu ne hai una, e la chiami pure menù."
+  },
+  "sfida.tramontoscuro.tigriello.i": {
+   "chi": "Tramontoscuro",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, 'a pizza mia se chiude a portafoglio. 'A toja, p''a chiudere, ce vonno 'e cerniere.",
+   "pronuncia": "Tigriè, a pizza mia se chiùd a portafògl. A tòia, pa chiudere, ce vonn e cerniere.",
+   "italiano": "Tigriello, la mia pizza si chiude a portafoglio. Per chiudere la tua ci vogliono le cerniere."
+  },
+  "sfida.tramontoscuro.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Tramontoscuro",
+   "napoletano": "'O portafoglio tuojo, 'nvece, p''o arapì ce vò 'o fabbro.",
+   "pronuncia": "O portafògl tuói, nvece, po arapì ce vò o fabbro.",
+   "italiano": "Per aprire il tuo portafoglio, invece, ci vuole il fabbro."
+  },
+  "sfida.tramontoscuro.cosmico.i": {
+   "chi": "Tramontoscuro",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Dice ca ce stive primma d''o tiempo. Strano: io arapevo presto, e nun t'aggio visto.",
+   "pronuncia": "Dice ca ce stive primm do tiémp. Stran: io arapév presto, e nun t'agg vist.",
+   "italiano": "Dicono che c'eri prima del tempo. Strano: io aprivo presto, e non t'ho visto."
+  },
+  "sfida.tramontoscuro.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Tramontoscuro",
+   "napoletano": "Io a te sì, viecchio: pe' te m'inventaje 'a dummeneca. E nun ll'aje maje usata.",
+   "pronuncia": "Io a te sì, viécchi: pe te m'inventaie a dummeneca. E nun ll'aie mai usata.",
+   "italiano": "Io a te sì, vecchio: per te ho inventato la domenica. E non l'hai mai usata."
+  },
+  "grido.tramontoscuro.leggero.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.tramontoscuro.leggero.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Oplà!",
+   "italiano": "Oplà!"
+  },
+  "grido.tramontoscuro.leggero.2": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Tò!",
+   "italiano": "Tò!"
+  },
+  "grido.tramontoscuro.forte.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Assèttat!",
+   "italiano": "Siediti!"
+  },
+  "grido.tramontoscuro.forte.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Guagliò!",
+   "italiano": "Giovanotto!"
+  },
+  "grido.tramontoscuro.forte.2": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Tiè, pòrtat a chest!",
+   "italiano": "Portati questa!"
+  },
+  "grido.tramontoscuro.presa.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Addò vai?",
+   "italiano": "Dove vai?"
+  },
+  "grido.tramontoscuro.speciale.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Portafoglio volante!",
+   "italiano": "Portafoglio volante!"
+  },
+  "grido.tramontoscuro.ahi.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Ahi!",
+   "italiano": "Ahi!"
+  },
+  "grido.tramontoscuro.ahi.1": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Uff!",
+   "italiano": "Uff!"
+  },
+  "grido.tramontoscuro.ahi.2": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Marònna!",
+   "italiano": "Mannaggia!"
+  },
+  "grido.tramontoscuro.ko.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Nooooo!",
+   "italiano": "Nooooo!"
+  },
+  "grido.tramontoscuro.ride.0": {
+   "chi": "Tramontoscuro",
+   "napoletano": "Eh eh eh!",
+   "italiano": "Eh eh eh!"
+  },
+  "capuozzo.intro.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Jamme jà! Assettate, guagliò: comme 'e facimmo, curte o scalate?",
+   "pronuncia": "Iamm ià! Assèttat, guagliò: comm e facìmm, curte o scalate?",
+   "italiano": "Andiamo! Siediti: come li facciamo, corti o scalati?"
+  },
+  "capuozzo.intro.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Fermo accussì, ca vene bene. Mo te meno cu' 'a luce bona.",
+   "pronuncia": "Fermo accussì, ca vén bene. Mo te meno cu a luce bona.",
+   "italiano": "Fermo così, che vieni bene. Ora ti meno con la luce buona."
+  },
+  "capuozzo.win.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Zac! Aje sentuto 'o scrocchio? Nun era 'o cornicione.",
+   "pronuncia": "Zac! Aie sentùt o scrocchio? Nun era o cornicione.",
+   "italiano": "Zac! Hai sentito lo scrocchio? Non era il cornicione."
+  },
+  "capuozzo.win.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Fatte na story e mandala a mammeta.",
+   "pronuncia": "Fatte na story e mandala a mammeta.",
+   "italiano": "Fatti una storia e mandala a mammà."
+  },
+  "capuozzo.lose.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Chesta 'a tagliammo. 'E fforbice 'e ttengo.",
+   "pronuncia": "Chest a tagliammo. E fforbice e téng.",
+   "italiano": "Questa la tagliamo. Le forbici ce l'ho."
+  },
+  "capuozzo.hit.0": {
+   "chi": "Capuozzo",
+   "napoletano": "'O ciuffo no!",
+   "pronuncia": "O ciuffo no!",
+   "italiano": "Il ciuffo no!"
+  },
+  "capuozzo.hit.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Aspè, facimmola n'ata vota: nun stevo 'nquadrato!",
+   "pronuncia": "Aspè, facimmola n'ata vota: nun stevo nquadràt!",
+   "italiano": "Aspetta, facciamola un'altra volta: non ero inquadrato!"
+  },
+  "capuozzo.taunt.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Fatte cchiù a llà: dint'a ll'inquadratura nun ce trase tutta 'sta figura 'e niente.",
+   "pronuncia": "Fatte chiù a llà: dinda ll'inquadratura nun ce tras tutta sta figura e niente.",
+   "italiano": "Fatti più in là: nell'inquadratura non ci entra tutta questa figuraccia."
+  },
+  "capuozzo.soprannome": {
+   "chi": "Capuozzo",
+   "napoletano": "'O Barbiere d''e Pizze"
+  },
+  "capuozzo.mossa": {
+   "chi": "Capuozzo",
+   "napoletano": "TAGLIO IN DIRETTA"
+  },
+  "sfida.capuozzo.porzione.i": {
+   "chi": "Capuozzo",
+   "a": "Porzione",
+   "napoletano": "Porziò, tu dice ca 'a pizza è ammore. E allora pecché 'a toja t'ha chiesto 'na pausa 'e riflessione?",
+   "pronuncia": "Porziò, tu dice ca a pizza è ammore. E allora pecché a tòia t'ha chiesto na pausa e riflessione?",
+   "italiano": "Porzione, dici che la pizza è amore. E allora perché la tua t'ha chiesto una pausa di riflessione?"
+  },
+  "sfida.capuozzo.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Capuozzo",
+   "napoletano": "Meglio 'na pausa cu' me ca 'na storia cu' te, Capuò: dura vintiquatt'ore e scumpare.",
+   "pronuncia": "Megl na pausa cu me ca na storia cu te, Capuò: dura vintiquatt'ore e scumpare.",
+   "italiano": "Meglio una pausa con me che una storia con te, Capuozzo: dura ventiquattr'ore e sparisce."
+  },
+  "sfida.capuozzo.tramontoscuro.i": {
+   "chi": "Capuozzo",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscù, t'aggio mannato 'a richiesta d'amicizia: m'aje risposto cu' 'nu telegramma.",
+   "pronuncia": "Tramontoscù, t'agg mannàt a richiesta d'amicizia: m'aie risposto cu nu telegramma.",
+   "italiano": "Tramontoscuro, t'ho mandato la richiesta d'amicizia: m'hai risposto con un telegramma."
+  },
+  "sfida.capuozzo.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Capuozzo",
+   "napoletano": "'No. STOP.' Se pagava a parola, guagliò: p''a terza nun valive 'a spesa.",
+   "pronuncia": "No. Stòp.' Se pagava a parola, guagliò: pa terza nun valive a spesa.",
+   "italiano": "'No. STOP.' Si pagava a parola, giovanotto: per la terza non valevi la spesa."
+  },
+  "sfida.capuozzo.martucciello.i": {
+   "chi": "Capuozzo",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, m'aje spiegato 'a pizza toja: m'è fernuta 'a batteria. E 'o telefono steva sotto carica.",
+   "pronuncia": "Martucciè, m'aie spiegàt a pizza tòia: m'è fernuta a batteria. E o telefono stév sott carica.",
+   "italiano": "Martucciello, m'hai spiegato la tua pizza: m'è finita la batteria. E il telefono era in carica."
+  },
+  "sfida.capuozzo.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Capuozzo",
+   "napoletano": "Pure 'a capa toja, Capuò: sta 'n risparmio energetico 'a quanno t'aggio cunusciuto.",
+   "pronuncia": "Pure a capa tòia, Capuò: sta n risparmio energetico a quann t'agg cunusciùt.",
+   "italiano": "Pure la tua testa, Capuozzo: è in risparmio energetico da quando ti conosco."
+  },
+  "sfida.capuozzo.pepe.i": {
+   "chi": "Capuozzo",
+   "a": "Pepè",
+   "napoletano": "Pepè zen, Pepè kalòs. Pepè, 'o pubblico tuojo dorme",
+   "pronuncia": "Pepè zen, Pepè kalòs. Pepè, o pubblico tuói ruorm",
+   "italiano": "Pepè zen, Pepè kalòs. Pepè, il tuo pubblico dorme."
+  },
+  "sfida.capuozzo.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Capuozzo",
+   "napoletano": "'O silenzio è eleganza, Capuozzo: 'o burdello tuojo è solo miseria.",
+   "pronuncia": "O silenzio è eleganza, Capuozzo: o burdello tuói è solo miseria.",
+   "italiano": "Il silenzio è eleganza, Capuozzo: il tuo casino è solo miseria."
+  },
+  "sfida.capuozzo.sustanco.i": {
+   "chi": "Capuozzo",
+   "a": "Sustanco",
+   "napoletano": "Sustà, 'e tutorial toje s''e guardano solo 'e mamme... pe' addurmì 'e figli.",
+   "pronuncia": "Sustà, e tutoriàl tòie se guardano solo e mamme... pe addurmì e figli.",
+   "italiano": "Sustanco, i tuoi tutorial li guardano solo le mamme... per addormentare i figli."
+  },
+  "sfida.capuozzo.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Capuozzo",
+   "napoletano": "E 'e figlie, quanno se scetano, sanno fà 'a pizza. 'E tuoje sanno fà sulo 'zac'.",
+   "pronuncia": "E e figl, quann se scetano, sanno fà a pizza. E tuói sanno fà sul zac.",
+   "italiano": "E i figli, quando si svegliano, sanno fare la pizza. I tuoi sanno fare solo 'zac'."
+  },
+  "sfida.capuozzo.forgillo.i": {
+   "chi": "Capuozzo",
+   "a": "Forgillo",
+   "napoletano": "Forgì, tu tiene cchiù fotografie cu' politici ca clienti.",
+   "pronuncia": "Forgì, tu tién chiù fotografie cu politici ca clienti.",
+   "italiano": "Forgillo, hai più fotografie coi politici che clienti."
+  },
+  "sfida.capuozzo.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Capuozzo",
+   "napoletano": "'E mieje, doppo 'a foto, se magnano 'a pizza. 'E tuoje mettono 'o filtro e se ne vanno.",
+   "pronuncia": "E mièi, dopp a foto, se magnano a pizza. E tuói mèttn o filtro e se ne vanno.",
+   "italiano": "I miei, dopo la foto, si mangiano la pizza. I tuoi mettono il filtro e se ne vanno."
+  },
+  "sfida.capuozzo.tigriello.i": {
+   "chi": "Capuozzo",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, aggio pruvato a taglià 'a pizza toja: 'e fforbice hanno chiammato 'o sindacato.",
+   "pronuncia": "Tigriè, agg pruvàt a taglià a pizza tòia: e fforbice hanno chiammàt o sindacàt.",
+   "italiano": "Tigriello, ho provato a tagliare la tua pizza: le forbici hanno chiamato il sindacato."
+  },
+  "sfida.capuozzo.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Capuozzo",
+   "napoletano": "Se capisce, Capuò: era 'a primma vota ca 'e ffacive faticà.",
+   "pronuncia": "Se capisce, Capuò: era a primm vota ca e ffacive faticà.",
+   "italiano": "Per forza, Capuozzo: era la prima volta che le facevi lavorare."
+  },
+  "sfida.capuozzo.cosmico.i": {
+   "chi": "Capuozzo",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, 'a luce d''e stelle toje è 'e mill'anne fa: aggiorna 'e contenute!",
+   "pronuncia": "Cosmico, a luce de stell tòie è e mill'anne fa: aggiorna e contenute!",
+   "italiano": "Cosmico, la luce delle tue stelle è di mille anni fa: aggiorna i contenuti!"
+  },
+  "sfida.capuozzo.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Capuozzo",
+   "napoletano": "E 'a luce toja, guaglione, nun è ancora arrivata a nisciuna parte.",
+   "pronuncia": "E a luce tòia, guaglione, nun è ancòr arrivata a nisciuna parte.",
+   "italiano": "E la tua luce, ragazzino, non è ancora arrivata da nessuna parte."
+  },
+  "grido.capuozzo.leggero.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Zac!",
+   "italiano": "Zac!"
+  },
+  "grido.capuozzo.leggero.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Uè!",
+   "italiano": "Uè!"
+  },
+  "grido.capuozzo.leggero.2": {
+   "chi": "Capuozzo",
+   "napoletano": "Tà!",
+   "italiano": "Tà!"
+  },
+  "grido.capuozzo.forte.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Tagliàt!",
+   "italiano": "Tagliato!"
+  },
+  "grido.capuozzo.forte.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Guarda in camera!",
+   "italiano": "Guarda in camera!"
+  },
+  "grido.capuozzo.forte.2": {
+   "chi": "Capuozzo",
+   "napoletano": "Iamm ià!",
+   "italiano": "Andiamo!"
+  },
+  "grido.capuozzo.presa.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Facìmmece nu selfie!",
+   "italiano": "Facciamoci un selfie!"
+  },
+  "grido.capuozzo.speciale.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Taglio in diretta!",
+   "italiano": "Taglio in diretta!"
+  },
+  "grido.capuozzo.ahi.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Ahia!",
+   "italiano": "Ahia!"
+  },
+  "grido.capuozzo.ahi.1": {
+   "chi": "Capuozzo",
+   "napoletano": "Oh!",
+   "italiano": "Oh!"
+  },
+  "grido.capuozzo.ahi.2": {
+   "chi": "Capuozzo",
+   "napoletano": "Uà, uà!",
+   "italiano": "Uà, uà!"
+  },
+  "grido.capuozzo.ko.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Nooo, a dirétta!",
+   "italiano": "Nooo! La diretta!"
+  },
+  "grido.capuozzo.ride.0": {
+   "chi": "Capuozzo",
+   "napoletano": "Ah ah ah!",
+   "italiano": "Ah ah ah!"
+  },
+  "martucciello.intro.0": {
+   "chi": "Martucciello",
+   "napoletano": "Aggio fatto 'e cunte tre vvote: pierde a tutte e tre 'e temperature.",
+   "pronuncia": "Agg fatt e cund tre vvot: pierde a tutt e tre e temperature.",
+   "italiano": "Ho fatto i conti tre volte: perdi a tutte e tre le temperature."
+  },
+  "martucciello.intro.1": {
+   "chi": "Martucciello",
+   "napoletano": "Nun è 'na rissa: è n'esperimento. Tu si' chillo dint' 'a gabbietta.",
+   "pronuncia": "Nun è na rissa: è n'esperimento. Tu si chill dind a gabbietta.",
+   "italiano": "Non è una rissa, è un esperimento. Tu sei quello nella gabbietta."
+  },
+  "martucciello.win.0": {
+   "chi": "Martucciello",
+   "napoletano": "Risultato confermato. Margine d'errore: tu.",
+   "pronuncia": "Risultàt confermàt. Margine d'errore: tu.",
+   "italiano": "Risultato confermato. Margine d'errore: tu."
+  },
+  "martucciello.win.1": {
+   "chi": "Martucciello",
+   "napoletano": "Vapore, frittura e furno: t'aggio fatto tre cotture.",
+   "pronuncia": "Vapore, frittura e furn: t'agg fatt tre cotture.",
+   "italiano": "Vapore, frittura e forno: t'ho fatto tre cotture."
+  },
+  "martucciello.lose.0": {
+   "chi": "Martucciello",
+   "napoletano": "'Nu mumento, rifaccio 'e cunte... No. Aggio perzo pure cu' 'a calcolatrice.",
+   "pronuncia": "Nu mumento, rifaccio e cund... No. Agg perz pure cu a calcolatrice.",
+   "italiano": "Un momento, rifaccio i conti... No. Ho perso pure con la calcolatrice."
+  },
+  "martucciello.hit.0": {
+   "chi": "Martucciello",
+   "napoletano": "Interessante. Fa male.",
+   "pronuncia": "Interessante. Fa male.",
+   "italiano": "Interessante. Fa male."
+  },
+  "martucciello.hit.1": {
+   "chi": "Martucciello",
+   "napoletano": "M'è caduto 'o decimale!",
+   "pronuncia": "M'è cadùt o decimale!",
+   "italiano": "M'è caduto il decimale!"
+  },
+  "martucciello.taunt.0": {
+   "chi": "Martucciello",
+   "napoletano": "Mena tranquillo: me serve 'nu dato basso p''o grafico.",
+   "pronuncia": "Mena tranquillo: me serve nu dato basso po grafico.",
+   "italiano": "Mena tranquillo: mi serve un dato basso per il grafico."
+  },
+  "martucciello.soprannome": {
+   "chi": "Martucciello",
+   "napoletano": "'O Professore d''e Tre Cotture"
+  },
+  "martucciello.mossa": {
+   "chi": "Martucciello",
+   "napoletano": "IMPASTO APPICCICOSO 90%"
+  },
+  "sfida.martucciello.porzione.i": {
+   "chi": "Martucciello",
+   "a": "Porzione",
+   "napoletano": "Porziò, ll'abbraccio tuojo dura quatto minute, 'a pizza se coce int 'a nuvanta sicunde. Fatte 'e cunte.",
+   "pronuncia": "Porziò, ll'abbraccio tuói dura quatt minùt, a pizza se coce int a nuvànd sicunde. Fatte e cund.",
+   "italiano": "Porzione, il tuo abbraccio dura quattro minuti, la pizza cuoce in novanta secondi. Fatti i conti."
+  },
+  "sfida.martucciello.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Martucciello",
+   "napoletano": "'E cunte falle tu, Martucciè: a te, 'n quatto minute, nun t'ha abbracciato manco 'o cammice.",
+   "pronuncia": "E cund falle tu, Martucciè: a te, n quatt minùt, nun t'ha abbracciàt mang o cammice.",
+   "italiano": "I conti falli tu, Martucciello: in quattro minuti, a te non t'ha abbracciato nemmeno il camice."
+  },
+  "sfida.martucciello.tramontoscuro.i": {
+   "chi": "Martucciello",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscuro, 'a pizza a portafoglio è chimica: carta vecchia e mozzarella 'e plastica.",
+   "pronuncia": "Tramontoscuro, a pizza a portafoglio è chimica: carta vecchia e mozzarell e plastica.",
+   "italiano": "Tramontoscuro, la pizza a portafoglio è chimica: carta vecchia e mozzarella di plastica."
+  },
+  "sfida.martucciello.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Martucciello",
+   "napoletano": "'A chimica è quanno ddoje cose se 'ncontrano e succede quaccosa. A te nun t'è maje succieso.",
+   "pronuncia": "A chimica è quann doie cose se ncontrano e succede quaccòs. A te nun t'è mai succieso.",
+   "italiano": "La chimica è quando due cose s'incontrano e succede qualcosa. A te non è mai successo."
+  },
+  "sfida.martucciello.capuozzo.i": {
+   "chi": "Martucciello",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, aggio analizzato 'na diretta toja: può contenere tracce 'e pizza.",
+   "pronuncia": "Capuò, agg analizzàt na diretta tòia: può contenere tracce e pizza.",
+   "italiano": "Capuozzo, ho analizzato una tua diretta: può contenere tracce di pizza."
+  },
+  "sfida.martucciello.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Martucciello",
+   "napoletano": "Pure tu, Martucciè: può contenere tracce 'e simpatia. Ma nun è garantito.",
+   "pronuncia": "Pure tu, Martucciè: può contenere tracce e simpatia. Ma nun è garantìt.",
+   "italiano": "E tu, Martucciello, puoi contenere tracce di simpatia. Ma non è garantito."
+  },
+  "sfida.martucciello.pepe.i": {
+   "chi": "Martucciello",
+   "a": "Pepè",
+   "napoletano": "Pepè, senza bilancia nun è n'impasto: è 'na seduta spiritica.",
+   "pronuncia": "Pepè, senza bilancia nun è n'impasto: è na seduta spiritica.",
+   "italiano": "Pepè, senza bilancia non è un impasto: è una seduta spiritica."
+  },
+  "sfida.martucciello.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Martucciello",
+   "napoletano": "'O spirito, addu me, vene. Addu te no, Martucciè: cu' tutta chell'acqua, nun sape natà.",
+   "pronuncia": "O spirìt, addu me, vén. Addu te no, Martucciè: cu tutta chell'acqua, nun sape natà.",
+   "italiano": "Da me lo spirito viene. Da te no, Martucciello: con tutta quell'acqua, non sa nuotare."
+  },
+  "sfida.martucciello.sustanco.i": {
+   "chi": "Martucciello",
+   "a": "Sustanco",
+   "napoletano": "Sustà, aggio fatto vedé 'e video tuoje a 'e cavie: hanno chiesto 'e turnà dint' 'o labirinto.",
+   "pronuncia": "Sustà, agg fatt vedé e video tuói a e cavie: hanno chiesto e turnà dind o labirinto.",
+   "italiano": "Sustanco, ho fatto vedere i tuoi video alle cavie: hanno chiesto di tornare nel labirinto."
+  },
+  "sfida.martucciello.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Martucciello",
+   "napoletano": "Meno male, Martucciè: a 'a conferenza toja hanno chiesto 'o gatto.",
+   "pronuncia": "Meno male, Martucciè: a a conferenza tòia hanno chiesto o gatto.",
+   "italiano": "Meno male, Martucciello: alla tua conferenza hanno chiesto il gatto."
+  },
+  "sfida.martucciello.forgillo.i": {
+   "chi": "Martucciello",
+   "a": "Forgillo",
+   "napoletano": "Forgì, aggio analizzato 'a pizza toja: acqua, farina e distinti saluti.",
+   "pronuncia": "Forgì, agg analizzàt a pizza tòia: acqua, farina e distinti saluti.",
+   "italiano": "Forgillo, ho analizzato la tua pizza: acqua, farina e distinti saluti."
+  },
+  "sfida.martucciello.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Martucciello",
+   "napoletano": "E 'a toja: acqua, farina e 'si allega documentazione'.",
+   "pronuncia": "E a tòia: acqua, farina e si allega documentazione.",
+   "italiano": "E la tua: acqua, farina e 'si allega documentazione'."
+  },
+  "sfida.martucciello.tigriello.i": {
+   "chi": "Martucciello",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, ll'impasto tuojo nun lievita: aspetta 'o permesso d''o Comune.",
+   "pronuncia": "Tigriè, ll'impasto tuói nun lievita: aspetta o permesso do Comune.",
+   "italiano": "Tigriello, il tuo impasto non lievita: aspetta il permesso del Comune."
+  },
+  "sfida.martucciello.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Martucciello",
+   "napoletano": "'O tuojo è nuvanta pe' ciento acqua, Martucciè: nun è 'na pizza, è n'infiltrazione.",
+   "pronuncia": "O tuói è nuvànd pe ciento acqua, Martucciè: nun è na pizza, è n'infiltrazione.",
+   "italiano": "Il tuo è novanta per cento acqua, Martucciello: non è una pizza, è un'infiltrazione."
+  },
+  "sfida.martucciello.cosmico.i": {
+   "chi": "Martucciello",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, l'universo s'allarga sempe: nun è grandezza, è troppo lievito.",
+   "pronuncia": "Cosmico, l'universo s'allarga sèmb: nun è grandezza, è troppo lievìt.",
+   "italiano": "Cosmico, l'universo s'allarga sempre: non è grandezza, è troppo lievito."
+  },
+  "sfida.martucciello.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Martucciello",
+   "napoletano": "E tu si' 'a bolla, mortale: aria 'a dinto, abbrusciata 'a fore.",
+   "pronuncia": "E tu si a bolla, mortale: aria a dinto, abbrusciàta a fore.",
+   "italiano": "E tu sei la bolla, mortale: aria dentro, bruciata fuori."
+  },
+  "grido.martucciello.leggero.0": {
+   "chi": "Martucciello",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.martucciello.leggero.1": {
+   "chi": "Martucciello",
+   "napoletano": "Op!",
+   "italiano": "Op!"
+  },
+  "grido.martucciello.leggero.2": {
+   "chi": "Martucciello",
+   "napoletano": "Prova uno!",
+   "italiano": "Prova uno!"
+  },
+  "grido.martucciello.forte.0": {
+   "chi": "Martucciello",
+   "napoletano": "Dimostràt!",
+   "italiano": "Dimostrato!"
+  },
+  "grido.martucciello.forte.1": {
+   "chi": "Martucciello",
+   "napoletano": "Forza per massa!",
+   "italiano": "Forza per massa!"
+  },
+  "grido.martucciello.forte.2": {
+   "chi": "Martucciello",
+   "napoletano": "Iamm!",
+   "italiano": "Avanti!"
+  },
+  "grido.martucciello.presa.0": {
+   "chi": "Martucciello",
+   "napoletano": "Campìone preso!",
+   "italiano": "Campione preso!"
+  },
+  "grido.martucciello.speciale.0": {
+   "chi": "Martucciello",
+   "napoletano": "Impasto appiccicoso!",
+   "italiano": "Impasto appiccicoso!"
+  },
+  "grido.martucciello.ahi.0": {
+   "chi": "Martucciello",
+   "napoletano": "Ahi!",
+   "italiano": "Ahi!"
+  },
+  "grido.martucciello.ahi.1": {
+   "chi": "Martucciello",
+   "napoletano": "Uh!",
+   "italiano": "Uh!"
+  },
+  "grido.martucciello.ahi.2": {
+   "chi": "Martucciello",
+   "napoletano": "Errore!",
+   "italiano": "Errore!"
+  },
+  "grido.martucciello.ko.0": {
+   "chi": "Martucciello",
+   "napoletano": "Nooo, i calcoli!",
+   "italiano": "Nooo! I calcoli!"
+  },
+  "grido.martucciello.ride.0": {
+   "chi": "Martucciello",
+   "napoletano": "Eh eh eh!",
+   "italiano": "Eh eh eh!"
+  },
+  "pepe.intro.0": {
+   "chi": "Pepè",
+   "napoletano": "'A mano mia sape già addó va. 'A faccia toja, ancora no.",
+   "pronuncia": "A mano mia sape già addó va. A faccia tòia, ancòr no.",
+   "italiano": "La mia mano sa già dove va. La tua faccia, ancora no."
+  },
+  "pepe.intro.1": {
+   "chi": "Pepè",
+   "napoletano": "Kalòs. Chesta è 'a parola ca stasera t'impari.",
+   "pronuncia": "Kalòs. Chest è a parol ca stasera t'impari.",
+   "italiano": "Kalòs. È la parola che impari stasera."
+  },
+  "pepe.win.0": {
+   "chi": "Pepè",
+   "napoletano": "'O viento nun vence: passa. E tu staje 'nterra.",
+   "pronuncia": "O viénd nun venc: passa. E tu stai nterra.",
+   "italiano": "Il vento non vince: passa. E tu stai per terra."
+  },
+  "pepe.win.1": {
+   "chi": "Pepè",
+   "napoletano": "'E mmazzate nun ll'aggio pesate. Aggio fatto a uocchio.",
+   "pronuncia": "E mazzàt nun ll'agg pesate. Agg fatt a uócchi.",
+   "italiano": "Le botte non le ho pesate. Ho fatto a occhio."
+  },
+  "pepe.lose.0": {
+   "chi": "Pepè",
+   "napoletano": "Aggio perzo. Ma cu' 'na bella postura.",
+   "pronuncia": "Agg perz. Ma cu na bell postura.",
+   "italiano": "Ho perso. Ma con una bella postura."
+  },
+  "pepe.hit.0": {
+   "chi": "Pepè",
+   "napoletano": "Hmm.",
+   "pronuncia": "Hmm.",
+   "italiano": "Hmm."
+  },
+  "pepe.hit.1": {
+   "chi": "Pepè",
+   "napoletano": "Sento... 'nu fastidio.",
+   "pronuncia": "Sento... nu fastidio.",
+   "italiano": "Sento... un fastidio."
+  },
+  "pepe.taunt.0": {
+   "chi": "Pepè",
+   "napoletano": "Respira chiano. È gratis, e te riesce quase buono.",
+   "pronuncia": "Respira chian. È gratis, e te riesce quase buono.",
+   "italiano": "Respira piano. È gratis, e ti riesce quasi bene."
+  },
+  "pepe.soprannome": {
+   "chi": "Pepè",
+   "napoletano": "'O Filosofo d''a Muntagna"
+  },
+  "pepe.mossa": {
+   "chi": "Pepè",
+   "napoletano": "PALA ROTANTE KALÒS"
+  },
+  "sfida.pepe.porzione.i": {
+   "chi": "Pepè",
+   "a": "Porzione",
+   "napoletano": "Porziò, quanno ride tu, 'ncopp' 'a muntagna mia scatta ll'allerta valanghe.",
+   "pronuncia": "Porziò, quann rir tu, ngopp a mundàgna mia scatta ll'allért valanghe.",
+   "italiano": "Porzione, quando ridi tu, sulla mia montagna scatta l'allerta valanghe."
+  },
+  "sfida.pepe.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Pepè",
+   "napoletano": "E quanno parle tu, Pepè, scenne 'a nebbia.",
+   "pronuncia": "E quann parl tu, Pepè, scenne a nebbia.",
+   "italiano": "E quando parli tu, Pepè, scende la nebbia."
+  },
+  "sfida.pepe.tramontoscuro.i": {
+   "chi": "Pepè",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscuro, 'o 38 è passato. Ma tu staje ancora accà",
+   "pronuncia": "Tramontoscuro, o 38 è passat. Ma tu stai ancòr cà",
+   "italiano": "Tramontoscuro, il '38 è passato. Ma tu sei ancora qua."
+  },
+  "sfida.pepe.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Pepè",
+   "napoletano": "E addó aggia jì? Io tengo 'a casa. Si' tu ca staje sempe 'e passaggio, comm' 'o viento.",
+   "pronuncia": "E addó agg'a ì? Io teng a casa. Si tu ca stai sèmb e passaggio, comm o viénd.",
+   "italiano": "E dove devo andare? Io ho la casa. Sei tu che stai sempre di passaggio, come il vento."
+  },
+  "sfida.pepe.capuozzo.i": {
+   "chi": "Pepè",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, 'o furno tene 'na luce sola. Tu n'aje purtate seje, e staje ancora a 'o scuro.",
+   "pronuncia": "Capuò, o furn tén na luce sola. Tu n'aie purtate sei, e stai ancòr a o scur.",
+   "italiano": "Capuozzo, il forno ha una luce sola. Tu ne hai portate sei, e stai ancora al buio."
+  },
+  "sfida.pepe.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Pepè",
+   "napoletano": "So' p''o video, Pepè: sinò nun se capisce si si' tu o è 'na statuina d''o presepe.",
+   "pronuncia": "So po video, Pepè: sinò nun se capisce si si tu o è na statuina do presepe.",
+   "italiano": "Sono per il video, Pepè: sennò non si capisce se sei tu o una statuina del presepe."
+  },
+  "sfida.pepe.martucciello.i": {
+   "chi": "Pepè",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, aje misurato ll'acqua, 'a farina e 'o viento. 'E parole, maje.",
+   "pronuncia": "Martucciè, aie misuràt ll'acqua, a farina e o viénd. E parole, mai.",
+   "italiano": "Martucciello, hai misurato l'acqua, la farina e il vento. Le parole, mai."
+  },
+  "sfida.pepe.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Pepè",
+   "napoletano": "Misurate, Pepè: 'e mmeje so' mille, 'e ttoje so' diece. E nun se capisce niente 'o stesso.",
+   "pronuncia": "Misurate, Pepè: e mèi so mille, e tòie so diece. E nun se capisce niente o stess.",
+   "italiano": "Misurate, Pepè: le mie sono mille, le tue dieci. E non si capisce niente lo stesso."
+  },
+  "sfida.pepe.sustanco.i": {
+   "chi": "Pepè",
+   "a": "Sustanco",
+   "napoletano": "Sustà, 'a fronna cade, e nun fa 'nu tutorial.",
+   "pronuncia": "Sustà, a fronn cade, e nun fa nu tutorial.",
+   "italiano": "Sustanco, la foglia cade, e non fa un tutorial."
+  },
+  "sfida.pepe.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Pepè",
+   "napoletano": "E infatti cade, Pepè. Si s'iscriveva a 'o canale, steva ancora 'ncopp' 'o ramo.",
+   "pronuncia": "E infatti cade, Pepè. Si s'iscriveva a o canale, stév ancòr ngopp o ramo.",
+   "italiano": "E infatti cade, Pepè. Se s'iscriveva al canale, stava ancora sul ramo."
+  },
+  "sfida.pepe.forgillo.i": {
+   "chi": "Pepè",
+   "a": "Forgillo",
+   "napoletano": "Forgì, tu scrive 'o nomme 'e ll'Eccellenza 'ncopp' 'a pizza. E po' 'a taglie: è rispetto o è vendetta?",
+   "pronuncia": "Forgì, tu scrive o nomm e ll'Eccellenza ngopp a pizza. E po a tagl: è rispetto o è vendetta?",
+   "italiano": "Forgillo, scrivi il nome dell'Eccellenza sulla pizza. E poi la tagli: è rispetto o vendetta?"
+  },
+  "sfida.pepe.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Pepè",
+   "napoletano": "È protocollo, Pepè: a chi me sta antipatico, 'o taglio proprio 'ncopp' 'o cugnomme.",
+   "pronuncia": "È protocollo, Pepè: a chi me sta antipatico, o tagl proprio ngopp o cugnomme.",
+   "italiano": "È protocollo, Pepè: se uno mi sta antipatico, taglio proprio sul cognome."
+  },
+  "sfida.pepe.tigriello.i": {
+   "chi": "Pepè",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, io 'a pasta 'a tocco cu' ddoje dete. Tu, cu' 'a betoniera.",
+   "pronuncia": "Tigriè, io a pasta a tocc cu doie dete. Tu, cu a betoniera.",
+   "italiano": "Tigriello, io la pasta la tocco con due dita. Tu, con la betoniera."
+  },
+  "sfida.pepe.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Pepè",
+   "napoletano": "E cu' ddoje dete quanta ne faje, Pepè? Cu' 'a betoniera magna pure ll'ultimo d''a fila.",
+   "pronuncia": "E cu doie dete quand ne fai, Pepè? Cu a betoniera magna pure ll'ultimo da fila.",
+   "italiano": "E con due dita quante ne fai, Pepè? Con la betoniera mangia pure l'ultimo della fila."
+  },
+  "sfida.pepe.cosmico.i": {
+   "chi": "Pepè",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, 'o silenzio d''o spazio è 'a cosa toja ca me piace 'e cchiù.",
+   "pronuncia": "Cosmico, o silenzio do spazio è a cosa tòia ca me piàc e chiù.",
+   "italiano": "Cosmico, il silenzio dello spazio è la cosa tua che mi piace di più."
+  },
+  "sfida.pepe.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Pepè",
+   "napoletano": "'O facette apposta, Pepè: t'avevo sentuto arrivà.",
+   "pronuncia": "O facètt apposta, Pepè: t'avevo sentùt arrivà.",
+   "italiano": "L'ho fatto apposta, Pepè: t'avevo sentito arrivare."
+  },
+  "grido.pepe.leggero.0": {
+   "chi": "Pepè",
+   "napoletano": "Hm!",
+   "italiano": "Hm!"
+  },
+  "grido.pepe.leggero.1": {
+   "chi": "Pepè",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.pepe.leggero.2": {
+   "chi": "Pepè",
+   "napoletano": "Sciò!",
+   "italiano": "Sciò!"
+  },
+  "grido.pepe.forte.0": {
+   "chi": "Pepè",
+   "napoletano": "Respira!",
+   "italiano": "Respira!"
+  },
+  "grido.pepe.forte.1": {
+   "chi": "Pepè",
+   "napoletano": "Silenzio!",
+   "italiano": "Silenzio!"
+  },
+  "grido.pepe.forte.2": {
+   "chi": "Pepè",
+   "napoletano": "Accussì!",
+   "italiano": "Così!"
+  },
+  "grido.pepe.presa.0": {
+   "chi": "Pepè",
+   "napoletano": "Piano piano.",
+   "italiano": "Piano piano."
+  },
+  "grido.pepe.speciale.0": {
+   "chi": "Pepè",
+   "napoletano": "Pala rotante!",
+   "italiano": "Pala rotante!"
+  },
+  "grido.pepe.ahi.0": {
+   "chi": "Pepè",
+   "napoletano": "Hmf!",
+   "italiano": "Hmf!"
+  },
+  "grido.pepe.ahi.1": {
+   "chi": "Pepè",
+   "napoletano": "Ah!",
+   "italiano": "Ah!"
+  },
+  "grido.pepe.ahi.2": {
+   "chi": "Pepè",
+   "napoletano": "Uh!",
+   "italiano": "Uh!"
+  },
+  "grido.pepe.ko.0": {
+   "chi": "Pepè",
+   "napoletano": "Aaaah...",
+   "italiano": "Aaaah..."
+  },
+  "grido.pepe.ride.0": {
+   "chi": "Pepè",
+   "napoletano": "Eh eh.",
+   "italiano": "Eh eh."
+  },
+  "sustanco.intro.0": {
+   "chi": "Sustanco",
+   "napoletano": "Bentornati a 'o canale! Ogge 'mpastammo a chisto. Dose pe' quatto perzone.",
+   "pronuncia": "Bentornati a o canale! Ogg mpastammo a chisto. Dose pe quatt perzone.",
+   "italiano": "Bentornati sul canale! Oggi impastiamo questo qui. Dosi per quattro persone."
+  },
+  "sustanco.intro.1": {
+   "chi": "Sustanco",
+   "napoletano": "Primma d''e mmazzate, 'na piccola premessa 'e quaranta minute.",
+   "pronuncia": "Primm de mazzàt, na piccola premessa e quarànd minùt.",
+   "italiano": "Prima delle botte, una piccola premessa di quaranta minuti."
+  },
+  "sustanco.win.0": {
+   "chi": "Sustanco",
+   "napoletano": "E pure pe' ogge è tutto! Si t'è piaciuto, nun t'aizà.",
+   "pronuncia": "E pure pe ogg è tutt! Si t'è piaciùt, nun t'aizà.",
+   "italiano": "E anche per oggi è tutto! Se t'è piaciuto, non t'alzare."
+  },
+  "sustanco.win.1": {
+   "chi": "Sustanco",
+   "napoletano": "Te metto 'o fiocco e te manno a casa: già 'ncartato.",
+   "pronuncia": "Te mett o fiocco e te manno a casa: già ncartàt.",
+   "italiano": "Ti metto il fiocco e ti mando a casa già incartato."
+  },
+  "sustanco.lose.0": {
+   "chi": "Sustanco",
+   "napoletano": "Guagliù, chesta nun 'a rifacite a casa.",
+   "pronuncia": "Guagliù, chest nun a rifacite a casa.",
+   "italiano": "Ragazzi, questa non rifatela a casa."
+  },
+  "sustanco.hit.0": {
+   "chi": "Sustanco",
+   "napoletano": "Chesto nun steva dint' 'a ricetta!",
+   "pronuncia": "Chest nun stév dind a ricetta!",
+   "italiano": "Questo nella ricetta non c'era!"
+  },
+  "sustanco.hit.1": {
+   "chi": "Sustanco",
+   "napoletano": "Taglia! Taglia! ...Comme, stammo 'n diretta?",
+   "pronuncia": "Taglia! Taglia! ...Comm, stammo n diretta?",
+   "italiano": "Taglia! Taglia! ...Come, siamo in diretta?"
+  },
+  "sustanco.taunt.0": {
+   "chi": "Sustanco",
+   "napoletano": "Miette 'n pausa, guagliò, e piglia appunte: staje sbaglianno tutto.",
+   "pronuncia": "Miétt n pausa, guagliò, e piglia appunte: stai sbaglianno tutt.",
+   "italiano": "Metti in pausa e prendi appunti: stai sbagliando tutto."
+  },
+  "sustanco.soprannome": {
+   "chi": "Sustanco",
+   "napoletano": "'O Tutorial Infinito"
+  },
+  "sustanco.mossa": {
+   "chi": "Sustanco",
+   "napoletano": "PIZZA COI FIOCCHI"
+  },
+  "sfida.sustanco.porzione.i": {
+   "chi": "Sustanco",
+   "a": "Porzione",
+   "napoletano": "Porziò, t'aggio invitato dint' 'o video: aje salutato a tutte quante, ed è partuta 'a sigla finale.",
+   "pronuncia": "Porziò, t'agg invitàt dind o video: aie salutàt a tutt quand, ed è partuta a sigla finale.",
+   "italiano": "Porzione, t'ho invitato nel video: hai salutato tutti, ed è partita la sigla finale."
+  },
+  "sfida.sustanco.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Sustanco",
+   "napoletano": "Meno male, Sustà: è 'a parte ca 'a gente aspetta 'e cchiù.",
+   "pronuncia": "Meno male, Sustà: è a parte ca a gente aspetta e chiù.",
+   "italiano": "Meno male, Sustanco: è la parte che la gente aspetta di più."
+  },
+  "sfida.sustanco.tramontoscuro.i": {
+   "chi": "Sustanco",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscù, vulevo fà 'na puntata 'ncopp'a te: m'hanno ditto ca ce vò 'a Soprintendenza.",
+   "pronuncia": "Tramontoscù, vulév fà na puntata ngoppa te: m'hanno ditt ca ce vò a Soprintendenza.",
+   "italiano": "Tramontoscuro, volevo fare una puntata su di te: m'hanno detto che ci vuole la Soprintendenza."
+  },
+  "sfida.sustanco.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Sustanco",
+   "napoletano": "'E ccose antiche se restaurano, Sustà. 'E video tuoje se scordano mentre 'e guarde.",
+   "pronuncia": "E ccose antìch se restaurano, Sustà. E video tuói se scòrdan mentre e guarde.",
+   "italiano": "Le cose antiche si restaurano, Sustanco. I tuoi video si scordano mentre li guardi."
+  },
+  "sfida.sustanco.capuozzo.i": {
+   "chi": "Sustanco",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, facimmo 'nu video assieme: tu puorte 'e fforbice, accussì tagliammo 'a parte toja.",
+   "pronuncia": "Capuò, facìmm nu video assieme: tu puort e fforbice, accussì tagliammo a parte tòia.",
+   "italiano": "Capuozzo, facciamo un video insieme: tu porta le forbici, così tagliamo la tua parte."
+  },
+  "sfida.sustanco.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Sustanco",
+   "napoletano": "Si taglio io, Sustà, 'e quaranta minute ne restano tre. E 'a gente me ringrazia.",
+   "pronuncia": "Si tagl io, Sustà, e quarànd minùt ne rèstan tre. E a gente me ringrazia.",
+   "italiano": "Se taglio io, Sustanco, di quaranta minuti ne restano tre. E la gente mi ringrazia."
+  },
+  "sfida.sustanco.martucciello.i": {
+   "chi": "Sustanco",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, aggio spiegato 'a ricetta toja dint' 'o video: n'iscritto s'è fatto monaco.",
+   "pronuncia": "Martucciè, agg spiegàt a ricetta tòia dind o video: n'iscritto s'è fatt monaco.",
+   "italiano": "Martucciello, ho spiegato la tua ricetta in un video: un iscritto s'è fatto monaco."
+  },
+  "sfida.sustanco.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Sustanco",
+   "napoletano": "M'ha scritto, Sustà: dice ca llà, almeno, nun ce sta 'a sigla toja.",
+   "pronuncia": "M'ha scritto, Sustà: dice ca llà, almén, nun ce sta a sigla tòia.",
+   "italiano": "M'ha scritto, Sustanco: dice che lì, almeno, non c'è la tua sigla."
+  },
+  "sfida.sustanco.pepe.i": {
+   "chi": "Sustanco",
+   "a": "Pepè",
+   "napoletano": "Pepè, t'aggio fatto 'nu video: tu ca guarde 'na pizza e nun dice niente. Dura ddoje ore. È muto.",
+   "pronuncia": "Pepè, t'agg fatt nu video: tu ca guarde na pizza e nun dice niente. Dura doie ore. È muto.",
+   "italiano": "Pepè, t'ho fatto un video: guardi una pizza e non dici niente. Dura due ore. È muto."
+  },
+  "sfida.sustanco.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Sustanco",
+   "napoletano": "L'aggio visto. È 'o meglio tuojo, Sustà.",
+   "pronuncia": "L'agg vist. È o megl tuói, Sustà.",
+   "italiano": "L'ho visto. È il tuo migliore, Sustanco."
+  },
+  "sfida.sustanco.forgillo.i": {
+   "chi": "Sustanco",
+   "a": "Forgillo",
+   "napoletano": "Forgì, 'o fiocco mio m''o copiano tutte quante. 'A dedica toja 'a copie sulo tu: cu' 'a carta carbone.",
+   "pronuncia": "Forgì, o fiocco mio m''o copiano tutt quand. A dedica tòia a copie sul tu: cu a carta carbone.",
+   "italiano": "Forgillo, il mio fiocco me lo copiano tutti. La tua dedica la copi solo tu: con la carta carbone."
+  },
+  "sfida.sustanco.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Sustanco",
+   "napoletano": "'O fiocco senza dedica nun è 'nu regalo, Sustà: è sulo 'nu pacco.",
+   "pronuncia": "O fiocco senza dedica nun è nu regalo, Sustà: è sul nu pacco.",
+   "italiano": "Il fiocco senza dedica non è un regalo, Sustanco: è solo un pacco."
+  },
+  "sfida.sustanco.tigriello.i": {
+   "chi": "Sustanco",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, tutorial: 'Comme se digerisce 'a pizza toja'. Chi arriva a 'a fine piglia 'o patentino.",
+   "pronuncia": "Tigriè, tutorial: Comm se digerisc a pizza tòia. Chi arriva a a fine piglia o patentino.",
+   "italiano": "Tigriello, tutorial: 'Come si digerisce la tua pizza'. Chi arriva alla fine prende il patentino."
+  },
+  "sfida.sustanco.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Sustanco",
+   "napoletano": "Parte doje: 'Comme se digerisce 'o tutorial'. Llà 'o patentino nun abbasta: ce vò 'a gru.",
+   "pronuncia": "Parte doie: Comm se digerisc o tutorial. Llà o patentino nun abbasta: ce vò a gru.",
+   "italiano": "Parte due: 'Come si digerisce il tutorial'. Lì il patentino non basta: ci vuole la gru."
+  },
+  "sfida.sustanco.cosmico.i": {
+   "chi": "Sustanco",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, tutorial: 'Comme se crea l'universo'. Passo uno: 'e buche nere vanno transennate.",
+   "pronuncia": "Cosmico, tutorial: Comm se crea l'universo. Passo uno: e buche nere vanno transennate.",
+   "italiano": "Cosmico, tutorial: 'Come si crea l'universo'. Passo uno: i buchi neri vanno transennati."
+  },
+  "sfida.sustanco.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Sustanco",
+   "napoletano": "Passo duje: dint' 'e buche nere ce mettimmo 'e video tuoje. Manco 'a luce arriva a 'a fine.",
+   "pronuncia": "Passo duie: dind e buche nere ce mettìmm e video tuói. Mang a luce arriva a a fine.",
+   "italiano": "Passo due: nei buchi neri mettiamo i tuoi video. Nemmeno la luce arriva alla fine."
+  },
+  "grido.sustanco.leggero.0": {
+   "chi": "Sustanco",
+   "napoletano": "E uno!",
+   "italiano": "E uno!"
+  },
+  "grido.sustanco.leggero.1": {
+   "chi": "Sustanco",
+   "napoletano": "Uè!",
+   "italiano": "Uè!"
+  },
+  "grido.sustanco.leggero.2": {
+   "chi": "Sustanco",
+   "napoletano": "Olè!",
+   "italiano": "Olè!"
+  },
+  "grido.sustanco.forte.0": {
+   "chi": "Sustanco",
+   "napoletano": "Passo due!",
+   "italiano": "Passo due!"
+  },
+  "grido.sustanco.forte.1": {
+   "chi": "Sustanco",
+   "napoletano": "Guarda cà!",
+   "italiano": "Guarda qua!"
+  },
+  "grido.sustanco.forte.2": {
+   "chi": "Sustanco",
+   "napoletano": "Iamm bell!",
+   "italiano": "Andiamo bene!"
+  },
+  "grido.sustanco.presa.0": {
+   "chi": "Sustanco",
+   "napoletano": "Vién in cucina!",
+   "italiano": "Vieni in cucina!"
+  },
+  "grido.sustanco.speciale.0": {
+   "chi": "Sustanco",
+   "napoletano": "Pizza coi fiocchi!",
+   "italiano": "Pizza coi fiocchi!"
+  },
+  "grido.sustanco.ahi.0": {
+   "chi": "Sustanco",
+   "napoletano": "Ahia!",
+   "italiano": "Ahia!"
+  },
+  "grido.sustanco.ahi.1": {
+   "chi": "Sustanco",
+   "napoletano": "Uh!",
+   "italiano": "Uh!"
+  },
+  "grido.sustanco.ahi.2": {
+   "chi": "Sustanco",
+   "napoletano": "Taglia, taglia!",
+   "italiano": "Taglia, taglia!"
+  },
+  "grido.sustanco.ko.0": {
+   "chi": "Sustanco",
+   "napoletano": "Aaaah, stop!",
+   "italiano": "Aaaah! Stop!"
+  },
+  "grido.sustanco.ride.0": {
+   "chi": "Sustanco",
+   "napoletano": "Ah ah ah ah!",
+   "italiano": "Ah ah ah ah!"
+  },
+  "forgillo.intro.0": {
+   "chi": "Forgillo",
+   "napoletano": "Chesta pizza è dedicata a chi vence. 'O nomme, pe' mo, l'aggio lassato 'n bianco.",
+   "pronuncia": "Chest pizza è dedicata a chi venc. O nomm, pe mo, l'agg lassàt n biang.",
+   "italiano": "Questa pizza è dedicata a chi vince. Il nome, per ora, l'ho lasciato in bianco."
+  },
+  "forgillo.intro.1": {
+   "chi": "Forgillo",
+   "napoletano": "Eccellenza, buonasera! ...Ah, si' tu. Allora so' mmazzate.",
+   "pronuncia": "Eccellenza, buonasera! ...Ah, si tu. Allora so mazzàt.",
+   "italiano": "Eccellenza, buonasera! ...Ah, sei tu. Allora sono botte."
+  },
+  "forgillo.win.0": {
+   "chi": "Forgillo",
+   "napoletano": "'Nu saluto a 'o presidente. E a chillo 'e dimane, pe' nun sbaglià.",
+   "pronuncia": "Nu salùt a o presidente. E a chill e dimàn, pe nun sbaglià.",
+   "italiano": "Un saluto al presidente. E a quello di domani, per non sbagliare."
+  },
+  "forgillo.win.1": {
+   "chi": "Forgillo",
+   "napoletano": "Aggio vinciuto io? Aspè, ca m''a dedico.",
+   "pronuncia": "Agg vinciùt io? Aspè, ca m''a dedico.",
+   "italiano": "Ho vinto io? Aspetta, che me la dedico."
+  },
+  "forgillo.lose.0": {
+   "chi": "Forgillo",
+   "napoletano": "L'aggio sempe ditto ca si' 'o meglio tu. Vuò 'na dedica?",
+   "pronuncia": "L'agg sèmb ditt ca si o megl tu. Vuò na dedica?",
+   "italiano": "L'ho sempre detto che il migliore sei tu. Vuoi una dedica?"
+  },
+  "forgillo.hit.0": {
+   "chi": "Forgillo",
+   "napoletano": "Ahia! E mo comme 'o scrivo, 'ncopp' 'a pizza?",
+   "pronuncia": "Ahia! E mo comm o scrivo, ngopp a pizza?",
+   "italiano": "Ahia! E adesso come lo scrivo, sulla pizza?"
+  },
+  "forgillo.hit.1": {
+   "chi": "Forgillo",
+   "napoletano": "Chiano! Stasera tengo 'a foto c''o sottosegretario!",
+   "pronuncia": "Chian! Stasera teng a foto c''o sottosegretario!",
+   "italiano": "Piano! Stasera ho la foto col sottosegretario!"
+  },
+  "forgillo.taunt.0": {
+   "chi": "Forgillo",
+   "napoletano": "Comme te chiamme, guagliò? Sto scrivenno 'na pizza: 'Pronta guarigione'.",
+   "pronuncia": "Comm te chiamme, guagliò? Sto scrivenno na pizza: Pronta guarigione.",
+   "italiano": "Come ti chiami? Sto scrivendo una pizza: 'Pronta guarigione'."
+  },
+  "forgillo.soprannome": {
+   "chi": "Forgillo",
+   "napoletano": "'O Cerimoniere"
+  },
+  "forgillo.mossa": {
+   "chi": "Forgillo",
+   "napoletano": "PIZZA CON DEDICA"
+  },
+  "sfida.forgillo.porzione.i": {
+   "chi": "Forgillo",
+   "a": "Porzione",
+   "napoletano": "Porziò, t'aggio dedicato 'na pizza: 'A 'o cchiù simpatico d''o mercoledì'. 'O sabbato steva già pigliato.",
+   "pronuncia": "Porziò, t'agg dedicàt na pizza: A o chiù simpatico do mercoledì. O sàbbat stév già pigliàt.",
+   "italiano": "Porzione, t'ho dedicato una pizza: 'Al più simpatico del mercoledì'. Il sabato era già preso."
+  },
+  "sfida.forgillo.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Forgillo",
+   "napoletano": "'O mercoledì me va buono, Forgì: 'o sabbato, cu' tutte 'sti simpatiche, nun se trova parcheggio.",
+   "pronuncia": "O mercoledì me va buono, Forgì: o sàbbat, cu tutt sti simpatiche, nun se trova parcheggio.",
+   "italiano": "Il mercoledì mi va bene, Forgillo: il sabato, con tutti 'sti simpatici, non si trova parcheggio."
+  },
+  "sfida.forgillo.tramontoscuro.i": {
+   "chi": "Forgillo",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscù, 'a dedica toja l'aggio scritta 'n latino: accussì 'a liegge senza lente.",
+   "pronuncia": "Tramontoscù, a dedica tòia l'agg scritta n latino: accussì a liégg senza lente.",
+   "italiano": "Tramontoscuro, la tua dedica l'ho scritta in latino: così la leggi senza occhiali."
+  },
+  "sfida.forgillo.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Forgillo",
+   "napoletano": "L'aggio letta, guagliò. Ce stanno tre errure: e uno è ll'ananas.",
+   "pronuncia": "L'agg letta, guagliò. Ce stann tre errùr: e uno è ll'ananas.",
+   "italiano": "L'ho letta, giovanotto. Ci sono tre errori: e uno è l'ananas."
+  },
+  "sfida.forgillo.capuozzo.i": {
+   "chi": "Forgillo",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, tu tiene 'e follower, io ll'Eccellenze. 'E tuoje mettono 'o core, 'e mieje mettono 'a firma.",
+   "pronuncia": "Capuò, tu tién e follower, io ll'Eccellenze. E tuói mèttn o core, e mièi mèttn a firma.",
+   "italiano": "Capuozzo, tu hai i follower, io le Eccellenze. I tuoi mettono il cuore, i miei la firma."
+  },
+  "sfida.forgillo.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Forgillo",
+   "napoletano": "Statte accorto, Forgì: chille firmano pure 'e dimissiune.",
+   "pronuncia": "Statte accorto, Forgì: chill firmano pure e dimissiune.",
+   "italiano": "Stai attento, Forgillo: quelli firmano pure le dimissioni."
+  },
+  "sfida.forgillo.martucciello.i": {
+   "chi": "Forgillo",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, t'aggio scritto 'na dedica scientifica: 'A Martucciello, salvo errori e omissioni'.",
+   "pronuncia": "Martucciè, t'agg scritto na dedica scientifica: A Martucciello, salvo errori e omissioni.",
+   "italiano": "Martucciello, t'ho scritto una dedica scientifica: 'A Martucciello, salvo errori e omissioni'."
+  },
+  "sfida.forgillo.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Forgillo",
+   "napoletano": "L'errore l'aggio truvato, Forgì: sta dint' 'a firma.",
+   "pronuncia": "L'errore l'agg truvàt, Forgì: sta dind a firma.",
+   "italiano": "L'errore l'ho trovato, Forgillo: sta nella firma."
+  },
+  "sfida.forgillo.pepe.i": {
+   "chi": "Forgillo",
+   "a": "Pepè",
+   "napoletano": "Pepè, pe' venì addu te ce vonno ddoje ore 'e curve. Addu me ce sta 'a fila: ma è 'n pianura.",
+   "pronuncia": "Pepè, pe venì addu te ce vonn doie ore e curve. Addu me ce sta a fila: ma è n pianura.",
+   "italiano": "Pepè, per venire da te ci vogliono due ore di curve. Da me c'è la fila, ma è in pianura."
+  },
+  "sfida.forgillo.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Forgillo",
+   "napoletano": "Doppo 'e curve, addu me truovano 'a pizza. Doppo 'a fila, addu te, pigliano 'a residenza.",
+   "pronuncia": "Dopp e curve, addu me truovano a pizza. Dopp a fila, addu te, pigliano a residenza.",
+   "italiano": "Dopo le curve, da me trovano la pizza. Dopo la fila, da te, prendono la residenza."
+  },
+  "sfida.forgillo.sustanco.i": {
+   "chi": "Forgillo",
+   "a": "Sustanco",
+   "napoletano": "Sustà, tu dice 'ciao a tutti'. Io saluto uno a uno: nomme, cugnomme e carica.",
+   "pronuncia": "Sustà, tu dice ciao a tutti. Io salùt uno a uno: nomm, cugnomme e carica.",
+   "italiano": "Sustanco, tu dici 'ciao a tutti'. Io saluto uno a uno: nome, cognome e carica."
+  },
+  "sfida.forgillo.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Forgillo",
+   "napoletano": "E quanno cagna 'a carica, Forgì, rifaje 'a pizza o gratte sulo 'o nomme?",
+   "pronuncia": "E quann cagna a carica, Forgì, rifaie a pizza o gratte sul o nomm?",
+   "italiano": "E quando cambia la carica, Forgillo, rifai la pizza o gratti solo il nome?"
+  },
+  "sfida.forgillo.tigriello.i": {
+   "chi": "Forgillo",
+   "a": "Tigriello",
+   "napoletano": "Tigriè, t'aggio fatto 'na pizza cu' scritto 'Viva 'o cantiere'. Nun t''a magnà: è p''a foto.",
+   "pronuncia": "Tigriè, t'agg fatt na pizza cu scritto Viva o cantiere. Nun ta magnà: è pa foto.",
+   "italiano": "Tigriello, t'ho fatto una pizza con scritto 'Viva il cantiere'. Non mangiarla: è per la foto."
+  },
+  "sfida.forgillo.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "Forgillo",
+   "napoletano": "E io t'aggio fatto 'nu muro cu' scritto 'A Forgillo'. Nun t'appuggià: è frisco.",
+   "pronuncia": "E io t'agg fatt nu muro cu scritto A Forgillo. Nun t'appuggià: è frisk.",
+   "italiano": "E io t'ho fatto un muro con scritto 'A Forgillo'. Non t'appoggiare: è fresco."
+  },
+  "sfida.forgillo.cosmico.i": {
+   "chi": "Forgillo",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, t'aggio scritto 'na dedica: 'A 'o Principale'. Si ce stesse 'na stella cu' vista mare...",
+   "pronuncia": "Cosmico, t'agg scritto na dedica: A o Principale. Si ce stesse na stella cu vista mare...",
+   "italiano": "Cosmico, t'ho scritto una dedica: 'Al Principale'. Se ci fosse una stella con vista mare..."
+  },
+  "sfida.forgillo.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Forgillo",
+   "napoletano": "Ce sta, mortale. È 'nu poco calda: se chiamma Sole.",
+   "pronuncia": "Ce sta, mortale. È nu poc calda: se chiamma Sole.",
+   "italiano": "C'è, mortale. È un po' calda: si chiama Sole."
+  },
+  "grido.forgillo.leggero.0": {
+   "chi": "Forgillo",
+   "napoletano": "Prego!",
+   "italiano": "Prego!"
+  },
+  "grido.forgillo.leggero.1": {
+   "chi": "Forgillo",
+   "napoletano": "Uè!",
+   "italiano": "Uè!"
+  },
+  "grido.forgillo.leggero.2": {
+   "chi": "Forgillo",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.forgillo.forte.0": {
+   "chi": "Forgillo",
+   "napoletano": "Con permesso!",
+   "italiano": "Con permesso!"
+  },
+  "grido.forgillo.forte.1": {
+   "chi": "Forgillo",
+   "napoletano": "Omaggio!",
+   "italiano": "Omaggio!"
+  },
+  "grido.forgillo.forte.2": {
+   "chi": "Forgillo",
+   "napoletano": "Tiè, eccellenza!",
+   "italiano": "Tieni, eccellenza!"
+  },
+  "grido.forgillo.presa.0": {
+   "chi": "Forgillo",
+   "napoletano": "Permettete?",
+   "italiano": "Permettete?"
+  },
+  "grido.forgillo.speciale.0": {
+   "chi": "Forgillo",
+   "napoletano": "Pizza con dedica!",
+   "italiano": "Pizza con dedica!"
+  },
+  "grido.forgillo.ahi.0": {
+   "chi": "Forgillo",
+   "napoletano": "Ahia!",
+   "italiano": "Ahia!"
+  },
+  "grido.forgillo.ahi.1": {
+   "chi": "Forgillo",
+   "napoletano": "Oh!",
+   "italiano": "Oh!"
+  },
+  "grido.forgillo.ahi.2": {
+   "chi": "Forgillo",
+   "napoletano": "Ma comm!",
+   "italiano": "Ma come!"
+  },
+  "grido.forgillo.ko.0": {
+   "chi": "Forgillo",
+   "napoletano": "Eccellenzaaaa!",
+   "italiano": "Eccellenza!"
+  },
+  "grido.forgillo.ride.0": {
+   "chi": "Forgillo",
+   "napoletano": "Ah ah ah!",
+   "italiano": "Ah ah ah!"
+  },
+  "tigriello.intro.0": {
+   "chi": "Tigriello",
+   "napoletano": "'O casco nun 'o tiene? Peccato: 'o cartello 'o diceva.",
+   "pronuncia": "O casco nun o tién? Peccàt: o cartello o diceva.",
+   "italiano": "Il casco non ce l'hai? Peccato: il cartello lo diceva."
+  },
+  "tigriello.intro.1": {
+   "chi": "Tigriello",
+   "napoletano": "Cinche minute e aggio fernuto, guagliò. Comm' 'a metropolitana.",
+   "pronuncia": "Cinche minùt e agg fernùt, guagliò. Comm a metropolitana.",
+   "italiano": "Cinque minuti e ho finito. Come la metropolitana."
+  },
+  "tigriello.win.0": {
+   "chi": "Tigriello",
+   "napoletano": "Lavoro fernuto. 'E macerie levatelle tu.",
+   "pronuncia": "Lavoro fernùt. E macerie levatéll tu.",
+   "italiano": "Lavoro finito. Le macerie le togli tu."
+  },
+  "tigriello.win.1": {
+   "chi": "Tigriello",
+   "napoletano": "Fatto a regola d'arte. Si te rumpe n'ata vota, staje 'n garanzia.",
+   "pronuncia": "Fatt a regola d'arte. Si te rumpe n'ata vota, stai n garanzia.",
+   "italiano": "Fatto a regola d'arte. Se ti rompi di nuovo, sei in garanzia."
+  },
+  "tigriello.lose.0": {
+   "chi": "Tigriello",
+   "napoletano": "Ha ceduto 'o pilastro... E 'o pilastro ero io.",
+   "pronuncia": "Ha cedùt o pilastro... E o pilastro ero io.",
+   "italiano": "Ha ceduto il pilastro... E il pilastro ero io."
+  },
+  "tigriello.hit.0": {
+   "chi": "Tigriello",
+   "napoletano": "'O casco! Addó sta 'o casco?",
+   "pronuncia": "O casco! Addó sta o casco?",
+   "italiano": "Il casco! Dov'è il casco?"
+  },
+  "tigriello.hit.1": {
+   "chi": "Tigriello",
+   "napoletano": "Chesto nun steva dint' 'o preventivo!",
+   "pronuncia": "Chest nun stév dind o preventivo!",
+   "italiano": "Questo nel preventivo non c'era!"
+  },
+  "tigriello.taunt.0": {
+   "chi": "Tigriello",
+   "napoletano": "Te faccio 'nu preventivo: tre diente. 'O quarto t''o metto p'amicizia.",
+   "pronuncia": "Te faccio nu preventivo: tre diénd. O quarto to mett p'amicizia.",
+   "italiano": "Ti faccio un preventivo: tre denti. Il quarto te lo metto per amicizia."
+  },
+  "tigriello.soprannome": {
+   "chi": "Tigriello",
+   "napoletano": "'O Capomastro"
+  },
+  "tigriello.mossa": {
+   "chi": "Tigriello",
+   "napoletano": "MATTONE A VOLO"
+  },
+  "sfida.tigriello.porzione.i": {
+   "chi": "Tigriello",
+   "a": "Porzione",
+   "napoletano": "Porziò, 'o cornicione tuojo sporge miezo metro e nun tene manco 'na colonna!",
+   "pronuncia": "Porziò, o cornicione tuói spòrg miezo metro e nun tén mang na colonna!",
+   "italiano": "Porzione, il tuo cornicione sporge mezzo metro e non ha nemmeno una colonna!"
+  },
+  "sfida.tigriello.porzione.ok": {
+   "chi": "Porzione",
+   "a": "Tigriello",
+   "napoletano": "Sta llà apposta, Tigriè: quanno chiove, 'a sotto ce se mettono 'e cliente tuoje.",
+   "pronuncia": "Sta llà apposta, Tigriè: quann chiove, a sott ce se mèttn e cliénd tuói.",
+   "italiano": "È fatto apposta, Tigriello: quando piove, là sotto ci si mettono i tuoi clienti."
+  },
+  "sfida.tigriello.tramontoscuro.i": {
+   "chi": "Tigriello",
+   "a": "Tramontoscuro",
+   "napoletano": "Tramontoscù, 'o furno tuojo è d''o '38: nun ce vò 'o pizzaiuolo, ce vò 'o geometra.",
+   "pronuncia": "Tramontoscù, o furn tuói è do '38: nun ce vò o pizzaiuól, ce vò o geometra.",
+   "italiano": "Tramontoscuro, il tuo forno è del '38: non ci vuole il pizzaiolo, ci vuole il geometra."
+  },
+  "sfida.tigriello.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "Tigriello",
+   "napoletano": "'O geometra è venuto, guagliò. Ha visto 'a data, s'è luvato 'o cappiello e ha chiesto scusa.",
+   "pronuncia": "O geometra è venùt, guagliò. Ha vist a data, s'è luvàt o cappiello e ha chiesto scusa.",
+   "italiano": "Il geometra è venuto, giovanotto. Ha visto la data, s'è tolto il cappello e ha chiesto scusa."
+  },
+  "sfida.tigriello.capuozzo.i": {
+   "chi": "Tigriello",
+   "a": "Capuozzo",
+   "napoletano": "Capuò, posa 'e fforbice e piglia 'a cazzuola: vedimmo si 'o cemento te mette 'o like.",
+   "pronuncia": "Capuò, posa e fforbice e piglia a cazzuola: vedimmo si o cemento te mette o like.",
+   "italiano": "Capuozzo, posa le forbici e prendi la cazzuola: vediamo se il cemento ti mette il like."
+  },
+  "sfida.tigriello.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "Tigriello",
+   "napoletano": "'O cemento tuojo m'ha già scritto 'n privato, Tigriè: vò cagnà cantiere.",
+   "pronuncia": "O cemento tuói m'ha già scritto n privàt, Tigriè: vò cagnà cantiere.",
+   "italiano": "Il tuo cemento m'ha già scritto in privato, Tigriello: vuole cambiare cantiere."
+  },
+  "sfida.tigriello.martucciello.i": {
+   "chi": "Tigriello",
+   "a": "Martucciello",
+   "napoletano": "Martucciè, pe' tre cotture aje fatto tre prugette e tre riunione. 'O cliente, intanto, s'è fatto 'nu panino.",
+   "pronuncia": "Martucciè, pe tre cotture aie fatt tre prugette e tre riunione. O cliénd, indànd, s'è fatt nu panino.",
+   "italiano": "Martucciello, per tre cotture hai fatto tre riunioni. Il cliente, intanto, s'è fatto un panino."
+  },
+  "sfida.tigriello.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "Tigriello",
+   "napoletano": "E tu, pe' 'na pizza, sulo 'nu cartiello, Tigriè: 'Ci scusiamo per il disagio'.",
+   "pronuncia": "E tu, pe na pizza, sul nu cartiello, Tigriè: Ci scusiamo per il disagio.",
+   "italiano": "E tu, per una pizza, solo un cartello, Tigriello: 'Ci scusiamo per il disagio'."
+  },
+  "sfida.tigriello.pepe.i": {
+   "chi": "Tigriello",
+   "a": "Pepè",
+   "napoletano": "Pepè, tu ll'impasto l'accarizze pe' n'ora. Ma doppo, almeno, t''o spuse?",
+   "pronuncia": "Pepè, tu ll'impasto l'accarizze pe n'ora. Ma dopp, almén, to spuse?",
+   "italiano": "Pepè, tu accarezzi l'impasto per un'ora. Ma dopo, almeno, lo sposi?"
+  },
+  "sfida.tigriello.pepe.ok": {
+   "chi": "Pepè",
+   "a": "Tigriello",
+   "napoletano": "Già fatto, Tigriè. E tu, a 'a betoniera, quanno ce 'o dice? Te gira attuorno 'a anne.",
+   "pronuncia": "Già fatt, Tigriè. E tu, a a betoniera, quann ce o dice? Te gira attuórn a anne.",
+   "italiano": "Già fatto, Tigriello. E tu, alla betoniera, quando glielo dici? Ti gira intorno da anni."
+  },
+  "sfida.tigriello.sustanco.i": {
+   "chi": "Tigriello",
+   "a": "Sustanco",
+   "napoletano": "Sustà, quaranta minute 'e video: io, dint'a quaranta minute, aizo 'nu muro.",
+   "pronuncia": "Sustà, quarànd minùt e video: io, dinda quarànd minùt, àiz nu muro.",
+   "italiano": "Sustanco, quaranta minuti di video: io, in quaranta minuti, alzo un muro."
+  },
+  "sfida.tigriello.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "Tigriello",
+   "napoletano": "Te manca 'o minuto quarantuno, Tigriè: è chillo addó spiego comme se fa stà dritto.",
+   "pronuncia": "Te manca o minùt quarantuno, Tigriè: è chill addó spiego comm se fa stà dritto.",
+   "italiano": "Ti manca il minuto quarantuno, Tigriello: è quello dove spiego come si fa stare dritto."
+  },
+  "sfida.tigriello.forgillo.i": {
+   "chi": "Tigriello",
+   "a": "Forgillo",
+   "napoletano": "Forgì, tu allisce a tutte quante. Tiè, 'a cazzuola: 'o stucco 'o faje meglio 'e me.",
+   "pronuncia": "Forgì, tu allisce a tutt quand. Tiè, a cazzuola: o stucco o fai megl e me.",
+   "italiano": "Forgillo, tu lisci tutti quanti. Tieni la cazzuola: lo stucco lo dai meglio di me."
+  },
+  "sfida.tigriello.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "Tigriello",
+   "napoletano": "Pe' alliscià a te, Tigriè, ce vò 'a carta vetrata. E pure chella, a metà, chiede 'o cambio.",
+   "pronuncia": "Pe alliscià a te, Tigriè, ce vò a carta vetrata. E pure chell, a metà, chiér o cambio.",
+   "italiano": "Per lisciare te, Tigriello, ci vuole la carta vetrata. E pure quella, a metà, chiede il cambio."
+  },
+  "sfida.tigriello.cosmico.i": {
+   "chi": "Tigriello",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Cosmico, 'sti stelle stanno storte. Chi t'ha fatto 'o lavoro, 'nu cugino?",
+   "pronuncia": "Cosmico, sti stell stann stort. Chi t'ha fatt o lavoro, nu cuggìn?",
+   "italiano": "Cosmico, queste stelle stanno storte. Chi t'ha fatto il lavoro, un cugino?"
+  },
+  "sfida.tigriello.cosmico.ok": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Tigriello",
+   "napoletano": "Si nun te piaceno, muratò, ne faccio cadé una. Miettete 'o casco.",
+   "pronuncia": "Si nun te piaceno, muratò, ne faccio cadé una. Miettete o casco.",
+   "italiano": "Se non ti piacciono, muratore, ne faccio cadere una. Mettiti il casco."
+  },
+  "grido.tigriello.leggero.0": {
+   "chi": "Tigriello",
+   "napoletano": "Eh!",
+   "italiano": "Eh!"
+  },
+  "grido.tigriello.leggero.1": {
+   "chi": "Tigriello",
+   "napoletano": "Oh issa!",
+   "italiano": "Oh issa!"
+  },
+  "grido.tigriello.leggero.2": {
+   "chi": "Tigriello",
+   "napoletano": "Tò!",
+   "italiano": "Tò!"
+  },
+  "grido.tigriello.forte.0": {
+   "chi": "Tigriello",
+   "napoletano": "Mo te fràvec!",
+   "italiano": "Ora ti muro!"
+  },
+  "grido.tigriello.forte.1": {
+   "chi": "Tigriello",
+   "napoletano": "Levàteve a nanz!",
+   "italiano": "Levatevi davanti!"
+  },
+  "grido.tigriello.forte.2": {
+   "chi": "Tigriello",
+   "napoletano": "Iamm, fatica!",
+   "italiano": "Avanti, lavora!"
+  },
+  "grido.tigriello.presa.0": {
+   "chi": "Tigriello",
+   "napoletano": "Vién cà, tu!",
+   "italiano": "Vieni qua, tu!"
+  },
+  "grido.tigriello.speciale.0": {
+   "chi": "Tigriello",
+   "napoletano": "Mattone a volo!",
+   "italiano": "Mattone a volo!"
+  },
+  "grido.tigriello.ahi.0": {
+   "chi": "Tigriello",
+   "napoletano": "Ahi!",
+   "italiano": "Ahi!"
+  },
+  "grido.tigriello.ahi.1": {
+   "chi": "Tigriello",
+   "napoletano": "Uff!",
+   "italiano": "Uff!"
+  },
+  "grido.tigriello.ahi.2": {
+   "chi": "Tigriello",
+   "napoletano": "Mannàgg!",
+   "italiano": "Mannaggia!"
+  },
+  "grido.tigriello.ko.0": {
+   "chi": "Tigriello",
+   "napoletano": "Aaaaargh!",
+   "italiano": "Aaaaargh!"
+  },
+  "grido.tigriello.ride.0": {
+   "chi": "Tigriello",
+   "napoletano": "Ah ah ah!",
+   "italiano": "Ah ah ah!"
+  },
+  "cosmico.intro.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Aggio appicciato 'o Sole cu' 'nu cerino. Penza a te quanto ce metto.",
+   "pronuncia": "Agg appicciàt o Sole cu nu cerino. Penza a te quanto ce mett.",
+   "italiano": "Ho acceso il Sole con un cerino. Pensa quanto ci metto con te."
+  },
+  "cosmico.intro.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Scusa 'o ritardo: stevo facenno 'e bolle 'ncopp' 'a Luna.",
+   "pronuncia": "Scusa o ritardo: stevo facenno e bolle ngopp a Luna.",
+   "italiano": "Scusa il ritardo: stavo facendo le bolle sulla Luna."
+  },
+  "cosmico.win.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E 'o settimo juorno, facette 'e mmazzate.",
+   "pronuncia": "E o settimo iuórn, facètt e mazzàt.",
+   "italiano": "E il settimo giorno, fece a botte."
+  },
+  "cosmico.win.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Bella invenzione, ll'ommo. Dimane 'o rifaccio meglio.",
+   "pronuncia": "Bell invenzione, ll'omm. Dimàn o rifaccio megl.",
+   "italiano": "Bella invenzione, l'uomo. Domani lo rifaccio meglio."
+  },
+  "cosmico.lose.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Va buo'. Quanno ve ne jate, stutate 'o Sole.",
+   "pronuncia": "Va buo. Quann ve ne iate, stutate o Sole.",
+   "italiano": "Va bene. Quando uscite, spegnete il Sole."
+  },
+  "cosmico.hit.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "M'è caduta 'na galassia.",
+   "pronuncia": "M'è caduta na galassia.",
+   "italiano": "M'è caduta una galassia."
+  },
+  "cosmico.hit.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Mmh. Pizzica.",
+   "pronuncia": "Mmh. Pizzica.",
+   "italiano": "Mmh. Pizzica."
+  },
+  "cosmico.taunt.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Quanno aggio fatto a te, mortale, steva sunanno 'o telefono.",
+   "pronuncia": "Quann agg fatt a te, mortale, stév sunanno o telefono.",
+   "italiano": "Quando ho fatto te, mortale, squillava il telefono."
+  },
+  "cosmico.soprannome": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "'O Principale d''o Criato"
+  },
+  "cosmico.mossa": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "PIOGGIA PLANETARIA"
+  },
+  "sfida.cosmico.porzione.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Porzione",
+   "napoletano": "Mortale, 'a ccà 'ncoppa 'o cornicione tuojo pare 'na mollica.",
+   "pronuncia": "Mortale, a cà ncoppa o cornicione tuói pare na mollìc.",
+   "italiano": "Mortale, da quassù il tuo cornicione sembra una mollica."
+  },
+  "sfida.cosmico.porzione.ok": {
+   "chi": "Porzione",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E tu, 'a ccà sotto, pare n'antenna. E manco piglie buono.",
+   "pronuncia": "E tu, a cà sott, pare n'antenna. E mang piglie buono.",
+   "italiano": "E tu, da quaggiù, sembri un'antenna. E nemmeno prendi bene."
+  },
+  "sfida.cosmico.tramontoscuro.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Tramontoscuro",
+   "napoletano": "Viecchio, io aggio appicciato 'o primmo fuoco.",
+   "pronuncia": "Viécchi, io agg appicciàt o primm fuóc.",
+   "italiano": "Vecchio, io ho acceso il primo fuoco."
+  },
+  "sfida.cosmico.tramontoscuro.ok": {
+   "chi": "Tramontoscuro",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E nun l'aje maje stutato, sprecone: 'a legna chi 'a paga?",
+   "pronuncia": "E nun l'aie mai stutàt, sprecone: a legna chi a paga?",
+   "italiano": "E non l'hai mai spento, sprecone: la legna chi la paga?"
+  },
+  "sfida.cosmico.capuozzo.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Capuozzo",
+   "napoletano": "Guaglione, 'a diretta mia dura 'a quinnece miliarde d'anne.",
+   "pronuncia": "Guaglione, a diretta mia dura a quìnnic miliarde d'anne.",
+   "italiano": "Ragazzino, la mia diretta dura da quindici miliardi di anni."
+  },
+  "sfida.cosmico.capuozzo.ok": {
+   "chi": "Capuozzo",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E doppo quinnece miliarde d'anne staje ancora dicenno: 'Aspettammo ca trase ll'ata gente'?",
+   "pronuncia": "E dopp quìnnic miliarde d'anne stai ancòr dicenno: Aspettammo ca tras ll'ata gente?",
+   "italiano": "E dopo quindici miliardi di anni stai ancora dicendo: 'Aspettiamo che entra altra gente'?"
+  },
+  "sfida.cosmico.martucciello.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Martucciello",
+   "napoletano": "Scienziato, 'e formule toje ll'aggio scritte io. 'E notte, e stanco.",
+   "pronuncia": "Scienziàt, e formule tòie ll'agg scritte io. E nott, e stanco.",
+   "italiano": "Scienziato, le tue formule le ho scritte io. Di notte, e stanco."
+  },
+  "sfida.cosmico.martucciello.ok": {
+   "chi": "Martucciello",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Se vede, Cosmico: 'a gravità t'è venuta pesante.",
+   "pronuncia": "Se vede, Cosmico: a gravità t'è venuta pesànd.",
+   "italiano": "Si vede, Cosmico: la gravità t'è venuta pesante."
+  },
+  "sfida.cosmico.pepe.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Pepè",
+   "napoletano": "Pepè, 'o viento ca siente songo io ca respiro.",
+   "pronuncia": "Pepè, o viénd ca siénd song io ca respiro.",
+   "italiano": "Pepè, il vento che senti sono io che respiro."
+  },
+  "sfida.cosmico.pepe.ok": {
+   "chi": "Pepè",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E chiude 'a vocca, Cosmico: ce sta currente.",
+   "pronuncia": "E chiùd a vocc, Cosmico: ce sta currénd.",
+   "italiano": "E chiudi la bocca, Cosmico: c'è corrente."
+  },
+  "sfida.cosmico.sustanco.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Sustanco",
+   "napoletano": "Mortale, io aggio fatto 'o munno 'n seje juorne. Senza tutorial.",
+   "pronuncia": "Mortale, io agg fatt o munn n sei iuórn. Senza tutorial.",
+   "italiano": "Mortale, io ho fatto il mondo in sei giorni. Senza tutorial."
+  },
+  "sfida.cosmico.sustanco.ok": {
+   "chi": "Sustanco",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E dint' 'e commente, Cosmico, ancora t'addimannano 'e zanzare a che servono.",
+   "pronuncia": "E dind e commente, Cosmico, ancòr t'addimannano e zanzare a che sérvn.",
+   "italiano": "E nei commenti, Cosmico, ancora ti chiedono a che servono le zanzare."
+  },
+  "sfida.cosmico.forgillo.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Forgillo",
+   "napoletano": "Aggio visto cadé rre e imperature. Nisciuno teneva bisogno d''a dedica toja.",
+   "pronuncia": "Agg vist cadé re e imperatùr. Nisciùn tenév bisogno da dedica tòia.",
+   "italiano": "Ho visto cadere re e imperatori. Nessuno aveva bisogno della tua dedica."
+  },
+  "sfida.cosmico.forgillo.ok": {
+   "chi": "Forgillo",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "E vide tu si nun è pe' chello ca so' cadute.",
+   "pronuncia": "E vir tu si nun è pe chell ca so cadute.",
+   "italiano": "E vedi un po' se non sono caduti per quello."
+  },
+  "sfida.cosmico.tigriello.i": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "a": "Tigriello",
+   "napoletano": "Muratò, io l'universo l'aggio fravecato senza 'nu mattone.",
+   "pronuncia": "Muratò, io l'universo l'agg fravecàt senza nu mattone.",
+   "italiano": "Muratore, io ho costruito l'universo senza un mattone."
+  },
+  "sfida.cosmico.tigriello.ok": {
+   "chi": "Tigriello",
+   "a": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Se sente, Cosmico: trase friddo 'a tutte parte.",
+   "pronuncia": "Se sente, Cosmico: tras fridd a tutt parte.",
+   "italiano": "Si sente, Cosmico: entra freddo da tutte le parti."
+  },
+  "grido.cosmico.leggero.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Ah!",
+   "italiano": "Ah!"
+  },
+  "grido.cosmico.leggero.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Pòlvere!",
+   "italiano": "Polvere!"
+  },
+  "grido.cosmico.leggero.2": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Oh!",
+   "italiano": "Oh!"
+  },
+  "grido.cosmico.forte.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Mortàl!",
+   "italiano": "Mortale!"
+  },
+  "grido.cosmico.forte.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Supplicàte!",
+   "italiano": "Supplicate!"
+  },
+  "grido.cosmico.forte.2": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Brìciol!",
+   "italiano": "Briciola!"
+  },
+  "grido.cosmico.presa.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Vién int o buco nir!",
+   "italiano": "Vieni nel buco nero!"
+  },
+  "grido.cosmico.speciale.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Pioggia planetaria!",
+   "italiano": "Pioggia planetaria!"
+  },
+  "grido.cosmico.ahi.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Hmm!",
+   "italiano": "Hmm!"
+  },
+  "grido.cosmico.ahi.1": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Ah!",
+   "italiano": "Ah!"
+  },
+  "grido.cosmico.ahi.2": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Impossìbile!",
+   "italiano": "Impossibile!"
+  },
+  "grido.cosmico.ko.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Nooo, o còsmo!",
+   "italiano": "Nooo! Il cosmo!"
+  },
+  "grido.cosmico.ride.0": {
+   "chi": "'O Pizzaiuolo Cosmico",
+   "napoletano": "Ah ah ah ah!",
+   "italiano": "Ah ah ah ah!"
+  },
+  "sbagliata.0": {
+   "chi": "Tutti",
+   "napoletano": "E tu... e tu tiene 'e scarpe brutte!",
+   "pronuncia": "E tu... e tu tién e scarp brutte!",
+   "italiano": "E tu... e tu hai le scarpe brutte!"
+  },
+  "sbagliata.1": {
+   "chi": "Tutti",
+   "napoletano": "E tu cumbatte comm'a 'na bufala!",
+   "pronuncia": "E tu cumbatte comma na bufala!",
+   "italiano": "E tu combatti come una bufala!"
+  },
+  "sbagliata.2": {
+   "chi": "Tutti",
+   "napoletano": "Specchio riflesso! ...Vale ancora?",
+   "pronuncia": "Specchio riflesso! ...Vale ancòr?",
+   "italiano": "Specchio riflesso! ...Vale ancora?"
+  },
+  "sbagliata.3": {
+   "chi": "Tutti",
+   "napoletano": "Nun aggio capito, ma me so' pigliato collera.",
+   "pronuncia": "Nun agg capìt, ma me so pigliàt collera.",
+   "italiano": "Non ho capito, ma mi sono offeso."
+  },
+  "sbagliata.4": {
+   "chi": "Tutti",
+   "napoletano": "Aspè, ne tenevo una bellissima. M''a so' scurdata.",
+   "pronuncia": "Aspè, ne tenév una bellissima. M''a so scurdata.",
+   "italiano": "Aspetta, ne avevo una bellissima. Me la sono scordata."
+  },
+  "sbagliata.5": {
+   "chi": "Tutti",
+   "napoletano": "Mo chiammo a cuginemo: chillo sì ca sape risponnere.",
+   "pronuncia": "Mo chiammo a cuginemo: chill sì ca sape risponnere.",
+   "italiano": "Adesso chiamo mio cugino: lui sì che sa rispondere."
+  },
+  "sbagliata.6": {
+   "chi": "Tutti",
+   "napoletano": "Ah sì? E allora... allora 'o ccafè 'o pago io!",
+   "pronuncia": "Ah sì? E allora... allora o ccafè o pago io!",
+   "italiano": "Ah sì? E allora... allora il caffè lo pago io!"
+  },
+  "sbagliata.7": {
+   "chi": "Tutti",
+   "napoletano": "Pozzo chiammà n'aiuto 'a casa?",
+   "pronuncia": "Pozzo chiammà n'aiùt a casa?",
+   "italiano": "Posso chiamare un aiuto da casa?"
+  },
+  "sbagliata.8": {
+   "chi": "Tutti",
+   "napoletano": "Pure mammà 'o dice. E me vò bene.",
+   "pronuncia": "Pure mammà o dice. E me vò bene.",
+   "italiano": "Pure mia madre lo dice. E mi vuole bene."
+  },
+  "sbagliata.9": {
+   "chi": "Tutti",
+   "napoletano": "Può ripetere? Tenevo 'a mozzarella dint' 'e rrecchie.",
+   "pronuncia": "Può ripetere? Tenév a mozzarella dind e rrecchie.",
+   "italiano": "Può ripetere? Avevo la mozzarella nelle orecchie."
+  },
+  "sbagliata.10": {
+   "chi": "Tutti",
+   "napoletano": "T'avesse risposto malamente, ma tengo 'a pizza dint' 'o furno.",
+   "pronuncia": "T'avesse risposto malamente, ma teng a pizza dind o furn.",
+   "italiano": "T'avrei risposto male, ma ho la pizza nel forno."
+  },
+  "sbagliata.11": {
+   "chi": "Tutti",
+   "napoletano": "Chesta me ll'ha già ditta 'o pappavallo d''o bar. Meglio.",
+   "pronuncia": "Chest me ll'ha già ditta o pappavallo do bar. Megl.",
+   "italiano": "Questa me l'ha già detta il pappagallo del bar. Meglio."
+  },
+  "generica.0.i": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "'A pizza toja è accussì brutta ca 'o forno s'è fatto 'a croce!",
+   "pronuncia": "A pizza tòia è accussì brutta ca o forno s'è fatt a croce!",
+   "italiano": "La tua pizza è così brutta che il forno s'è fatto il segno della croce!"
+  },
+  "generica.0.ok": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "E tu si' accussì lento ca 'a mozzarella toja fa 'a comunione!",
+   "pronuncia": "E tu si accussì lento ca a mozzarella tòia fa a comunione!",
+   "italiano": "E tu sei così lento che la tua mozzarella fa la comunione!"
+  },
+  "generica.0.n1": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Nun è vero! ...Quasi.",
+   "pronuncia": "Nun è vero! ...Quasi.",
+   "italiano": "Non è vero! ...Quasi."
+  },
+  "generica.0.n2": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Mo chiamo mia zia.",
+   "pronuncia": "Mo chiamo mia zia.",
+   "italiano": "Adesso chiamo mia zia."
+  },
+  "generica.1.i": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "T'hanno visto 'a faccia e 'o cornicione s'è ritirato.",
+   "pronuncia": "T'hanno vist a faccia e o cornicione s'è ritiràt.",
+   "italiano": "T'hanno visto in faccia e il cornicione s'è ritirato."
+  },
+  "generica.1.ok": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "'O cornicione mio s'è ritirato... 'int'â faccia toja!",
+   "pronuncia": "O cornicione mio s'è ritiràt... indà faccia tòia!",
+   "italiano": "Il mio cornicione s'è ritirato... per non toccarti!"
+  },
+  "generica.1.n1": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Ehhh... bella mossa.",
+   "pronuncia": "Ehhh... bell mossa.",
+   "italiano": "Ehhh... bella mossa."
+  },
+  "generica.1.n2": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Io tenevo 'a febbre, però.",
+   "pronuncia": "Io tenév a febbre, però.",
+   "italiano": "Io avevo la febbre, però."
+  },
+  "generica.2.i": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Cu' tutta 'sta fatica, meglio ca tornavi a fà 'e pizze fritte.",
+   "pronuncia": "Cu tutta sta fatica, megl ca tornavi a fà e pizze fritte.",
+   "italiano": "Con tutta 'sta fatica, era meglio se tornavi a fare le pizze fritte."
+  },
+  "generica.2.ok": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "'A pizza fritta è arte: tu si' 'na cotoletta caduta 'nterra.",
+   "pronuncia": "A pizza fritta è arte: tu si na cotoletta caduta nterra.",
+   "italiano": "La pizza fritta è arte: tu sei una cotoletta caduta per terra."
+  },
+  "generica.2.n1": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "E tu si' antipatico!",
+   "pronuncia": "E tu si antipatico!",
+   "italiano": "E tu sei antipatico!"
+  },
+  "generica.2.n2": {
+   "chi": "Personaggi creati dal giocatore",
+   "napoletano": "Scusa, devo annà'.",
+   "pronuncia": "Scusa, devo annà.",
+   "italiano": "Scusa, devo andare."
+  },
+  "annuncio.rispostano": {
+   "chi": "Il gioco",
+   "napoletano": "Figura ’e niente!",
+   "italiano": "Figuraccia!"
+  },
+  "annuncio.perfettosotto": {
+   "chi": "Il gioco",
+   "napoletano": "Manco ’nu schizzo ’e sugo",
+   "italiano": "Nemmeno uno schizzo di sugo"
+  }
+ }
+}

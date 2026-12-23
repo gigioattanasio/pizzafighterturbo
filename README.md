@@ -47,4 +47,4 @@ Per parare tieni la direzione opposta all'avversario. Esc mette in pausa, 0 togl
 - `node strumenti/suoni.mjs impacchetta`: rifà i file dei suoni (le istruzioni sono in testa al file).
 - `vecchio/`: la versione precedente, ancora giocabile.
 
-I personaggi sono parodie. Musiche create con Suno, effetti e voci con ElevenLabs. Three.js è distribuito con licenza MIT (`vendor/three/LICENSE`).
+I personaggi sono parodie. Musiche create con Suno, effetti con ElevenLabs, voci con VoxCPM2: voci inventate, nessuna persona vera è stata clonata. Three.js è distribuito con licenza MIT (`vendor/three/LICENSE`).
