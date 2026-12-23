@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Fighter Turbo</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div id="schermo">
+  <canvas id="tela"></canvas>
+  <div id="hud" hidden>
+    <div class="lato sin"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
+    <div id="tempo">60</div>
+    <div class="lato des"><canvas class="ritratto" width="160" height="160"></canvas><div class="dati"><div class="barra"><i class="scia"></i><i class="vita"></i></div><div class="riga"><b class="nome"></b><span class="round"></span></div></div></div>
+    <div class="combo sin"></div><div class="combo des"></div>
+    <div class="mossa sin"></div><div class="mossa des"></div>
+  </div>
+  <div id="battuta" hidden></div>
+  <div id="sfida" hidden></div>
+  <div id="annuncio"></div>
+  <div id="menu" hidden></div>
+  <div id="nota"></div>
+  <div id="carica"><b>PIZZA FIGHTER <em>TURBO</em></b><span>Si scalda il forno…</span></div>
+</div>
+<script src="vendor/three/three.classico.js"></script>
+<script src="js/roster.js"></script>
+<script src="suoni/effetti.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/tasti.js"></script>
+<script src="js/motore/dati.js"></script>
+<script src="js/motore/comandi.js"></script>
+<script src="js/motore/lottatore.js"></script>
+<script src="js/motore/incontro.js"></script>
+<script src="js/motore/cpu.js"></script>
+<script src="js/motore/sfida.js"></script>
+<script src="js/grafica/pose.js"></script>
+<script src="js/grafica/animazioni.js"></script>
+<script src="js/grafica/stoffa.js"></script>
+<script src="js/grafica/modello.js"></script>
+<script src="js/grafica/armi.js"></script>
+<script src="js/grafica/pizzaioli.js"></script>
+<script src="js/grafica/animatore.js"></script>
+<script src="js/grafica/effetti.js"></script>
+<script src="js/grafica/arena.js"></script>
+<script src="js/grafica/scena.js"></script>
+<script src="modelli/passante1.js"></script>
+<script src="modelli/passante2.js"></script>
+<script src="modelli/passante3.js"></script>
+<script src="modelli/passante4.js"></script>
+<script src="js/gioco.js"></script>
+</body>
+</html>

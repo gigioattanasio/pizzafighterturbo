@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Dev harness: exercises the real WebAudio engine with autoplay allowed. -->
+<html><head><meta charset="utf-8"><title>audio-harness</title></head>
+<body>
+<pre id="errlog">NO_ERRORS</pre>
+<pre id="status">boot</pre>
+<script>
+  const errs = [];
+  window.onerror = (msg, src, line, col) => {
+    errs.push(msg + ' @ ' + (src || '').split('/').pop() + ':' + line + ':' + col);
+    document.getElementById('errlog').textContent = errs.join('\n');
+  };
+  window.addEventListener('unhandledrejection', e => {
+    errs.push('PROMISE: ' + (e.reason && e.reason.message || e.reason));
+    document.getElementById('errlog').textContent = errs.join('\n');
+  });
+</script>
+<script src="../js/musicdata.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  const songs = ['title','pizzeria','lungomare','reggia','metro','cratere','mercato','tir','orbitale','boss','victory','funeral','select','sfotto'];
+  const sfxs = ['whoosh1','whoosh2','whoosh3','hit1','hit2','hit3','block','parry','bell','slap','sizzle','crowd','dash','jump','land','dizzy','grab','taunt','super','ko','perfect','select','confirm','cancel','count','meter'];
+  const stings = ['round','fight','ko','perfect','timeup'];
+  let step = 0;
+  try { PF.audio.init(); } catch (e) { errs.push('init: ' + e.message); }
+  setInterval(() => {
+    try {
+      if (step < songs.length) PF.audio.playSong(songs[step]);
+      else if (step === songs.length) { PF.audio.setIntensity(true); PF.audio.playSong('pizzeria'); }
+      else if (step === songs.length + 1) { PF.audio.koBend(); }
+      else if (step < songs.length + 2 + sfxs.length) PF.audio.sfx(sfxs[step - songs.length - 2]);
+      else if (step < songs.length + 2 + sfxs.length + stings.length) PF.audio.sting(stings[step - songs.length - 2 - sfxs.length]);
+      else { PF.audio.stopSong(); }
+      document.getElementById('status').textContent = 'step ' + step + ' errors: ' + errs.length;
+    } catch (e) {
+      errs.push('step ' + step + ': ' + e.message + ' | ' + (e.stack || '').split('\n')[1]);
+      document.getElementById('errlog').textContent = errs.join('\n');
+    }
+    step++;
+  }, 200);
+</script>
+</body>
+</html>

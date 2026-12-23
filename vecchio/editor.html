@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor Personaggi — Pizza Fighter: Turbo Edition</title>
+<style>
+  /* ---- dark arcade theme ---- */
+  :root {
+    --bg: #16110d;
+    --bg2: #201812;
+    --panel: #241a13;
+    --panel2: #2c211a;
+    --line: #4a3524;
+    --acc: #e0452a;      /* tomato red */
+    --acc2: #f0b429;     /* crust gold */
+    --ok: #6fbf4a;
+    --bad: #ff5a4a;
+    --txt: #f0e6d6;
+    --dim: #a89478;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    font-family: "Courier New", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 14px;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+  }
+  header.top {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #2c1a10, #1c120c);
+    border-bottom: 3px solid var(--acc);
+    box-shadow: 0 4px 0 #000;
+  }
+  header.top h1 {
+    margin: 0; font-size: 20px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--acc2); text-shadow: 2px 2px 0 #000, 0 0 12px rgba(240,180,41,.35);
+  }
+  header.top .spacer { flex: 1; }
+  a.btnlink, button {
+    font: inherit; cursor: pointer; color: var(--txt);
+    background: var(--panel2); border: 2px solid var(--line);
+    padding: 6px 12px; text-transform: uppercase; letter-spacing: 1px;
+    text-decoration: none; box-shadow: 0 3px 0 #000;
+  }
+  a.btnlink:hover, button:hover { border-color: var(--acc2); color: var(--acc2); }
+  a.btnlink:active, button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+  button.primary { background: var(--acc); border-color: #ff7a5a; color: #fff; }
+  button.primary:hover { color: #fff; filter: brightness(1.1); }
+  button.danger { border-color: var(--bad); color: var(--bad); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.mini { padding: 2px 7px; font-size: 12px; }
+
+  main { display: flex; align-items: stretch; min-height: calc(100vh - 60px); }
+
+  /* ---- sidebar ---- */
+  aside {
+    width: 250px; flex: 0 0 250px; padding: 12px;
+    background: var(--bg2); border-right: 3px solid var(--line);
+  }
+  aside h2, section h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--dim); margin: 8px 0; border-bottom: 1px dashed var(--line);
+    padding-bottom: 4px;
+  }
+  .charitem {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 8px; margin-bottom: 6px; cursor: pointer;
+    background: var(--panel); border: 2px solid var(--line);
+  }
+  .charitem:hover { border-color: var(--dim); }
+  .charitem.sel { border-color: var(--acc); box-shadow: 0 0 8px rgba(224,69,42,.4); }
+  .charitem .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .charitem .tag {
+    font-size: 10px; padding: 1px 5px; border: 1px solid var(--dim); color: var(--dim);
+    text-transform: uppercase;
+  }
+  .charitem .tag.custom { border-color: var(--ok); color: var(--ok); }
+  .charitem .tag.boss { border-color: var(--acc2); color: var(--acc2); }
+  #newCharBtn { width: 100%; margin-top: 8px; }
+
+  /* ---- content ---- */
+  section#content { flex: 1; padding: 14px 18px 40px; min-width: 0; }
+  nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+  nav.tabs button.on { background: var(--acc); border-color: #ff7a5a; color: #fff; }
+
+  .panel { background: var(--panel); border: 2px solid var(--line); padding: 14px; }
+  .panel h3 {
+    margin: 0 0 10px; font-size: 15px; color: var(--acc2);
+    text-transform: uppercase; letter-spacing: 1px; text-shadow: 1px 1px 0 #000;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--dim); text-transform: uppercase; margin-bottom: 3px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; font: inherit; color: var(--txt);
+    background: #171009; border: 2px solid var(--line); padding: 5px 7px;
+  }
+  input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--acc2);
+  }
+  input.invalid { border-color: var(--bad); }
+  textarea { resize: vertical; min-height: 64px; }
+  input[type=color] {
+    width: 100%; height: 32px; padding: 0; border: 2px solid var(--line);
+    background: #171009; cursor: pointer;
+  }
+  input[type=range] { width: 100%; accent-color: var(--acc); }
+  .hint { font-size: 12px; color: var(--dim); margin: 4px 0; }
+  .hint.err { color: var(--bad); }
+
+  /* preview */
+  .prevwrap { display: flex; gap: 16px; flex-wrap: wrap; }
+  canvas#preview {
+    width: 240px; height: 320px; background: #0d0a07;
+    border: 3px solid var(--line); image-rendering: pixelated;
+  }
+  .portraits { display: flex; gap: 8px; margin-top: 10px; }
+  .portraits figure { margin: 0; text-align: center; }
+  .portraits canvas {
+    width: 96px; height: 96px; border: 2px solid var(--line);
+    image-rendering: pixelated; display: block;
+  }
+  .portraits figcaption { font-size: 11px; color: var(--dim); text-transform: uppercase; }
+
+  /* frame data table */
+  table.fd { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  table.fd th, table.fd td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; }
+  table.fd th { background: var(--panel2); color: var(--acc2); font-size: 12px; text-transform: uppercase; }
+  table.fd input { width: 64px; text-align: center; }
+
+  /* sfottò matrix */
+  .insultrow { border: 1px solid var(--line); padding: 8px; margin-bottom: 8px; background: var(--panel2); }
+  .insultrow h4 { margin: 0 0 6px; color: var(--acc2); font-size: 13px; }
+  .insultrow .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+  /* message / error panel */
+  #msgPanel {
+    display: none; margin: 10px 0; padding: 10px 12px; white-space: pre-wrap;
+    border: 2px solid var(--line); background: #171009;
+  }
+  #msgPanel.err { display: block; border-color: var(--bad); color: var(--bad); }
+  #msgPanel.okk { display: block; border-color: var(--ok); color: var(--ok); }
+
+  .savebar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center;
+    padding: 8px 0; background: var(--bg); }
+  .ro-badge { color: var(--acc2); border: 1px dashed var(--acc2); padding: 3px 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Editor Personaggi</h1>
+  <span class="hint">Pizza Fighter: Turbo Edition</span>
+  <span class="spacer"></span>
+  <button id="exportBtn" type="button">Esporta JSON</button>
+  <button id="importBtn" type="button">Importa JSON</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <a class="btnlink" href="index.html">Torna al gioco</a>
+</header>
+<main>
+  <aside>
+    <h2>Personaggi</h2>
+    <div id="charList"></div>
+    <button id="newCharBtn" type="button" class="primary">+ Nuovo personaggio</button>
+  </aside>
+  <section id="content">
+    <div class="savebar">
+      <button id="saveBtn" type="button" class="primary">Salva</button>
+      <button id="dupBtn" type="button">Duplica</button>
+      <button id="delBtn" type="button" class="danger">Elimina</button>
+      <span id="roBadge" class="ro-badge" hidden>Predefinito: solo lettura (duplica per modificare)</span>
+    </div>
+    <div id="msgPanel"></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="panelIdentita" class="panel"></div>
+    <div id="panelAspetto" class="panel"></div>
+    <div id="panelSprite" class="panel"></div>
+    <div id="panelMosse" class="panel"></div>
+    <div id="panelTesti" class="panel"></div>
+  </section>
+</main>
+<script src="js/roster.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

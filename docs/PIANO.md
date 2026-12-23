@@ -1,0 +1,46 @@
+# Pizza Fighter Turbo, seconda versione: piano
+
+## Stato
+Fasi 1 e 2 fatte: otto lottatori più il boss, ognuno con guardia, arma e speciale sue; scelta del lottatore e dell'avversario; torneo con finale contro il Cosmico. Un'arena sola (il lungomare al tramonto). Prossimo: uno sfondo di Napoli per ogni personaggio.
+
+Pugni e calci di base dei sei nuovi vengono da Porzione e Tramontoscuro (`stile` in `js/motore/dati.js`): da rendere unici uno per uno.
+
+Equilibrio misurato facendo combattere la CPU contro sé stessa: ogni lottatore vince fra il 45% e il 60% degli incontri. Il boss perde fra l'8% e il 35% contro una CPU difficile, quasi mai contro una normale. Con persone vere va ancora provato.
+
+Voci: grida e una frase di presentazione a testa, più tutte le frasi di Porzione e Tramontoscuro scritte prima. Le altre frasi si leggono soltanto: si registrano dopo la riscrittura dei testi. Il testo mostrato è in napoletano corretto, quello letto passa da `strumenti/pronuncia.mjs` («Jamme» si dice «iamm»).
+
+Prima delle botte c'è la sfida a parole (`js/motore/sfida.js`): uno sfotte, l'altro ha 12 secondi per scegliere fra tre risposte; chi vince parte col primo colpo più forte. Contro la CPU risponde sempre il giocatore; in due ci si alterna. La rivincita va dritta alle botte.
+
+Da migliorare nella fase 1: le animazioni sono scritte a mano da codice e si leggono bene, ma non hanno la naturalezza dei movimenti catturati; i volti sono una prima versione tratta da una sola foto a testa.
+
+## Decisioni
+- Riscrittura totale; restano personaggi, testi e sfottò (`js/roster.js`).
+- Lottatori 3D scolpiti da codice, mostrati di lato come nei picchiaduro classici.
+- **Si avvia col doppio clic su `index.html`**, senza installare né compilare. Per questo il codice è fatto di script classici, Three.js è racchiuso in `vendor/three/three.classico.js` e i modelli sono dentro file `.js` compressi.
+- Il gioco di prima è intero in `vecchio/` e si apre con `vecchio/index.html`.
+- **I volti si modellano sulle immagini di riferimento** scelte dall'utente, mai a memoria: servono fronte, profilo e tre quarti di ogni persona. Fino ad allora restano quelli provvisori della prova. Caricature con tratti presi dal vero, non ritratti; prima di pubblicare somiglianze riconoscibili serve il consenso degli interessati. Le foto non entrano nella repo, che è pubblica.
+- **Nomi:** solo cognomi, storpiati: Porzione, Tramontoscuro, Capuozzo, Martucciello, Sustanco, Pepè, Forgillo, Tigriello. Niente nomi di battesimo, nemmeno negli sfottò, e niente nomi veri da nessuna parte.
+- Porzione è magro, con i capelli a spazzola e la punta al centro; Tramontoscuro è tondo. Per questo i colpi di pancia sono di Tramontoscuro e Porzione usa manrovescio, calcio volante e tirata di grembiule.
+- **Suoni:** quattro musiche create dall'utente con Suno; effetti e voci generati con ElevenLabs. Voci di libreria con accento napoletano: mai voci clonate, mai imitazioni di persone vere. La chiave non entra mai nei file.
+- Nessun altro materiale di terzi oltre a Three.js (MIT).
+
+## Mappa del codice
+| Dove | Cosa |
+|---|---|
+| `js/motore/` | regole di lotta senza grafica: dati delle mosse, comandi, lottatore, incontro, CPU, sfida a parole. Il torneo sta in `js/gioco.js` |
+| `strumenti/personaggi.html` | tavola con tutti i personaggi, figura intera e volto |
+| `js/grafica/` | armi, modelli, pose e animazioni, stoffa, arena, effetti, inquadratura |
+| `js/gioco.js` | menu, incontro a schermo, suoni |
+| `js/audio.js`, `suoni/` | musiche con ripetizione continua, effetti e voci (generati, non modificare a mano) |
+| `ritratti/` | facce per barre, scelta e tabellone (fotografate dal gioco) |
+| `modelli/` | lottatori già scolpiti (generati, non modificare a mano) |
+| `strumenti/` | `scolpisci.mjs` crea i modelli, `impacchetta-three.mjs` prepara Three.js, `suoni.mjs` genera e impacchetta effetti e voci (elenco e testi stanno lì), `pronuncia.mjs` traduce il napoletano scritto in come si legge, `ritratti.mjs` salva i ritratti, `provino.html` mostra le animazioni a fotogrammi |
+| `stile.css` | barre, menu e scritte |
+| `test/` | prove in Node: `node --test` (regole di lotta, colpi coerenti con le animazioni, tasti) |
+
+## Fasi
+1. Un incontro completo e giocabile. *(fatta)*
+2. Gli altri lottatori, con le mosse speciali, e il boss. *(fatta; restano da rendere unici pugni e calci)*
+3. Arene e modalità. Torneo e menu di scelta *(fatti)*; mancano gli sfondi, uno per personaggio, ispirati a luoghi veri di Napoli.
+4. Editor dei personaggi.
+5. Per ultimo: riscrivere le frasi insieme all'utente, più ironiche, ispirate ai dissing fra pizzaioli ma con battute inventate; poi generare le voci mancanti.

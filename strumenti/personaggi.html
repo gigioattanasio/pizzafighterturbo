@@ -1,0 +1,44 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>I pizzaioli di Pizza Fighter Turbo</title>
+<style>
+body{margin:0;background:#17110f;color:#f7ead2;font:16px/1.35 "Trebuchet MS","Avenir Next",system-ui,sans-serif}
+h1{font:italic 900 40px/1 Impact,"Arial Black",sans-serif;margin:0;padding:28px 32px 4px;color:#ffc24a;letter-spacing:.5px}h1+p{margin:0;padding:0 32px 18px;opacity:.8}
+#tavola{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:14px;padding:0 32px 32px}
+article{position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(circle at 50% 36%,#8a6a58,#4a3430 55%,#241816);aspect-ratio:6/5}article canvas{position:absolute;left:0;top:0;height:100%;width:58%}article canvas+canvas{left:auto;right:0;top:0;height:auto;width:50%;-webkit-mask-image:linear-gradient(#000 72%,#0000 98%);mask-image:linear-gradient(#000 72%,#0000 98%)}
+article div{position:absolute;right:0;bottom:0;width:44%;padding:0 16px 18px 0}
+h2{font:italic 900 24px/1.05 Impact,"Arial Black",sans-serif;margin:0;color:#fff}article p{margin:2px 0 0;font-size:15px}article i{color:#ffc24a;font-style:normal}
+</style>
+<h1>I pizzaioli</h1><p>Caricature, non ritratti. Tutti si possono usare nel gioco, tranne il Cosmico: lui aspetta in fondo al torneo.</p><div id="tavola"></div>
+<script src="../vendor/three/three.classico.js"></script><script src="../js/grafica/pose.js"></script><script src="../js/grafica/stoffa.js"></script><script src="../js/grafica/modello.js"></script><script src="../js/grafica/armi.js"></script>
+<script>
+const A = PF.armi, V = (...v) => new THREE.Vector3(...v), PIEDI = { fS: [0.15, 0, 0.06, 0, 16], fD: [-0.15, 0, -0.04, 0, -28] };
+/* Posa, espressione e arma di ognuno. arma: [oggetto, mano, spostamento dal palmo, rotazione] nello spazio del lottatore */
+const CHI = [
+  { id: 'porzione', nome: 'Porzione', titolo: "'O Popolano Generoso", arma: 'Cornicione Atomico', iride: '#3a2212', p: { a: [0, 0.93, 0], b: [0, -8, 0], s: [-4, -14, 0], t: [2, 4, 0], mS: [0.34, 1.12, 0.3], mD: [-0.36, 0.96, 0.06], gS: 25, gD: 40, pS: [-75, 0, 0], mani: 'ap', bocca: 0.15, ciglia: 0.1 }, o: () => A.pizza(), m: 'S', d: [0.03, 0.06, 0.03], r: [-0.62, 0.1, 0] },
+  { id: 'tramontoscuro', scala: 0.97, nome: 'Tramontoscuro', titolo: "'O Patriarca d''o Portafoglio", arma: 'Portafoglio Volante', iride: '#3a2616', p: { a: [0, 0.94, 0], b: [0, 6, 0], s: [-4, 10, 0], t: [2, -2, 0], mD: [-0.36, 1.28, 0.34], mS: [0.38, 0.98, 0.1], gD: 25, gS: 45, pD: [-30, 0, 0], mani: 'pa' }, o: () => A.portafoglio(), m: 'D', d: [-0.01, 0.07, 0.03], r: [-0.15, 0.2, 0.5] },
+  { id: 'capuozzo', nome: 'Capuozzo', titolo: "'O Influencer d''a Domenica", arma: 'Forbici dorate', iride: '#3f3a22', p: { a: [0, 0.93, 0], b: [0, 8, 0], s: [-5, 12, 0], t: [2, -2, 4], mD: [-0.4, 1.46, 0.3], mS: [0.36, 0.98, 0.1], gD: 35, gS: 45, pD: [10, 0, 0], mani: 'pp', bocca: 0.1 }, o: () => A.forbici(), m: 'D', d: [0.02, 0.1, 0.03], r: [0, 0, 1.25], k: 1.35 },
+  { id: 'martucciello', scala: 1.05, nome: 'Martucciello', titolo: "'O Scienziato dell'Impasto", arma: 'Impasto Appiccicoso 90% (proposta)', iride: '#5a6a60', p: { a: [0, 0.94, 0], b: [0, -4, 0], s: [-3, -6, 0], t: [4, 2, 0], mS: [0.4, 1.14, 0.36], mD: [-0.46, 0.96, 0.12], gS: 30, gD: 50, pS: [-80, 0, 0], mani: 'ap', ciglia: 0.5 }, o: () => A.impasto(), m: 'S', d: [0.02, 0.075, 0.03], r: [0, 0, 0], k: 1.15 },
+  { id: 'sustanco', scala: 0.96, nome: 'Sustanco', titolo: "'O Tutorial Infinito", arma: 'Provola Vulcanica (proposta)', iride: '#33200f', p: { a: [0, 0.93, 0], b: [0, 8, 0], s: [-4, 10, 0], t: [2, 0, -4], mS: [0.4, 1.44, 0.3], mD: [-0.38, 1.12, 0.32], gS: 30, gD: 25, pS: [15, 0, 0], pD: [-75, 0, 0], mani: 'pa', bocca: 0.1 }, o: () => A.provola(), m: 'S', d: [0, -0.2, 0.0], r: [0, 0.4, 0.08], k: 1.1 },
+  { id: 'pepe', nome: 'Pepè', titolo: "'O Kalòs", arma: 'Pala Rotante (proposta)', iride: '#6a5a40', p: { a: [0, 0.94, 0], b: [0, -8, 0], s: [-4, -12, 0], t: [3, 4, 0], mD: [-0.4, 1.12, 0.2], mS: [0.3, 1.0, 0.1], gD: 20, gS: 45, pD: [0, 0, 0], mani: 'ap', ciglia: 0.4 }, o: () => A.pala(), m: 'D', d: [0, 0, 0.0], r: [0, 0, 1.5] },
+  { id: 'forgillo', nome: 'Forgillo', titolo: "'O Cerimoniere (proposta)", arma: 'Pizze con dedica ai potenti', iride: '#33200f', p: { a: [0, 0.94, 0], b: [0, 6, 0], s: [-3, 8, 0], t: [3, -2, 3], mD: [-0.3, 1.12, 0.4], mS: [0.36, 1.0, 0.12], gD: 20, gS: 40, pD: [-60, 0, 0], mani: 'aa', bocca: 0.08 }, o: () => A.pizza("VIVA\nIL CAPO", 0.22), m: 'D', d: [0.0, 0.1, 0.06], r: [-0.28, 0.1, 0.06] },
+  { id: 'tigriello', nome: 'Tigriello', titolo: "'O Capomastro (proposta)", arma: 'Mattoni', iride: '#3a2414', p: { a: [0, 0.94, 0], b: [0, -14, 0], s: [-4, -22, 0], t: [2, 6, 0], mD: [-0.4, 1.4, 0.2], mS: [0.34, 0.98, 0.16], gD: 35, gS: 45, pD: [-20, 0, 0], mani: 'pa', ciglia: 0.4 }, o: () => A.mattone(), m: 'D', d: [0.0, 0.055, 0.045], r: [0.25, 0.35, 0.2], k: 1.1 },
+  { id: 'cosmico', nome: "'O Pizzaiuolo Cosmico", titolo: "Il boss: 'A Toque Infinita", arma: 'Pioggia planetaria', iride: '#f0c040', scala: 1.07, p: { a: [0, 0.95, 0], b: [0, 0, 0], s: [-6, 0, 0], t: [6, 0, 0], mS: [0.36, 1.3, 0.34], mD: [-0.36, 1.3, 0.34], gS: 35, gD: 35, pS: [-80, 0, 0], pD: [-80, 0, 0], mani: 'aa', ciglia: 0.8 }, o: () => { const g = new THREE.Group(), a = A.pianeta(0.085), b = A.pianeta(0.06); a.position.set(0, 0.19, 0); b.position.set(0.76, 0.17, 0); g.add(a, b); return g; }, m: 'D', d: [0, 0, 0], r: [0, 0, 0] }
+];
+const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+const S = new THREE.Scene(); S.add(new THREE.HemisphereLight('#ffe9da', '#5a4a52', 1.5)); const k = new THREE.DirectionalLight('#fff0dc', 2.7); k.position.set(-1.8, 3.4, 3.6); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, { left: -1.6, right: 1.6, top: 2.4, bottom: -0.6 }); k.shadow.normalBias = 0.01; k.shadow.bias = -0.0004; S.add(k); const r2 = new THREE.DirectionalLight('#ff9a55', 3); r2.position.set(3, 2.4, -3.4); S.add(r2); const r3 = new THREE.DirectionalLight('#8fa8ff', 1.4); r3.position.set(-3, 2, -3); S.add(r3);
+const pav = new THREE.Mesh(new THREE.CircleGeometry(0.72, 64), new THREE.MeshStandardMaterial({ color: '#5a4036', roughness: 0.9 })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; S.add(pav);
+const cam = new THREE.PerspectiveCamera(22, 1, 0.1, 30), FATTI = {};
+const script = src => new Promise((si, no) => { const s = document.createElement('script'); s.src = src; s.onload = si; s.onerror = no; document.body.append(s); });
+async function prepara(c) {
+  if (FATTI[c.id]) return FATTI[c.id]; if (!(PF.modelli || {})[c.id]) await script(`../modelli/${c.id}.js`); await PF.apriModello(c.id);
+  const m = new PF.Modello(c.id, { iride: c.iride }), g = new THREE.Group(); m.giro.rotation.y = 0; m.posa(PF.pose.compila(m.sch, { ...PIEDI, ...c.p }), { battito: 0.13 }); for (let i = 0; i < 70; i++) m.gonna.passo(); g.add(m.gruppo, m.gonna.maglia);
+  /* centro del palmo: 9 cm oltre il polso */
+  const s = c.m, B = m.sch.B, w = B['mano' + s].localToWorld(V((s === 'S' ? 1 : -1) * 0.055, -0.075, 0)), arma = c.o(); arma.position.copy(w).add(V(...c.d)); arma.rotation.set(...c.r); arma.scale.setScalar(c.k || 1); g.add(arma); g.scale.setScalar(c.scala || 1); return FATTI[c.id] = g;
+}
+/* quadro: 'intero' o 'volto' */
+function scatta(g, w, h, quadro = 'intero', giro = 0, scala = 1) {
+  S.add(g); R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; const y = quadro === 'volto' ? 1.66 * scala : 1.0, d = quadro === 'volto' ? 1.35 : 6.6; cam.position.set(Math.sin(giro) * d, y + (quadro === 'volto' ? 0.02 : 0.15), Math.cos(giro) * d); cam.lookAt(0, y - (quadro === 'volto' ? 0 : 0.09), 0); cam.updateProjectionMatrix(); R.render(S, cam); S.remove(g);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0); return c;
+}
+async function tavola(quadro, giro = 0, soli) { document.getElementById('tavola').innerHTML = ''; for (const c of CHI) { if (soli && !soli.includes(c.id)) continue; const art = document.createElement('article'); art.innerHTML = `<div><h2>${c.nome}</h2><p>${c.titolo}</p><p><i>${c.arma}</i></p></div>`; document.getElementById('tavola').append(art); const g = await prepara(c); art.prepend(scatta(g, 696, 1000, 'intero', giro, c.scala), scatta(g, 600, 600, 'volto', 0.32, c.scala)); await new Promise(r => setTimeout(r, 0)); } return 'fatto'; }
+if (!location.hash) tavola();
+</script></html>

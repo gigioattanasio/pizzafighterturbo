@@ -1,0 +1,19 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>Provino delle animazioni</title>
+<style>body{margin:0;background:#3a3a40;font:13px system-ui;color:#fff}#griglia{display:flex;flex-wrap:wrap}figure{margin:0;position:relative}figcaption{position:absolute;left:6px;top:4px;text-shadow:0 1px 2px #000}</style>
+<div id="griglia"></div>
+<script src="../vendor/three/three.classico.js"></script><script src="../js/motore/dati.js"></script><script src="../js/motore/comandi.js"></script><script src="../js/motore/lottatore.js"></script><script src="../js/motore/incontro.js"></script><script src="../js/motore/cpu.js"></script>
+<script src="../js/grafica/pose.js"></script><script src="../js/grafica/animazioni.js"></script><script src="../js/grafica/stoffa.js"></script><script src="../js/grafica/modello.js"></script>
+<script src="../modelli/porzione.js"></script><script src="../modelli/tramontoscuro.js"></script>
+<script>
+/* provino.html — nella console: foglio('porzione', [['M',0],['M',5]...]) */
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.setPixelRatio(1);
+const S = new THREE.Scene(); S.background = new THREE.Color('#54525c'); S.add(new THREE.HemisphereLight('#ffe8d8', '#4a4250', 1.6)); const k = new THREE.DirectionalLight('#fff0dc', 2.8); k.position.set(-1.5, 3.5, 3.5); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, { left: -2, right: 2, top: 2.6, bottom: -1 }); k.shadow.normalBias = 0.01; S.add(k); const r2 = new THREE.DirectionalLight('#ff9a55', 2.5); r2.position.set(3, 2, -4); S.add(r2);
+const pav = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#6a625c' })); pav.rotation.x = -Math.PI / 2; pav.receiveShadow = true; S.add(pav); S.add(new THREE.GridHelper(10, 20, '#999', '#777'));
+const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 50), M = {}, AN = {};
+const pronto = (async () => { for (const [n, i] of [['porzione', '#3a2212'], ['tramontoscuro', '#3a2616']]) { await PF.apriModello(n); const m = M[n] = new PF.Modello(n, { iride: i }); S.add(m.gruppo, m.gonna.maglia); m.gruppo.visible = m.gonna.maglia.visible = false; AN[n] = PF.animazioni.prepara(n, m.sch); } })();
+function foto(w, h, testo) { const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = w; c.height = h; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); R.render(S, cam); c.getContext('2d').drawImage(R.domElement, 0, 0); f.append(c, Object.assign(document.createElement('figcaption'), { textContent: testo })); griglia.append(f); }
+async function foglio(chi, elenco, { w = 250, h = 300, giro = 0, y = 1, d = 5.6, z = 0, pulisci = true } = {}) {
+  await pronto; if (pulisci) griglia.innerHTML = ''; for (const n in M) M[n].gruppo.visible = M[n].gonna.maglia.visible = n === chi; const m = M[chi], P = new Float64Array(PF.pose.N);
+  for (const [a, t, R2, k] of elenco) { const c = AN[chi].prendi(a, R2 || 24, k || 1); PF.pose.curva(c, t, P); m.gonna.nuova = true; m.posa(P); for (let i = 0; i < 25; i++) m.gonna.passo(); cam.position.set(Math.sin(giro) * d + z, y + 0.25, Math.cos(giro) * d); cam.lookAt(z, y, 0); foto(w, h, a + ' ' + t); }
+}
+</script></html>

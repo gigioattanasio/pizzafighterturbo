@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Dev harness: drives the real game in a browser and records errors + scene transitions.
+     Run: chrome --headless=new --virtual-time-budget=15000 --dump-dom tests/browser-harness.html -->
+<html lang="it">
+<head><meta charset="utf-8"><title>harness</title></head>
+<body>
+<div id="wrap"><canvas id="game" width="640" height="360"></canvas></div>
+<pre id="errlog">NO_ERRORS</pre>
+<pre id="status">boot</pre>
+<script>
+  const errs = [];
+  window.onerror = (msg, src, line, col) => {
+    errs.push(msg + ' @ ' + (src || '').split('/').pop() + ':' + line + ':' + col);
+    document.getElementById('errlog').textContent = errs.join('\n');
+  };
+  window.addEventListener('unhandledrejection', e => {
+    errs.push('PROMISE: ' + e.reason);
+    document.getElementById('errlog').textContent = errs.join('\n');
+  });
+</script>
+<script src="../js/roster.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/sprites.js"></script>
+<script src="../js/musicdata.js"></script>
+<script src="../js/audio.js"></script>
+<script src="../js/stages.js"></script>
+<script src="../js/input.js"></script>
+<script src="../js/fighter.js"></script>
+<script src="../js/ai.js"></script>
+<script src="../js/game.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  function key(code) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code }));
+    setTimeout(() => window.dispatchEvent(new KeyboardEvent('keyup', { code })), 120);
+  }
+  // manual frame pump (headless rAF may not tick under virtual time)
+  const gctx = document.getElementById('game').getContext('2d');
+  setInterval(() => {
+    try {
+      for (let i = 0; i < 4; i++) PF.game.update();
+      PF.game.draw(gctx);
+    } catch (e) {
+      errs.push('PUMP: ' + e.message + ' @ ' + (e.stack || '').split('\n')[1]);
+      document.getElementById('errlog').textContent = errs.join('\n');
+    }
+  }, 16);
+  const seen = [];
+  setTimeout(() => key('Enter'), 800);    // title -> menu
+  setTimeout(() => key('Enter'), 1600);   // menu -> select (TORNEO)
+  setTimeout(() => key('KeyJ'), 2400);    // select P1
+  setInterval(() => {
+    const s = window.PF && PF.game ? PF.game.G.scene : '?';
+    if (seen[seen.length - 1] !== s) seen.push(s);
+    const f = window.PF && PF.game && PF.game.G.fight;
+    document.getElementById('status').textContent =
+      'scenes: ' + seen.join(' > ') +
+      '\nnow: ' + s + (f ? ' phase=' + f.phase + ' round=' + f.round : '') +
+      '\nerrors: ' + errs.length;
+  }, 250);
+</script>
+</body>
+</html>

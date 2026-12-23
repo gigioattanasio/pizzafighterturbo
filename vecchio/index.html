@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Pizza Fighter: Turbo Edition</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0608; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #wrap { position: relative; }
+  canvas#game {
+    width: min(100vw, 177.78vh); height: auto;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #000; display: block;
+  }
+  /* CRT filter: scanlines + vignette + slight curvature illusion */
+  body.crt #wrap::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%);
+    border-radius: 18px;
+  }
+  body.crt #wrap::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.05) 0%, transparent 60%);
+    mix-blend-mode: screen; border-radius: 18px;
+  }
+  body.crt canvas#game { border-radius: 18px; }
+  /* touch virtual pad */
+  #touchpad { position: fixed; inset: auto 0 0 0; display: flex; justify-content: space-between;
+    padding: 0 12px 12px; pointer-events: none; z-index: 10; }
+  .tp-cluster { position: relative; width: 168px; height: 128px; pointer-events: none; }
+  .tp-btn { position: absolute; width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(245,239,224,.14); color: #f5efe0; border: 2px solid rgba(245,239,224,.4);
+    font: bold 15px "Courier New", monospace; pointer-events: auto; touch-action: none; }
+  .tp-btn.on { background: rgba(255,215,106,.45); }
+  .tp-left .tp-btn[data-k="l"] { left: 0; top: 56px; }
+  .tp-left .tp-btn[data-k="r"] { left: 104px; top: 56px; }
+  .tp-left .tp-btn[data-k="u"] { left: 52px; top: 0; }
+  .tp-left .tp-btn[data-k="d"] { left: 52px; top: 76px; }
+  .tp-right { width: 220px; }
+  .tp-right .tp-btn[data-k="L"] { left: 0; top: 56px; }
+  .tp-right .tp-btn[data-k="M"] { left: 56px; top: 56px; }
+  .tp-right .tp-btn[data-k="H"] { left: 112px; top: 56px; }
+  .tp-right .tp-btn[data-k="SP"] { left: 56px; top: 0; }
+  .tp-right .tp-btn[data-k="T"] { left: 168px; top: 56px; width: 44px; height: 44px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="640" height="360"></canvas></div>
+<script src="js/roster.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/musicdata.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/input.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

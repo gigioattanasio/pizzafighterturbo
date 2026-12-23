@@ -1,0 +1,68 @@
+/* Pizza Fighter Turbo: schermate e barre. Le misure seguono l'altezza dello schermo di gioco (--u = 1%). */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0b0706; overflow: hidden; }
+body { display: grid; place-items: center; color: #fff4dc; font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; -webkit-user-select: none; user-select: none; }
+#schermo { --u: min(1vh, .5625vw); position: relative; width: calc(var(--u) * 177.78); height: calc(var(--u) * 100); overflow: hidden; font-size: calc(var(--u) * 2.6); --titolo: Impact, "Haettenschweiler", "Arial Narrow Bold", "Arial Black", sans-serif; --crema: #fff0cf; --rosso: #d1301c; --oro: #ffc44d; --scuro: #190d09; }
+#tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* Barre */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.lato { position: absolute; top: 3.6%; width: 42.5%; display: flex; gap: .5em; }
+.lato.sin { left: 3%; } .lato.des { right: 3%; flex-direction: row-reverse; }
+.ritratto { width: 3.9em; height: 3.9em; flex: none; border: .13em solid var(--crema); background: linear-gradient(#8e2a1a, #3a120c); box-shadow: 0 .15em .5em #000a; transform: skewX(-8deg); }
+.des .ritratto { transform: skewX(8deg) scaleX(-1); }
+.dati { flex: 1; padding-top: .28em; }
+.barra { position: relative; height: 1.45em; background: #1a0c09d9; border: .13em solid var(--crema); transform: skewX(-24deg); overflow: hidden; box-shadow: 0 .15em .5em #0009; }
+.des .barra { transform: skewX(24deg); }
+.barra i { position: absolute; inset: 0; transform-origin: right; } .des .barra i { transform-origin: left; }
+.scia { background: #f6e7c4; } .vita { background: linear-gradient(#ff9a4a 0 8%, #ee4a26 30%, #c22412 62%, #8e160b); } .vita.poca { background: linear-gradient(#fff0a0 0 8%, #ffc23a 30%, #f08a12 65%, #a8560a); animation: batte .5s infinite alternate; }
+@keyframes batte { to { filter: brightness(1.45); } }
+.riga { display: flex; align-items: center; gap: .7em; margin-top: .3em; padding: 0 .5em; } .des .riga { flex-direction: row-reverse; }
+.nome { font: italic 400 1.25em/1 var(--titolo); letter-spacing: .05em; text-shadow: 0 .08em 0 #000, 0 0 .4em #000c; }
+.round { display: flex; gap: .3em; } .round i { width: .85em; height: .85em; border-radius: 50%; border: .12em solid var(--crema); background: #1a0c09cc; } .round i.vinto { background: radial-gradient(circle at 35% 35%, #fff2b8, var(--oro) 45%, #c8571a); box-shadow: 0 0 .5em #ffb13a; }
+#tempo { position: absolute; top: 2.8%; left: 50%; translate: -50%; width: 2.35em; aspect-ratio: 1; display: grid; place-items: center; font: 400 1.95em/1 var(--titolo); border-radius: 50%; background: radial-gradient(circle, #2a130c 58%, #c98a45 60% 66%, #8a4d1e 72%, #e0a660 78%, #7a421a); text-shadow: 0 .06em 0 #000; box-shadow: 0 .1em .5em #000a; } #tempo.fretta { color: #ffd34d; animation: batte .5s infinite alternate; }
+.combo { position: absolute; top: 27%; font: italic 400 2.1em/1 var(--titolo); color: var(--oro); text-shadow: 0 .06em 0 #6a1408, 0 0 .4em #000b; opacity: 0; transition: opacity .25s; } .combo.si { opacity: 1; transition: none; } .combo.sin { left: 4%; } .combo.des { right: 4%; text-align: right; } .combo small { display: block; font-size: .42em; color: var(--crema); letter-spacing: .06em; margin-top: .2em; } .combo.si b { display: inline-block; animation: botta .16s; }
+.mossa { position: absolute; bottom: 7%; font: italic 400 1.7em/1 var(--titolo); letter-spacing: .04em; opacity: 0; transition: opacity .3s; text-shadow: 0 .07em 0 #6a1408, 0 0 .5em #000; } .mossa.si { opacity: 1; transition: none; } .mossa.sin { left: 4%; } .mossa.des { right: 4%; }
+@keyframes botta { from { scale: 1.7; } }
+
+/* Annunci e battute */
+#annuncio { position: absolute; inset: 0 0 12%; display: grid; place-items: center; align-content: center; pointer-events: none; font: italic 400 8.5em/1 var(--titolo); letter-spacing: .02em; text-align: center; color: var(--crema); }
+#annuncio b { font-weight: 400; padding: 0 .3em; background: linear-gradient(#fffbe6 20%, #ffc44d 52%, #e0531c 56%, #ffb03a 90%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .045em 0 #4a0d06) drop-shadow(0 .03em .12em #000c); animation: arriva .28s cubic-bezier(.2, 1.4, .4, 1); } #annuncio small { font-size: .26em; letter-spacing: .06em; margin-top: .5em; text-shadow: 0 .08em 0 #4a0d06, 0 0 .5em #000; }
+@keyframes arriva { from { scale: 2.6; opacity: 0; } }
+#battuta { position: absolute; bottom: 7%; left: 50%; translate: -50%; max-width: 62%; padding: .5em 1.2em .55em; background: #160b08d9; border-left: .22em solid var(--rosso); font-size: 1.15em; line-height: 1.25; text-align: center; text-wrap: balance; } #battuta b { display: block; font: italic 400 .8em var(--titolo); color: var(--oro); letter-spacing: .06em; }
+
+/* Sfida a parole */
+#sfida { position: absolute; inset: 0; background: linear-gradient(#120806b0, #12080600 26%, #12080600 48%, #120806d9 78%); pointer-events: none; } #sfida h2 { position: absolute; top: 3.5%; left: 0; right: 0; text-align: center; font: italic 400 1.9em/1 var(--titolo); color: var(--oro); text-shadow: 0 .06em 0 #6a1408, 0 0 .4em #000b; }
+.fumetto { position: absolute; top: 15%; width: 38%; padding: .7em 1.1em .8em; background: var(--crema); color: #2a120b; border-radius: .7em; box-shadow: 0 .25em 1em #0008; font-size: 1.12em; line-height: 1.28; text-wrap: balance; animation: botta .16s; } .fumetto.sin { right: 4%; } .fumetto.des { left: 4%; }
+.fumetto::after { content: ""; position: absolute; top: 1.3em; border: .5em solid transparent; } .fumetto.sin::after { right: 99.5%; border-right: .9em solid var(--crema); border-left: 0; } .fumetto.des::after { left: 99.5%; border-left: .9em solid var(--crema); border-right: 0; }
+#sfida.scelta .fumetto { left: 35%; right: auto; width: 32%; } #sfida.scelta .fumetto.sin { left: 33%; }
+.fumetto b { display: block; font: italic 400 .85em/1.2 var(--titolo); letter-spacing: .04em; color: #a82414; } .fumetto.giusta { box-shadow: 0 0 0 .22em #5fae3c, 0 .25em 1em #0008; } .fumetto.sbagliata { box-shadow: 0 0 0 .22em var(--rosso), 0 .25em 1em #0008; }
+.risposte { position: absolute; left: 14%; right: 14%; bottom: 4.5%; display: grid; gap: .38em; pointer-events: auto; } .risposte p { font: italic 400 1.25em/1 var(--titolo); color: var(--crema); text-shadow: 0 .06em 0 #000; margin-bottom: .15em; }
+.risposte button { all: unset; cursor: pointer; display: flex; align-items: center; gap: .8em; padding: .5em .9em; background: #160b08e6; border-left: .2em solid transparent; line-height: 1.2; color: #f2dfbd; } .risposte button.su { background: linear-gradient(90deg, #c22a18, #5a150c); border-color: var(--oro); color: #fff; } .risposte kbd { min-width: 1.7em; text-align: center; flex: none; }
+.miccia { height: .38em; background: #0009; margin-top: .15em; } .miccia i { display: block; height: 100%; background: var(--oro); transform-origin: left; } .miccia i.poca { background: #ff5a2a; animation: batte .3s infinite alternate; }
+.verdetto { position: absolute; bottom: 10%; left: 0; right: 0; text-align: center; } .verdetto b { display: block; font: italic 400 3.6em/1 var(--titolo); color: var(--oro); text-shadow: 0 .05em 0 #6a1408, 0 0 .4em #000b; animation: botta .16s; } .verdetto span { display: block; margin-top: .5em; font-size: 1.15em; text-shadow: 0 .06em .2em #000; }
+
+/* Scelta dei lottatori */
+#menu.scelta { background: linear-gradient(#120806c0, #12080600 22%, #12080600 52%, #120806ee 80%); padding: 2.6% 0 0; text-align: center; }
+.griglia { position: absolute; left: 2.5%; right: 2.5%; bottom: 7.5%; display: grid; grid-template-columns: repeat(9, 1fr); gap: .5em; } .griglia button { all: unset; cursor: pointer; position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: linear-gradient(#7c2a1a, #33100b); border: .12em solid #fff0cf66; display: grid; place-items: center; }
+.griglia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .griglia b { font: italic 400 3.4em/1 var(--titolo); color: var(--oro); } .griglia span { position: absolute; left: 0; right: 0; bottom: 0; padding: .55em .1em .3em; font: italic 400 .8em/1 var(--titolo); letter-spacing: .02em; background: linear-gradient(#12080600, #120806e6 55%); }
+.griglia button.su { border-color: var(--oro); box-shadow: 0 0 0 .14em var(--oro), 0 .3em 1.2em #000c; scale: 1.08; z-index: 1; } .griglia button.preso { opacity: .38; filter: grayscale(1); cursor: default; }
+.scheda { position: absolute; top: 15%; width: 18%; text-align: left; text-shadow: 0 .06em .25em #000; } .scheda.sin { left: 3%; } .scheda.des { right: 3%; text-align: right; } .scheda b { display: block; font: italic 400 2em/1 var(--titolo); color: var(--crema); } .scheda i { display: block; font-style: normal; margin-top: .25em; } .scheda > span { display: block; margin: .6em 0 .5em; font: italic 400 1.05em/1.1 var(--titolo); color: var(--oro); letter-spacing: .03em; }
+.scheda div { display: grid; grid-template-columns: 5em 1fr; align-items: center; margin-top: .22em; font-size: .9em; } .scheda.des div { direction: rtl; } .scheda u { height: .5em; background: linear-gradient(90deg, var(--oro) calc(var(--v) * 100%), #0009 0); } .scheda.des u { background: linear-gradient(270deg, var(--oro) calc(var(--v) * 100%), #0009 0); }
+#menu .aiuto { position: absolute; left: 0; right: 0; bottom: 1.4%; max-width: none; margin: 0; font-size: .85em; }
+
+/* Torneo */
+.tabellone { display: grid; grid-template-columns: repeat(8, 1fr); gap: .6em; width: 94%; margin-top: 2em; } .tabellone > div { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(#7c2a1a, #33100b); border: .12em solid #fff0cf66; display: grid; place-items: center; } .tabellone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75%; } .tabellone b { font: italic 400 3.4em/1 var(--titolo); color: #b79bff; }
+.tabellone span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; padding: .6em .1em .35em; font: italic 400 .85em/1 var(--titolo); background: linear-gradient(#12080600, #120806e6 55%); } .tabellone .ora { border-color: var(--oro); box-shadow: 0 0 0 .14em var(--oro), 0 .3em 1.2em #000c; scale: 1.08; z-index: 1; } .tabellone .battuto img { filter: grayscale(1) brightness(.55); } .tabellone .battuto::after { content: "KO"; position: absolute; font: italic 400 2.2em/1 var(--titolo); color: #ff5a3a; rotate: -14deg; text-shadow: 0 .06em 0 #000; } .tabellone .boss { background: linear-gradient(#35206e, #120822); }
+#menu.torneo.finale { background: radial-gradient(circle at 80% 30%, #4a2a8cb0, #0c0620e8 60%); } #menu .prossimo { font-size: 1.25em; max-width: none; } .campione { color: var(--oro) !important; }
+
+/* Menu */
+#menu { position: absolute; inset: 0; background: linear-gradient(90deg, #120806e8 0 26%, #1208064d 50%, transparent 66%); padding: 7% 0 0 6%; } #menu.centro { background: #120806b8; }
+.logo { font: italic 400 5.7em/.86 var(--titolo); color: var(--crema); text-shadow: 0 .05em 0 #8e1d10, 0 .1em 0 #4a0d06, 0 .14em .3em #000a; } .logo em { color: var(--oro); font-style: inherit; }
+#menu h2 { font: italic 400 3em/1 var(--titolo); color: var(--crema); text-shadow: 0 .06em 0 #8e1d10; }
+#menu p { max-width: 25em; margin-top: .7em; line-height: 1.35; color: #f2dfbd; }
+.voci { display: grid; gap: .32em; margin-top: 1.5em; width: 17em; } .voci button { all: unset; cursor: pointer; font-size: 1.32em; line-height: 1.1; padding: .3em .7em; color: #f2dfbd; border-left: .16em solid transparent; } .voci button i { font-style: normal; color: var(--oro); } .voci button.su { color: #fff; background: linear-gradient(90deg, #c22a18, #c22a1800); border-color: var(--oro); }
+.tab { border-collapse: collapse; margin-top: 1em; } .tab th, .tab td { text-align: left; padding: .3em 1.5em .3em 0; border-bottom: 1px solid #fff2; } .tab th { color: var(--oro); font-weight: 600; } kbd { font: inherit; padding: 0 .38em; border: 1px solid #fff6; border-radius: .2em; background: #0006; }
+#nota { position: absolute; right: 1.2%; bottom: 1.4%; font-size: .72em; opacity: .75; text-shadow: 0 1px 2px #000; pointer-events: none; white-space: pre; text-align: right; }
+#carica { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: .8em; background: radial-gradient(circle at 50% 60%, #4a1a0e, #120806 70%); transition: opacity .5s; } #carica b { font: italic 400 4em/1 var(--titolo); } #carica em { color: var(--oro); } #carica.via { opacity: 0; pointer-events: none; }

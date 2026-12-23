@@ -1,0 +1,1 @@
+Three.js r185 (npm three@0.185.1), licenza MIT. File originali, non modificati.
